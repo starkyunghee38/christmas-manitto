@@ -161,7 +161,9 @@ img{max-width:100%;}
 .bubble.pop{animation:popIn .32s cubic-bezier(.2,1.2,.3,1) both;}
 .bubble-name{font-weight:800;font-size:12.5px;color:#b3182f;letter-spacing:.02em;margin-bottom:5px;}
 #introText{font-size:17.5px;line-height:1.68;font-weight:600;color:#241c33;word-break:keep-all;white-space:pre-line;min-height:3em;}
-.intro-actions{margin-top:12px;}
+.intro-actions{margin-top:12px;display:flex;gap:8px;align-items:stretch;}
+.intro-actions .btn{min-height:48px;padding:10px 14px;font-size:15px;}
+.btn.fast-on{background:linear-gradient(180deg,#ffea9f,#f3bd48);color:#2c1800;box-shadow:0 3px 0 #9c6a0c, 0 0 0 3px rgba(246,196,83,.35);}
 .comic-boom{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%) rotate(-7deg);z-index:12;
   font-family:var(--font-display);font-size:56px;line-height:1;color:#ffe27a;white-space:nowrap;pointer-events:none;
   text-shadow:0 4px 0 #b3182f, 0 8px 0 #7a0d1e, 0 16px 34px rgba(0,0,0,.6);}
@@ -628,7 +630,9 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
         <p id="introText"></p>
       </div>
       <div class="intro-actions">
-        <button id="btnNext" class="btn primary wide" type="button">다음 ▶</button>
+        <button id="btnPrev" class="btn soft" type="button" hidden>◀ 이전</button>
+        <button id="btnFast" class="btn soft" type="button" aria-pressed="false">⏩ 2x</button>
+        <button id="btnNext" class="btn primary" type="button" style="flex:1 1 auto">다음 ▶</button>
       </div>
     </div>
     <div id="comicBoom" class="comic-boom" hidden aria-hidden="true">우당탕!</div>
@@ -897,7 +901,8 @@ const CUTS = [
   '이번 26년도 유난히 많이 힘들었죠?\n여기까지 버텨온 것만으로도\n정말 대단해요.',
   '오늘 이후부터, 그리고 다가오는 새해에는\n‘AI바이브코딩 HRD 실무 전문가 부트캠프’를 통해\n놀랍게 많이 성장해 있을 거예요.\n\n많이 행복한 나날이 기다리고 있으니,\n모두가 함께 잘 되어서\n수료도 웃으며 했으면 좋겠어요.\n\n우리 이제 절반을 넘어가고 있는데,\n앞으로도 더 파이팅해 봐요!'
 ];
-const SANTA_VOICES = ['./santa-1.mp3', './santa-2.mp3', './santa-3.mp3', './santa-4.mp3'];
+const SANTA_VOICES = ['./santa-1.mp3', './santa-2.mp3', './santa-3.mp3'];
+const CUT_FALLBACK_MS = [5200, 8200, 21500];
 const SFX = (function(){
   const bgm = new Audio('./carol.mp3');
   bgm.loop = true;
@@ -906,14 +911,34 @@ const SFX = (function(){
   const voice = new Audio();
   voice.volume = 0.96;
   voice.preload = 'auto';
+  let ctx = null;
   let muted = (function(){ try { return localStorage.getItem('cm_muted') === '1'; } catch(e){ return false; } })();
-  let unlocked = false;
+  let fast = false;
+  let voiceGen = 0;
+
+  function ensureCtx(){
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ctx = new AC();
+    }
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(function(){});
+    return ctx;
+  }
   function syncBtn(){
     const b = document.getElementById('btnSound');
     if (b) { b.textContent = muted ? '🔇' : '🔊'; b.setAttribute('aria-label', muted ? '배경음 켜기' : '배경음 끄기'); }
   }
+  function applyRate(){
+    const r = fast ? 2.0 : 1.0;
+    try {
+      voice.preservesPitch = false;
+      voice.mozPreservesPitch = false;
+      voice.webkitPreservesPitch = false;
+      voice.playbackRate = r;
+    } catch(e){}
+  }
   function unlock(){
-    unlocked = true;
+    ensureCtx();
     if (!muted && bgm.paused) bgm.play().catch(function(){});
   }
   function setMuted(m){
@@ -924,40 +949,140 @@ const SFX = (function(){
       try { bgm.pause(); } catch(e){}
       stopVoice();
     } else {
-      unlocked = true;
-      bgm.play().catch(function(){});
+      unlock();
     }
   }
-  function playVoice(idx){
-    if (muted || idx < 0 || idx >= SANTA_VOICES.length) return;
+  function setFast(f){
+    fast = !!f;
+    applyRate();
+  }
+  function playVoice(src, onEnd){
+    const gen = ++voiceGen;
+    try { voice.pause(); voice.currentTime = 0; } catch(e){}
+    if (muted || !src) { bgm.volume = 0.28; return false; }
     unlock();
     try {
-      voice.pause();
-      voice.src = SANTA_VOICES[idx];
-      voice.currentTime = 0;
+      voice.src = src;
+      applyRate();
       bgm.volume = 0.10;
-      voice.onended = function(){ bgm.volume = 0.28; };
-      voice.onerror = function(){ bgm.volume = 0.28; };
-      voice.play().catch(function(){ bgm.volume = 0.28; });
-    } catch(e){ bgm.volume = 0.28; }
+      voice.onended = function(){
+        if (gen !== voiceGen) return;
+        bgm.volume = 0.28;
+        if (onEnd) onEnd();
+      };
+      voice.onerror = function(){
+        if (gen !== voiceGen) return;
+        bgm.volume = 0.28;
+      };
+      const p = voice.play();
+      if (p && p.catch) p.catch(function(){ bgm.volume = 0.28; });
+      return true;
+    } catch(e){ bgm.volume = 0.28; return false; }
   }
   function stopVoice(){
+    voiceGen++;
     try { voice.pause(); voice.currentTime = 0; } catch(e){}
     bgm.volume = 0.28;
   }
-  return { unlock: unlock, toggle: function(){ setMuted(!muted); }, playVoice: playVoice, stopVoice: stopVoice, syncBtn: syncBtn };
+  function tone(freq, endFreq, dur, type, vol, delay){
+    const c = ensureCtx();
+    if (!c || muted) return;
+    const t0 = c.currentTime + (delay || 0);
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    if (endFreq && endFreq !== freq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol || 0.16, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(c.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.02);
+  }
+  function playClick(){
+    if (muted) return;
+    tone(660, 1080, 0.055, 'sine', 0.13, 0);
+  }
+  function playCrash(){
+    const c = ensureCtx();
+    if (!c || muted) return;
+    const t0 = c.currentTime;
+    // 우당탕 노이즈 + 쿵 2연타
+    const buf = c.createBuffer(1, Math.floor(c.sampleRate * 0.48), c.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.14));
+    const src = c.createBufferSource(); src.buffer = buf;
+    const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(900, t0); flt.frequency.exponentialRampToValueAtTime(220, t0 + 0.45);
+    const ng = c.createGain(); ng.gain.setValueAtTime(0.32, t0); ng.gain.exponentialRampToValueAtTime(0.001, t0 + 0.46);
+    src.connect(flt); flt.connect(ng); ng.connect(c.destination);
+    src.start(t0);
+    tone(140, 38, 0.24, 'triangle', 0.34, 0);
+    tone(110, 32, 0.26, 'sawtooth', 0.22, 0.14);
+    // 엉뚱한 띠용~ 스프링 소리
+    const bo = c.createOscillator(); const bg = c.createGain();
+    bo.type = 'sine';
+    bo.frequency.setValueAtTime(230, t0 + 0.34);
+    bo.frequency.exponentialRampToValueAtTime(680, t0 + 0.46);
+    bo.frequency.exponentialRampToValueAtTime(280, t0 + 0.62);
+    bo.frequency.exponentialRampToValueAtTime(510, t0 + 0.76);
+    bg.gain.setValueAtTime(0.0001, t0 + 0.34);
+    bg.gain.linearRampToValueAtTime(0.20, t0 + 0.37);
+    bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.85);
+    bo.connect(bg); bg.connect(c.destination);
+    bo.start(t0 + 0.34); bo.stop(t0 + 0.88);
+  }
+  function playDraw(){
+    if (muted) return;
+    // 두구두구두구 드럼롤 (0~2.1s)
+    for (let i = 0; i < 14; i++) {
+      const d = i * (0.17 - i * 0.005);
+      tone(110 + i * 7, 82, 0.08, 'triangle', 0.14 + i * 0.01, d);
+    }
+    // 웅장한 팡파레 + 반짝임 (2.2s~)
+    [523.25, 659.25, 783.99, 1046.5].forEach(function(f, idx){
+      tone(f, f * 1.005, 0.65, 'triangle', 0.17, 2.15 + idx * 0.06);
+    });
+    [1318.5, 1567.98, 2093].forEach(function(f, idx){
+      tone(f, f, 0.45, 'sine', 0.12, 2.45 + idx * 0.09);
+    });
+  }
+  function playWin(){
+    if (muted) return;
+    const notes = [[523.25, 0], [659.25, 0.09], [783.99, 0.18], [1046.5, 0.28], [783.99, 0.42], [1046.5, 0.52]];
+    notes.forEach(function(n){ tone(n[0], n[0] * 1.01, 0.32, 'triangle', 0.19, n[1]); });
+    tone(1567.98, 1567.98, 0.55, 'sine', 0.14, 0.54);
+  }
+  function playLose(){
+    if (muted) return;
+    // 코믹 꽝 (wah-wah-waaah)
+    tone(311.13, 293.66, 0.24, 'sawtooth', 0.14, 0);
+    tone(293.66, 277.18, 0.24, 'sawtooth', 0.14, 0.26);
+    tone(277.18, 246.94, 0.26, 'sawtooth', 0.14, 0.52);
+    tone(246.94, 175.0, 0.65, 'sawtooth', 0.15, 0.80);
+  }
+  return {
+    unlock: unlock, toggle: function(){ setMuted(!muted); }, setFast: setFast,
+    isMuted: function(){ return muted; }, isFast: function(){ return fast; },
+    playVoice: playVoice, stopVoice: stopVoice, syncBtn: syncBtn,
+    playClick: playClick, playCrash: playCrash, playDraw: playDraw, playWin: playWin, playLose: playLose
+  };
 })();
-document.addEventListener('pointerdown', function(){ SFX.unlock(); }, { once: true, passive: true });
-document.addEventListener('click', function(){ SFX.unlock(); }, { once: true });
+document.addEventListener('pointerdown', function(e){
+  SFX.unlock();
+  if (e && e.target && e.target.closest) {
+    const t = e.target.closest('button, a.btn, .mcard, .name-btn, .lobby-chip, .ghost-btn, .brand, .demo-pill');
+    if (t && t.id !== 'btnSound') SFX.playClick();
+  }
+}, { passive: true });
 const COMIC_BEATS = [
-  { t: 0.0, text: '자, 열심히 달린 어른이들을 위한 선물!' },
-  { t: 2.5, text: '우당탕!! 💥' },
-  { t: 3.4, text: '앗… 아무 일도 아니야… 못 본 걸로 해줘! 😅' },
-  { t: 5.5, text: '줍줍… 하나도 안 빠졌어! (아마도)' },
-  { t: 7.6, text: '에헴, 이제 진짜 뽑기 한다!' },
-  { t: 9.9, text: '에헴, 이제 진짜 뽑기 한다! 자, 여기 받아! 🎁' }
+  { t: 0.0, text: '자, 열심히 달린 어른이들을 위한 선물!', voice: './comic-0.mp3' },
+  { t: 3.2, text: '우당탕!! 💥', sfx: 'crash' },
+  { t: 4.5, text: '앗… 아무 일도 아니야… 못 본 걸로 해줘! 😅', voice: './comic-2.mp3' },
+  { t: 7.7, text: '줍줍… 하나도 안 빠졌어! (아마도)', voice: './comic-3.mp3' },
+  { t: 10.9, text: '에헴, 이제 진짜 뽑기 한다!', voice: './comic-4.mp3' },
+  { t: 13.7, text: '에헴, 이제 진짜 뽑기 한다! 자, 여기 받아! 🎁' }
 ];
-const COMIC_END = 10.5;
+const COMIC_END = 14.0;
 const DRAW_END = 3.75;
 
 /* =====================================================================
@@ -1039,7 +1164,7 @@ const S = {
   screen: '', room: null, people: [],
   me: null,                       // 현재 로그인한 참여자 row (manitto_participants)
   entrySelId: null, guessSelName: null,
-  introCut: 0, comicT: 0, comicBeat: -1, comicDone: false,
+  introCut: 0, comicT: 0, comicBeat: -1, comicDone: false, fast: false,
   drawState: 'idle', animT: 0,
   revealTab: 'flip', flipped: {}, revealBuilt: false, revealMatched: false,
   certFromReveal: false, returnToReveal: false,
@@ -1844,25 +1969,57 @@ async function submitPin(){
 }
 
 /* ---------- intro (산타 4컷) ---------- */
+let autoCutTimer = null;
+function clearAutoCut(){ if (autoCutTimer) { clearTimeout(autoCutTimer); autoCutTimer = null; } }
+function syncFastBtn(){
+  const b = el('btnFast');
+  if (!b) return;
+  b.classList.toggle('fast-on', S.fast);
+  b.setAttribute('aria-pressed', S.fast ? 'true' : 'false');
+  b.textContent = S.fast ? '⏩ 2x ON' : '⏩ 2x';
+}
+function toggleFast(){
+  S.fast = !S.fast;
+  SFX.setFast(S.fast);
+  syncFastBtn();
+  if (S.screen === 'intro' && S.introCut < 3 && SFX.isMuted()) {
+    clearAutoCut();
+    const cutAt = S.introCut;
+    const ms = Math.round(CUT_FALLBACK_MS[cutAt] / (S.fast ? 2 : 1));
+    autoCutTimer = setTimeout(function(){ if (S.screen === 'intro' && S.introCut === cutAt) introNext(); }, ms);
+  }
+}
 function goIntro(){
+  clearAutoCut();
   S.introCut = 0; S.comicDone = false; S.comicT = 0; S.comicBeat = -1;
   if (THREE_OK) { resetLid(); goldVisible = true; hero.visible = false; }
   showScreen('intro'); enterScene('talk');
+  syncFastBtn();
   btnNext.hidden = false; btnNext.textContent = '다음 ▶';
   updateIntroUI();
 }
 function updateIntroUI(){
+  clearAutoCut();
   const dots = $$('#introDots i');
   dots.forEach((d, i) => {
     d.classList.toggle('on', i <= S.introCut);
     d.classList.toggle('cur', i === S.introCut);
   });
+  const bp = el('btnPrev');
+  if (bp) bp.hidden = (S.introCut === 0);
   if (S.introCut < 3) {
-    setBubble(CUTS[S.introCut]);
-    SFX.playVoice(S.introCut);
+    const cutAt = S.introCut;
+    setBubble(CUTS[cutAt]);
     btnNext.hidden = false; btnNext.textContent = '다음 ▶';
     comicBoom.hidden = true;
     enterScene('talk');
+    const played = SFX.playVoice(SANTA_VOICES[cutAt], function(){
+      if (S.screen === 'intro' && S.introCut === cutAt) introNext();
+    });
+    if (!played) {
+      const ms = Math.round(CUT_FALLBACK_MS[cutAt] / (S.fast ? 2 : 1));
+      autoCutTimer = setTimeout(function(){ if (S.screen === 'intro' && S.introCut === cutAt) introNext(); }, ms);
+    }
   }
 }
 function setBubble(text){
@@ -1870,8 +2027,23 @@ function setBubble(text){
   popEl(introBubble);
 }
 let boomTimer = null;
+function introPrev(){
+  if (S.screen !== 'intro') return;
+  clearAutoCut();
+  SFX.stopVoice();
+  if (S.introCut >= 3) {
+    S.introCut = 2;
+    S.comicDone = false;
+    comicBoom.hidden = true;
+    updateIntroUI();
+  } else if (S.introCut > 0) {
+    S.introCut--;
+    updateIntroUI();
+  }
+}
 function introNext(){
   if (S.screen !== 'intro') return;
+  clearAutoCut();
   if (S.introCut < 3) {
     S.introCut++;
     if (S.introCut === 3) startComic(); else updateIntroUI();
@@ -1880,13 +2052,14 @@ function introNext(){
   }
 }
 function startComic(){
+  clearAutoCut();
   S.comicT = 0; S.comicBeat = -1; S.comicDone = false;
   btnNext.hidden = true;
+  const bp = el('btnPrev'); if (bp) bp.hidden = false;
   resetCapsules(); resetLid();
   enterScene('comic');
   updateIntroDotsComic();
-  setBubble(COMIC_BEATS[0].text);
-  SFX.playVoice(3);
+  updateComicDom();
 }
 function updateIntroDotsComic(){
   $$('#introDots i').forEach((d, i) => { d.classList.toggle('on', true); d.classList.toggle('cur', i === 3); });
@@ -1897,7 +2070,10 @@ function updateComicDom(){
   for (let i = 0; i < COMIC_BEATS.length; i++) if (t >= COMIC_BEATS[i].t) bi = i;
   if (bi !== S.comicBeat) {
     S.comicBeat = bi;
-    setBubble(COMIC_BEATS[bi].text);
+    const beat = COMIC_BEATS[bi];
+    setBubble(beat.text);
+    if (beat.voice) SFX.playVoice(beat.voice);
+    if (beat.sfx === 'crash') SFX.playCrash();
     if (bi === 1) {
       comicBoom.hidden = false; comicBoom.classList.remove('show'); void comicBoom.offsetWidth; comicBoom.classList.add('show');
       clearTimeout(boomTimer); boomTimer = setTimeout(function(){ comicBoom.hidden = true; comicBoom.classList.remove('show'); }, 1000);
@@ -1910,6 +2086,7 @@ function updateComicDom(){
   }
 }
 function finishIntro(){
+  clearAutoCut();
   SFX.stopVoice();
   if (S.me) markSeen(S.me.id);
   goDraw();
@@ -1930,6 +2107,7 @@ async function triggerDraw(){
   if (S.screen !== 'draw' || S.drawState !== 'idle' || !S.me) return;
   if (isRevealed()) { goReveal(); return; }
   S.drawState = 'anim';
+  SFX.playDraw();
   urnTap.disabled = true; btnShake.disabled = true; urnHint.hidden = true;
   S.mutSeq++;
   if (!S.me.drawn) {
@@ -2052,6 +2230,7 @@ async function submitGuess(selName){
     }
     S.me.guess_name = selName; S.me.guess_correct = ok;
     closeModal();
+    if (ok) SFX.playWin(); else SFX.playLose();
     goGuessResult();
   } catch (e) {
     modalErr.textContent = e.message || '제출하지 못했어요. 다시 시도해 주세요.';
@@ -3076,7 +3255,7 @@ function updateDrawAnim(dt, t){
 
 /* ---------- comic cut animation ---------- */
 function updateComic(dt, t){
-  const ct = S.comicT;
+  const ct = S.comicT * (10.5 / COMIC_END);
   const T = L.tgt, P = L.portrait;
   const sb = { x: T.sx, y: T.sy, z: T.sz, s: T.sscale };
   const home = { x: T.ux, y: T.uy, z: T.uz, s: T.uscale };
@@ -3441,12 +3620,13 @@ function animate(now){
   const dbg = window.__mt;
   if (dbg && dbg.paused) dt = 0;
   clockT += dt;
+  const simDt = (SC.mode === 'comic' && S.screen === 'intro' && S.fast) ? dt * 2.0 : dt;
   if (dt > 0) {
-    if (SC.mode === 'comic' && S.screen === 'intro') { S.comicT += dt; }
+    if (SC.mode === 'comic' && S.screen === 'intro') { S.comicT += simDt; }
     if (SC.mode === 'drawAnim' && S.screen === 'draw') { S.animT += dt; }
   }
   if (THREE_OK) {
-    updateScene(dt, clockT);
+    updateScene(simDt, clockT);
     renderer.render(scene3, camera3);
   }
   if (SC.mode === 'comic' && S.screen === 'intro') updateComicDom();
@@ -3649,10 +3829,12 @@ function boot(){
   SFX.syncBtn();
   const bs = el('btnSound');
   if (bs) bs.onclick = function(){ SFX.toggle(); };
+  const bp = el('btnPrev'); if (bp) bp.onclick = introPrev;
+  const bf = el('btnFast'); if (bf) bf.onclick = toggleFast;
   // 새 방 만들기 기본값
   cTitle.value = 'AI바이브코딩 HRD 실무 전문가 부트캠프 마니또';
   cReveal.value = '2026-12-24T17:00';
-  cMission.value = '다이소 5,000원 이내 선물 + 공개 전까지 몰래 칭찬 1개 이상 하기';
+  cMission.value = '다이소 5,000원 이내 선물 + 공개 전까지 몰래 칭찬 1개 이상 하기 + 공개 전까지 몰래 마니또랑 같이 사진 찍기';
 
   THREE_OK = initThree();
   document.body.classList.toggle('no-webgl', !THREE_OK);
