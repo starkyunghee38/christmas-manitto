@@ -160,7 +160,7 @@ img{max-width:100%;}
 .bubble::after{content:'';position:absolute;bottom:-11px;left:50%;margin-left:-11px;border:12px solid transparent;border-top-color:var(--cream);border-bottom:0;width:0;height:0;}
 .bubble.pop{animation:popIn .32s cubic-bezier(.2,1.2,.3,1) both;}
 .bubble-name{font-weight:800;font-size:12.5px;color:#b3182f;letter-spacing:.02em;margin-bottom:5px;}
-#introText{font-size:18px;line-height:1.62;font-weight:600;color:#241c33;word-break:keep-all;min-height:3em;}
+#introText{font-size:17.5px;line-height:1.68;font-weight:600;color:#241c33;word-break:keep-all;white-space:pre-line;min-height:3em;}
 .intro-actions{margin-top:12px;}
 .comic-boom{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%) rotate(-7deg);z-index:12;
   font-family:var(--font-display);font-size:56px;line-height:1;color:#ffe27a;white-space:nowrap;pointer-events:none;
@@ -180,10 +180,11 @@ img{max-width:100%;}
 .pin-head{font-size:14.5px;font-weight:700;color:#4a3c22;margin-bottom:6px;word-break:keep-all;text-align:center;}
 .pin-who{color:#b3182f;font-family:var(--font-display);font-size:17px;font-weight:400;}
 .pin-demo{font-size:12.5px;color:#7a6a4c;font-weight:700;text-align:center;margin-bottom:4px;}
-.pin-input{width:100%;text-align:center;font-family:var(--font-display);font-size:32px;letter-spacing:.42em;padding:8px 0 8px .42em;
+.pin-input{width:100%;text-align:center;font-family:var(--font-display);font-size:32px;letter-spacing:.34em;text-indent:.34em;padding:8px 12px;
   border-radius:14px;border:2.5px solid #c9a45a;background:#fffdf6;color:#31203a;outline:none;min-height:58px;
   -webkit-appearance:none;appearance:none;}
-.pin-input::placeholder{color:#cbb992;opacity:1;letter-spacing:.2em;font-size:26px;}
+.pin-input:placeholder-shown{letter-spacing:.04em;text-indent:0;}
+.pin-input::placeholder{color:#cbb992;opacity:1;letter-spacing:.04em;font-size:21px;text-align:center;}
 .pin-input:focus{border-color:var(--crimson);box-shadow:0 0 0 4px rgba(201,32,60,.15);}
 .pin-input.small{font-size:26px;min-height:52px;margin-top:8px;}
 
@@ -428,7 +429,9 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
 .home-or{display:flex;align-items:center;gap:8px;margin:14px 0 10px;color:#a08a5f;font-weight:800;font-size:12px;}
 .home-or::before,.home-or::after{content:'';flex:1;height:2px;background:#ecd9b3;border-radius:2px;}
 .field-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.field-2 .pin-input.small{margin-top:0;font-size:22px;min-height:48px;letter-spacing:.22em;padding:4px 0 4px .22em;height:48px;}
+.field-2 .pin-input.small{margin-top:0;font-size:22px;min-height:48px;padding:4px 8px;height:48px;}
+.field-2 .pin-input.small:not(:placeholder-shown){letter-spacing:.22em;text-indent:.22em;}
+.field-2 .pin-input.small::placeholder{font-size:19px;}
 .field-2 .field-label{margin-top:10px;}
 .lobby-code-wrap{display:flex;flex-direction:column;align-items:center;gap:0;margin:2px 0 6px;}
 .lc-label{font-size:12px;font-weight:800;color:#8a7a5c;letter-spacing:.08em;}
@@ -464,7 +467,9 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
 .h-row .btn{min-height:38px;padding:4px 9px;font-size:14px;border-radius:10px;flex:0 0 auto;}
 .h-add{display:flex;gap:6px;align-items:center;margin-top:8px;}
 .h-add .text-input{flex:1 1 auto;min-width:0;min-height:44px;padding:8px 10px;font-size:14.5px;}
-.h-add .pin-input.small{flex:0 0 104px;max-width:104px;min-height:44px;font-size:18px;letter-spacing:.14em;padding:6px 0;border-radius:12px;}
+.h-add .pin-input.small{flex:0 0 104px;max-width:104px;min-height:44px;font-size:18px;padding:6px 8px;border-radius:12px;}
+.h-add .pin-input.small:not(:placeholder-shown){letter-spacing:.14em;text-indent:.14em;}
+.h-add .pin-input.small::placeholder{font-size:16px;}
 .h-add .btn{flex:0 0 auto;min-height:44px;}
 .toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 20px);transform:translateX(-50%);z-index:95;
   max-width:calc(100vw - 32px);background:rgba(8,20,46,.94);color:#ffe8ad;border:1.5px solid rgba(246,196,83,.55);
@@ -508,6 +513,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
 <header id="topbar">
   <button class="brand" id="brandChip" type="button" title="홈으로"><span class="b-ico">🎅</span><span>크리스마스 마니또</span></button>
   <div class="top-actions">
+    <button id="btnSound" class="ghost-btn" type="button" aria-label="배경음 켜기/끄기">🔊</button>
     <button id="btnSkip" class="ghost-btn" type="button" hidden>건너뛰기 ≫</button>
     <button id="btnHost" class="ghost-btn" type="button" hidden>🛠 방장</button>
   </div>
@@ -551,7 +557,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
       <div class="field-2">
         <div>
           <label class="field-label" for="cHostName">방장 이름</label>
-          <input id="cHostName" class="text-input" type="text" maxlength="20" placeholder="예: 김경희" autocomplete="off"/>
+          <input id="cHostName" class="text-input" type="text" maxlength="20" placeholder="예: 피클" autocomplete="off"/>
         </div>
         <div>
           <label class="field-label" for="cHostPin">방장 관리 PIN (4자리)</label>
@@ -563,13 +569,13 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
       <label class="field-label" for="cMission">미션 문구 <span class="fl-note">(+)로 나누면 미션 카드가 나뉘어요</span></label>
       <textarea id="cMission" class="text-input" rows="2" maxlength="200"></textarea>
       <label class="field-label" for="cRoster">(선택) 참여자 명단 미리 올리기 <span class="fl-note">한 줄에 한 명 · 원하면 <b>이름, 4자리PIN</b></span></label>
-      <textarea id="cRoster" class="text-input" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="예)&#10;김경희, 4015&#10;이나은&#10;한예지"></textarea>
+      <textarea id="cRoster" class="text-input" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="예)&#10;피클, 4015&#10;지피티&#10;제미나이&#10;클로드"></textarea>
       <div class="err" id="cErr" role="alert"></div>
       <div class="row">
         <button id="btnCreateBack" class="btn soft" type="button">← 홈으로</button>
         <button id="btnCreate" class="btn primary" type="button">🎄 방 만들기</button>
       </div>
-      <p class="tiny center" style="margin-top:8px">명단은 비워 둬도 돼요. 참여자가 방에서 직접 이름을 올릴 수 있어요.</p>
+      <p class="tiny center" style="margin-top:8px">명단은 비워 둬도 돼요.<br>참여자가 방에서 직접 이름을 올릴 수 있어요.</p>
     </div>
     <div class="spacer"></div>
   </section>
@@ -635,7 +641,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
       <span class="room-chip" id="entryRoomChip"></span>
       <span class="tag">입장</span>
       <h2 class="h2">본인 이름을 선택해 주세요</h2>
-      <p class="hint">이름을 고르고 내 4자리 PIN을 입력하면 마니또 뽑기가 시작돼요.</p>
+      <p class="hint">이름을 고르고 내 4자리 PIN을 입력하면<br>마니또 뽑기가 시작돼요.</p>
       <div class="name-grid" id="entryNames" role="group" aria-label="참여자 이름 선택"></div>
       <div class="pin-panel" id="pinPanel" hidden>
         <div class="pin-head"><span class="pin-who" id="pinWho"></span> <span id="pinHeadRest">님, 입장 코드 4자리를 입력해 주세요</span></div>
@@ -713,7 +719,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
       <div class="wrong-card" id="wrongCard" hidden>
         <div class="w-wink" aria-hidden="true">😉</div>
         <p class="w-top">Ho Ho Ho~ 아쉽지만 땡! <span>🎅😉</span></p>
-        <p class="w-hint">힌트: 방금 고른 그분 말고, <b>다른 분</b>이 오늘 몰래 당신을 챙기고 있었어요!</p>
+        <p class="w-hint">힌트: 방금 고른 그분 말고, <b>다른 분</b>이<br>오늘 몰래 당신을 챙기고 있었어요!</p>
         <p class="w-end">공개 시간에 진짜 산타를 확인해 보세요!</p>
       </div>
       <div id="certArea">
@@ -753,8 +759,8 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
       <div id="revealAll" hidden>
         <div class="chain" id="chainView"></div>
         <div class="link-list" id="linkList"></div>
-        <p class="tiny light center reveal-tip">‘A → B’는 A 님이 B 님을 몰래 챙겨주는 마니또라는 뜻이에요.</p>
-        <p class="tiny light center reveal-tip award-legend" id="awardLegend">🕵️‍♀️ 명탐정 = 추리를 맞힌 사람 · 🎭 연기대상 = 정체를 끝까지 숨긴 마니또</p>
+        <p class="tiny light center reveal-tip">‘A → B’는 A 님이 B 님을<br>몰래 챙겨주는 마니또라는 뜻이에요.</p>
+        <p class="tiny light center reveal-tip award-legend" id="awardLegend">🕵️‍♀️ 명탐정 = 추리를 맞힌 사람<br>🎭 연기대상 = 정체를 끝까지 숨긴 마니또</p>
       </div>
     </div>
   </section>
@@ -783,7 +789,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
     <h3 class="h3" id="regTitle">방에 내 이름 올리기</h3>
     <p class="hint" id="regHint"></p>
     <label class="field-label" for="regName">내 이름</label>
-    <input id="regName" class="text-input" type="text" maxlength="20" placeholder="예: 김경희" autocomplete="off"/>
+    <input id="regName" class="text-input" type="text" maxlength="20" placeholder="예: 피클" autocomplete="off"/>
     <label class="field-label" for="regPin">본인용 4자리 PIN</label>
     <input id="regPin" class="pin-input small" type="tel" inputmode="numeric" maxlength="4" placeholder="4자리" autocomplete="off"/>
     <div class="err" id="regErr" role="alert"></div>
@@ -887,10 +893,62 @@ function kstInputToIso(v){
    1. content (3D 산타 인트로 대사 — 기존 그대로 유지)
    ===================================================================== */
 const CUTS = [
-  'Ho Ho Ho! 크리스마스 이브에도 수업 들으러 나온 착한 어른이들~',
-  '이번 26년도 유난히 많이 힘들었죠? 여기까지 버텨온 것만으로도 정말 대단해요.',
-  '오늘 이후부터, 그리고 다가오는 새해에는 ‘AI바이브코딩 HRD 실무 전문가 부트캠프’ 수업을 통해 놀랍게 많이 성장해 있을 거예요. 많이 행복한 나날이 기다리고 있으니, 모두가 함께 잘 되어서 수료도 웃으며 했으면 좋겠어요. 우리 이제 절반을 넘어가고 있는데, 앞으로도 더 파이팅해 봐요!'
+  'Ho Ho Ho!\n크리스마스 이브에도 수업 들으러 나온\n착한 어른이들~',
+  '이번 26년도 유난히 많이 힘들었죠?\n여기까지 버텨온 것만으로도\n정말 대단해요.',
+  '오늘 이후부터, 그리고 다가오는 새해에는\n‘AI바이브코딩 HRD 실무 전문가 부트캠프’를 통해\n놀랍게 많이 성장해 있을 거예요.\n\n많이 행복한 나날이 기다리고 있으니,\n모두가 함께 잘 되어서\n수료도 웃으며 했으면 좋겠어요.\n\n우리 이제 절반을 넘어가고 있는데,\n앞으로도 더 파이팅해 봐요!'
 ];
+const SANTA_VOICES = ['./santa-1.mp3', './santa-2.mp3', './santa-3.mp3', './santa-4.mp3'];
+const SFX = (function(){
+  const bgm = new Audio('./carol.mp3');
+  bgm.loop = true;
+  bgm.volume = 0.28;
+  bgm.preload = 'auto';
+  const voice = new Audio();
+  voice.volume = 0.96;
+  voice.preload = 'auto';
+  let muted = (function(){ try { return localStorage.getItem('cm_muted') === '1'; } catch(e){ return false; } })();
+  let unlocked = false;
+  function syncBtn(){
+    const b = document.getElementById('btnSound');
+    if (b) { b.textContent = muted ? '🔇' : '🔊'; b.setAttribute('aria-label', muted ? '배경음 켜기' : '배경음 끄기'); }
+  }
+  function unlock(){
+    unlocked = true;
+    if (!muted && bgm.paused) bgm.play().catch(function(){});
+  }
+  function setMuted(m){
+    muted = !!m;
+    try { localStorage.setItem('cm_muted', muted ? '1' : '0'); } catch(e){}
+    syncBtn();
+    if (muted) {
+      try { bgm.pause(); } catch(e){}
+      stopVoice();
+    } else {
+      unlocked = true;
+      bgm.play().catch(function(){});
+    }
+  }
+  function playVoice(idx){
+    if (muted || idx < 0 || idx >= SANTA_VOICES.length) return;
+    unlock();
+    try {
+      voice.pause();
+      voice.src = SANTA_VOICES[idx];
+      voice.currentTime = 0;
+      bgm.volume = 0.10;
+      voice.onended = function(){ bgm.volume = 0.28; };
+      voice.onerror = function(){ bgm.volume = 0.28; };
+      voice.play().catch(function(){ bgm.volume = 0.28; });
+    } catch(e){ bgm.volume = 0.28; }
+  }
+  function stopVoice(){
+    try { voice.pause(); voice.currentTime = 0; } catch(e){}
+    bgm.volume = 0.28;
+  }
+  return { unlock: unlock, toggle: function(){ setMuted(!muted); }, playVoice: playVoice, stopVoice: stopVoice, syncBtn: syncBtn };
+})();
+document.addEventListener('pointerdown', function(){ SFX.unlock(); }, { once: true, passive: true });
+document.addEventListener('click', function(){ SFX.unlock(); }, { once: true });
 const COMIC_BEATS = [
   { t: 0.0, text: '자, 열심히 달린 어른이들을 위한 선물!' },
   { t: 2.5, text: '우당탕!! 💥' },
@@ -1801,6 +1859,7 @@ function updateIntroUI(){
   });
   if (S.introCut < 3) {
     setBubble(CUTS[S.introCut]);
+    SFX.playVoice(S.introCut);
     btnNext.hidden = false; btnNext.textContent = '다음 ▶';
     comicBoom.hidden = true;
     enterScene('talk');
@@ -1827,6 +1886,7 @@ function startComic(){
   enterScene('comic');
   updateIntroDotsComic();
   setBubble(COMIC_BEATS[0].text);
+  SFX.playVoice(3);
 }
 function updateIntroDotsComic(){
   $$('#introDots i').forEach((d, i) => { d.classList.toggle('on', true); d.classList.toggle('cur', i === 3); });
@@ -1850,6 +1910,7 @@ function updateComicDom(){
   }
 }
 function finishIntro(){
+  SFX.stopVoice();
   if (S.me) markSeen(S.me.id);
   goDraw();
 }
@@ -2010,7 +2071,7 @@ function goGuessResult(){
     grTag.textContent = '🎉 정답!'; grTag.className = 'tag';
     grTitle.textContent = '대단한 명탐정이네요!';
     grSay.hidden = false;
-    grSay.innerHTML = '<span class="santa-emoji">🎅</span><span>“Ho Ho Ho! 대단한 추리력이구나! 바로 <b>' + esc(gt) + '</b> 님이 너를 챙겨준 진짜 마니또였어! 메리 크리스마스~ 🎄”</span>';
+    grSay.innerHTML = '<span class="santa-emoji">🎅</span><span>“Ho Ho Ho! 대단한 추리력이구나!<br>바로 <b>' + esc(gt) + '</b> 님이<br>너를 챙겨준 진짜 마니또였어!<br>메리 크리스마스~ 🎄”</span>';
     wrongCard.hidden = true;
     certArea.hidden = false;
     certSave.textContent = '📥 명탐정 상장 PNG 저장하기';
@@ -3585,6 +3646,9 @@ window.addEventListener('orientationchange', function(){ setTimeout(function(){ 
    11. boot
    ===================================================================== */
 function boot(){
+  SFX.syncBtn();
+  const bs = el('btnSound');
+  if (bs) bs.onclick = function(){ SFX.toggle(); };
   // 새 방 만들기 기본값
   cTitle.value = 'AI바이브코딩 HRD 실무 전문가 부트캠프 마니또';
   cReveal.value = '2026-12-24T17:00';
