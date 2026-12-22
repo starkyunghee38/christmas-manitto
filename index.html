@@ -531,6 +531,222 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
   .lc-name{font-size:17px;}
 }
 
+
+/* =====================================================================
+   🎄 익명 인증 트리 커뮤니티 (manitto_posts)
+   ===================================================================== */
+.tree-overlay{align-items:flex-start;overflow-y:auto;padding-top:calc(var(--safe-t) + 10px);padding-bottom:calc(var(--safe-b) + 10px);z-index:80;}
+.tree-sheet{width:min(100%,760px);max-height:calc(100dvh - 20px - var(--safe-t) - var(--safe-b));overflow-y:auto;margin:0 auto;
+  background:var(--cream);color:var(--ink);border-radius:26px;padding:0 14px 22px;position:relative;
+  box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 0 0 2px #f1ddb6, 0 0 0 3px rgba(246,196,83,.28);
+  -webkit-overflow-scrolling:touch;text-align:left;overscroll-behavior:contain;touch-action:pan-y;}
+.tree-head{position:sticky;top:0;z-index:8;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;
+  margin:0 -14px;padding:16px 14px 10px;background:var(--cream);border-radius:26px 26px 0 0;}
+.tree-head .h2{margin:4px 0 0;font-size:23px;}
+.tree-head .btn{flex:0 0 auto;}
+.tree-gate{margin-top:8px;padding:14px 13px 12px;background:#fff8e8;border:2px dashed #e2b45a;border-radius:18px;}
+.tree-gate .h3{margin:6px 0 4px;font-size:20px;}
+.tree-gate .field-2 .field-label{text-align:left;}
+.tree-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 2px;padding:8px 10px;border-radius:13px;
+  background:#f3ead6;border:1.5px solid #e0cba0;font-size:12px;font-weight:800;color:#5c4a28;line-height:1.4;}
+.tree-meta .tm-room{flex:1 1 auto;min-width:0;word-break:keep-all;}
+.tree-meta .tm-reveal{flex:0 0 auto;color:#8a1a2c;white-space:nowrap;}
+.tree-refresh{appearance:none;-webkit-appearance:none;cursor:pointer;min-height:34px;padding:0 10px;border-radius:999px;border:1.5px solid #d9bd82;
+  background:#fffdf7;color:#5c4a28;font-weight:800;font-size:12px;white-space:nowrap;}
+.tree-refresh:active{transform:scale(.96);}
+.tree-stage{position:relative;width:min(100%,360px);margin:6px auto 0;aspect-ratio:320/380;user-select:none;-webkit-user-select:none;}
+.tree-svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 12px 22px rgba(0,0,0,.2));}
+.tree-orn-layer{position:absolute;inset:0;}
+.tree-orn{position:absolute;transform:translate(-50%,-50%);appearance:none;-webkit-appearance:none;cursor:pointer;
+  width:34px;height:34px;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;
+  font-size:18px;line-height:1;transition:transform .12s, box-shadow .15s;touch-action:manipulation;
+  box-shadow:0 3px 8px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.55);}
+.tree-orn:active{transform:translate(-50%,-50%) scale(.86);}
+.tree-orn.orn-gift{background:radial-gradient(circle at 35% 30%, #ffe08a, #f6c453 42%, #c9203c 100%);}
+.tree-orn.orn-praise{background:radial-gradient(circle at 35% 30%, #fff7c9, #ffd75e 55%, #e0a125 100%);animation:ornTwinkle 2.2s ease-in-out infinite;}
+.tree-orn.orn-photo{background:#fffdf6;border-radius:6px;box-shadow:0 3px 8px rgba(0,0,0,.35), inset 0 0 0 2px #e3cfa6, 0 4px 0 #c9a45a;font-size:17px;padding-bottom:2px;}
+.tree-orn.orn-chat{font-size:18px;}
+.tree-orn.orn-chat.c0{background:radial-gradient(circle at 35% 30%, #ffd0d8, #e8556d 65%, #97122a);}
+.tree-orn.orn-chat.c1{background:radial-gradient(circle at 35% 30%, #c9f3e2, #2fa57a 65%, #126242);}
+.tree-orn.orn-chat.c2{background:radial-gradient(circle at 35% 30%, #e6d4ff, #9a6cf0 65%, #5a2fae);}
+.tree-orn.orn-chat.c3{background:radial-gradient(circle at 35% 30%, #ffe6c2, #f59a3c 65%, #b35a0e);}
+.tree-orn.orn-chat.c4{background:radial-gradient(circle at 35% 30%, #cfe6ff, #4a90e8 65%, #1c4f9c);}
+.tree-orn.orn-chat.c5{background:radial-gradient(circle at 35% 30%, #fff0b8, #e6b422 65%, #9c6a0c);}
+@keyframes ornTwinkle{0%,100%{filter:brightness(1);box-shadow:0 3px 8px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.55), 0 0 0 0 rgba(255,215,94,0);}50%{filter:brightness(1.15);box-shadow:0 3px 8px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.55), 0 0 12px 4px rgba(255,215,94,.65);}}
+.tree-tip{text-align:center;font-size:12px;font-weight:800;color:#8a7a5c;margin:2px 0 8px;line-height:1.4;}
+.tree-filters{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;}
+.tree-filter{appearance:none;-webkit-appearance:none;cursor:pointer;min-height:40px;padding:0 11px;border-radius:999px;border:1.5px solid #d9bd82;background:#fffdf7;color:#5c4a28;font-weight:800;font-size:12.5px;white-space:nowrap;touch-action:manipulation;}
+.tree-filter:active{transform:scale(.96);}
+.tree-filter.active{background:linear-gradient(180deg,#ffe08a,#f2b73c);border-color:#b97e10;color:#2c1800;}
+.tree-write-btn{margin-top:10px;}
+.tree-compose{margin-top:10px;background:#fff8e8;border:2px dashed #e2b45a;border-radius:18px;padding:12px 11px 11px;}
+.tree-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px;}
+.tree-tagbtn{appearance:none;-webkit-appearance:none;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid #e2cda0;background:#fffdf7;font-weight:800;font-size:13.5px;color:#4a3c22;padding:6px 8px;touch-action:manipulation;}
+.tree-tagbtn.sel{background:linear-gradient(180deg,#ffe89a,#f6c453);border-color:#b97e10;color:#2c1800;box-shadow:0 0 0 3px rgba(246,196,83,.3);}
+.tree-textarea{width:100%;min-height:84px;border:2px solid #c9a45a;border-radius:14px;background:#fffdf6;padding:10px 12px;
+  font-family:var(--font-body);font-weight:600;font-size:15px;line-height:1.55;color:#241c33;outline:none;resize:vertical;-webkit-appearance:none;appearance:none;}
+.tree-textarea:focus{border-color:var(--crimson);box-shadow:0 0 0 4px rgba(201,32,60,.12);}
+.tree-notice{margin:9px 0 7px;padding:9px 11px;border-radius:13px;background:#fff1cf;border:1.5px solid #e6b84a;color:#6a3c06;font-weight:800;font-size:12.5px;line-height:1.55;word-break:keep-all;}
+.tree-photo-pick{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.tree-photo-pick .tiny{flex:1 1 140px;min-width:0;}
+.tree-photo-bar{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px;align-items:center;}
+.tree-photo-bar .tn-label{font-size:12px;font-weight:800;color:#7a6a4c;}
+.tree-sticker-btn,.tree-size-btn,.tree-tool-btn{appearance:none;-webkit-appearance:none;cursor:pointer;min-height:38px;padding:4px 9px;border-radius:11px;border:2px solid #e2cda0;background:#fffdf7;font-weight:800;font-size:12.5px;color:#3d2c12;white-space:nowrap;touch-action:manipulation;}
+.tree-sticker-btn.sel,.tree-size-btn.sel{background:#ffe89a;border-color:#b97e10;color:#2c1800;}
+.tree-tool-btn:disabled,.tree-size-btn:disabled,.tree-sticker-btn:disabled{opacity:.45;cursor:default;}
+.tree-canvas-wrap{margin-top:6px;border-radius:14px;overflow:hidden;border:2px solid #e2cda0;background:#1c2238;line-height:0;}
+#treeCanvas{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair;}
+.tree-canvas-hint{font-size:12px;font-weight:700;color:#7a6a4c;margin-top:5px;line-height:1.5;word-break:keep-all;}
+.tree-nick-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px;padding:8px 10px;border-radius:12px;background:#f3ead6;border:1.5px dashed #d8bf8c;}
+.tree-nick-row .tn-label{font-size:12px;font-weight:800;color:#7a6a4c;}
+.tree-nick-val{font-weight:900;color:#8a1a2c;font-size:14.5px;}
+.tree-nick-reroll{appearance:none;-webkit-appearance:none;cursor:pointer;min-height:34px;padding:0 10px;border-radius:999px;border:1.5px solid #d9bd82;background:#fffdf7;color:#5c4a28;font-weight:800;font-size:12px;margin-left:auto;white-space:nowrap;}
+.tree-nick-reroll:active{transform:scale(.95);}
+.tree-feed{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+.tree-empty{margin:12px auto 2px;padding:16px 12px;border-radius:16px;background:#f3ead6;border:1.5px dashed #d8bf8c;text-align:center;font-weight:700;color:#6c5c3c;font-size:14px;line-height:1.6;word-break:keep-all;}
+.tree-card{background:#fffdf7;border:2px solid #ecd6a8;border-radius:18px;padding:12px 12px 10px;scroll-margin-top:84px;
+  box-shadow:0 4px 12px rgba(120,80,20,.08);transition:box-shadow .3s,border-color .3s;overflow-wrap:anywhere;}
+.tree-card.flash{border-color:#f0b23a;box-shadow:0 0 0 4px rgba(246,196,83,.5),0 6px 18px rgba(0,0,0,.15);}
+.tc-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.tc-tag{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.4;}
+.tc-tag-gift{background:#ffe1d6;color:#8a1a2c;}
+.tc-tag-praise{background:#fff1c2;color:#7a4a10;}
+.tc-tag-photo{background:#dff1e6;color:#14563a;}
+.tc-tag-chat{background:#e3ecff;color:#1c3f8f;}
+.tc-nick{font-weight:800;font-size:13.5px;color:#3d2c12;}
+.tc-time{margin-left:auto;font-size:11px;font-weight:700;color:#9a8a68;white-space:nowrap;}
+.tc-text{margin:8px 0 0;font-size:15px;line-height:1.6;color:#2a2238;font-weight:600;white-space:pre-wrap;word-break:break-word;}
+.tc-photo{margin-top:9px;}
+.tc-img{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:14px;border:1.5px solid #ecd6a8;background:#f6ecd8;}
+.tc-locked{margin-top:9px;border-radius:16px;padding:18px 10px 16px;text-align:center;position:relative;overflow:hidden;
+  background:repeating-linear-gradient(45deg,#c9203c 0 14px,#a8172e 14px 28px);
+  box-shadow:inset 0 0 0 3px rgba(246,196,83,.8);}
+.tc-locked::before{content:'';position:absolute;left:0;right:0;top:50%;height:24px;margin-top:-4px;
+  background:linear-gradient(180deg,#ffe08a,#e0a125);box-shadow:0 2px 0 #9c6a0c, 0 -2px 0 #9c6a0c;transform:rotate(-9deg) scale(1.15);opacity:.95;}
+.tc-locked-ico{position:relative;font-size:40px;line-height:1;text-shadow:0 3px 8px rgba(0,0,0,.4);}
+.tc-locked-title{position:relative;display:inline-block;margin-top:8px;background:rgba(44,24,0,.88);border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;color:#ffe8ad;line-height:1.4;word-break:keep-all;}
+.tc-locked-sub{position:relative;display:block;margin-top:7px;font-size:11.5px;font-weight:800;color:#fff6e4;text-shadow:0 1px 4px rgba(0,0,0,.65);line-height:1.4;}
+.tc-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;}
+.tc-react{appearance:none;-webkit-appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:4px 10px;border-radius:999px;
+  border:1.5px solid #e6d1a3;background:#fff;font-weight:800;font-size:13.5px;color:#4a3c22;transition:transform .1s,background .15s,border-color .15s;touch-action:manipulation;}
+.tc-react:active{transform:scale(.93);}
+.tc-react.mine{background:#fff1c9;border-color:#e0a125;color:#7a3a00;}
+.tc-react span{font-size:12.5px;}
+.tc-comments{margin-top:8px;border-top:1.5px dashed #ecd6a8;padding-top:7px;display:flex;flex-direction:column;gap:5px;}
+.tc-comment{font-size:13px;line-height:1.5;color:#3d3320;word-break:break-word;}
+.tc-comment b{color:#8a1a2c;font-weight:800;}
+.tc-badge-author{display:inline-block;font-size:10.5px;font-weight:800;color:#fff6e4;background:#c9203c;border-radius:999px;padding:1px 6px;margin-left:1px;vertical-align:1px;line-height:1.55;white-space:nowrap;}
+.tc-c-time{font-size:10.5px;color:#a3936f;font-weight:600;margin-left:4px;white-space:nowrap;}
+.tc-comment-form{display:flex;gap:5px;align-items:center;margin-top:3px;}
+.tc-comment-input{flex:1 1 auto;min-width:0;min-height:42px;border:2px solid #e2cda0;border-radius:12px;background:#fff;padding:7px 10px;
+  font-family:var(--font-body);font-weight:600;font-size:13.5px;color:#241c33;outline:none;-webkit-appearance:none;appearance:none;}
+.tc-comment-input:focus{border-color:var(--crimson);box-shadow:0 0 0 3px rgba(201,32,60,.12);}
+.tc-comment-send{flex:0 0 auto;min-height:42px;min-width:46px;border:0;border-radius:12px;background:linear-gradient(180deg,#ffe08a,#f2b73c);color:#2c1800;font-weight:800;font-size:13px;cursor:pointer;padding:0 10px;box-shadow:0 2px 0 #9c6a0c;touch-action:manipulation;}
+.tc-comment-send:active{transform:translateY(2px);box-shadow:none;}
+.tc-comment-send:disabled{opacity:.6;transform:none;box-shadow:none;}
+@media (min-width:760px){
+  .tree-sheet{padding:0 22px 26px;}
+  .tree-head{margin:0 -22px;padding:20px 22px 12px;}
+  .tree-head .h2{font-size:28px;}
+  .tree-stage{width:min(100%,420px);}
+  .tree-orn{width:42px;height:42px;font-size:22px;}
+  .tree-orn.orn-photo{font-size:20px;}
+  .tree-tags{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .tc-text{font-size:16px;}
+  .tc-nick{font-size:14.5px;}
+  .tc-comment{font-size:13.5px;}
+  .tree-gate{padding:18px 18px 16px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .tree-orn.orn-praise{animation:none;}
+  .tree-card{transition:none;}
+}
+
+
+/* =====================================================================
+   ✍️ 가독성 정리 — 모든 박스 글 가운데 정렬 · 문장 호흡에 맞춘 줄바꿈 보조
+   ===================================================================== */
+.sheet, .modal-card, .tree-sheet, .bubble, .reveal-empty, .wrong-card, .santa-say, .personal,
+.rule-item, .qna-item, .qna-a, .qna-item summary, .lobby-meta, .lobby-chip, .h-row, .host-code-line,
+.tree-gate, .tree-compose, .tree-card, .tree-meta, .tree-empty, .tree-tip, .tree-notice, .tree-nick-row,
+.tree-photo-pick, .tree-canvas-hint, .tc-locked, .tc-text, .tc-comment, .tc-head,
+.info-sheet, .admin-sheet, .hint, .tiny, .note, .sub, .cert-note, .result-lead, .secret-note,
+.m-txt, .tm-sub, .tm-head, .lc-name, .lc-state, .field-label, .adm-label, .adm-head, .err, .toast,
+.bubble-name, #introText, .tree-head, .tree-gate .hint, .tree-gate .tiny, .tree-gate .field-2 .field-label,
+.tc-locked-title, .tc-locked-sub, .tc-badge-author, .tc-flag{ text-align:center !important; }
+
+/* 문장이 단어 중간에서 어색하게 잘리지 않도록 */
+.sheet, .modal-card, .tree-sheet, .bubble, .rule-item, .qna-a, .tc-text, .tc-comment, .hint, .note, .tiny, .err, .toast,
+.tc-locked, .tree-notice, .tree-canvas-hint, .tree-empty, .reveal-empty, .personal, .wrong-card, .santa-say{ word-break:keep-all; }
+
+/* 라벨·안내 문구 줄바꿈(설명 노트는 다음 줄로) */
+.fl-note{display:block;margin-top:3px;}
+.hint{line-height:1.7;}
+.rule-item{line-height:1.7;}
+.qna-a{line-height:1.7;}
+.tc-text{padding:0 3px;}
+
+/* 박스 안 정렬: flex 행들 */
+.tc-head, .tc-actions, .tree-filters, .tree-meta, .tree-photo-pick, .tree-photo-bar, .tree-nick-row,
+.adm-pins-head, .home-or, .tm-head, .tm-grid{ justify-content:center; }
+.tc-time{ margin-left:0; }
+.tree-nick-reroll{ margin-left:0; }
+.lobby-chip{ align-items:center; text-align:center; }
+.lobby-list-head{ justify-content:center; }
+.lobby-list-head .btn{ margin-left:6px; }
+.mission{ justify-content:center; text-align:center; }
+.mission > div{ flex:1 1 auto; text-align:center; }
+.h-name{ text-align:center; }
+.chain, .link-row{ justify-content:center; text-align:center; }
+.p-row{ justify-content:center; text-align:center; }
+.personal .p-btns{ justify-content:center; }
+.santa-say{ align-items:center; }
+.tm-head{ text-align:center; }
+.share-link{ text-align:center; }
+
+/* 입력칸 내부 글자 가운데 정렬 */
+.text-input, textarea.text-input, input[type="datetime-local"].text-input,
+.tree-textarea, .tc-comment-input, .adm-textarea{ text-align:center; }
+
+/* 헤더: 제목 가운데 · 닫기 버튼은 우측 상단 고정 */
+.adm-head{ display:block; position:relative; text-align:center; }
+.adm-head > div{ padding:0 58px; }
+.adm-head > .btn{ position:absolute; right:0; top:0; }
+.tree-head{ justify-content:center; text-align:center; position:relative; }
+.tree-head > div{ padding:0 58px; }
+.tree-head > .btn{ position:absolute; right:14px; top:16px; }
+
+/* Q&A 질문(summary): 가운데 정렬 + 화살표 우측 고정 */
+.qna-item summary{ display:block; position:relative; text-align:center; padding:12px 36px; line-height:1.5; }
+.qna-item summary::after{ position:absolute; right:14px; top:50%; transform:translateY(-50%); margin:0; }
+.qna-item[open] summary::after{ transform:translateY(-50%) rotate(180deg); }
+
+/* 트리 커뮤니티 카드·입력칸 세부 */
+.tree-card .tc-comment-form{ justify-content:center; }
+.tree-compose .row{ justify-content:center; }
+.tree-feed .tree-empty{ text-align:center; }
+@media (min-width:760px){
+  .tree-head > .btn{ right:22px; top:20px; }
+}
+
+/* 트리 메타 박스는 세로 가운데 정렬, 스티커/크기 라벨은 한 줄 차지 */
+.tree-meta{ flex-direction:column; align-items:center; gap:4px; }
+.tree-meta .tm-room{ flex:0 0 auto; }
+.tree-photo-bar .tn-label{ display:block; width:100%; text-align:center; }
+@media (max-width:759px){
+  .adm-head .h2{ font-size:21px; }
+  .tree-head .h2{ font-size:21px; }
+  .adm-head > div{ padding:0 48px; }
+  .tree-head > div{ padding:0 48px; }
+}
+@media (max-width:350px){
+  #topbar{ gap:4px; }
+  .top-actions{ gap:3px; }
+  .ghost-btn, .demo-pill{ padding:0 6px; font-size:11.5px; }
+  .brand{ padding:0 8px; }
+}
+
+
 </style>
 </head>
 <body>
@@ -545,6 +761,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
   <div class="top-actions">
     <button id="btnSound" class="ghost-btn" type="button" aria-label="배경음 켜기/끄기">🔊</button>
     <button id="btnRules" class="ghost-btn" type="button" aria-label="마니또 규칙 보기">📜 규칙</button>
+    <button id="btnTree" class="ghost-btn" type="button" aria-label="마니또 익명 인증 트리 열기">🎄 트리</button>
     <button id="btnSkip" class="ghost-btn" type="button" hidden>건너뛰기 ≫</button>
     <button id="btnHost" class="ghost-btn" type="button" hidden>🛠 방장</button>
     <button id="btnQna" class="ghost-btn" type="button" aria-label="자주 하는 질문 보기">❓ Q&A</button>
@@ -559,7 +776,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
     <div class="sheet wait-sheet" id="homeCard">
       <span class="tag">🎄 2026 크리스마스 이브</span>
       <h1 class="title-xl">크리스마스<br>마니또</h1>
-      <p class="sub">실시간 방으로 함께하는 마니또 뽑기</p>
+      <p class="sub">실시간 방으로 함께하는<br>마니또 뽑기</p>
       <div class="home-sec">
         <label class="field-label" for="joinCode" style="text-align:center">🎫 방 번호 4자리로 참여하기</label>
         <div class="row" style="margin-top:6px">
@@ -573,7 +790,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
       </div>
       <div class="home-or"><span>또는</span></div>
       <button id="btnOpenCreate" class="btn soft wide big" type="button">🎅 방장: 새 방 만들기</button>
-      <p class="note" style="margin-bottom:0">방장이 방을 만들면 <b>4자리 방 번호</b>가 발급돼요.<br>친구들은 그 번호(또는 초대 링크)로 바로 들어옵니다!</p>
+      <p class="note" style="margin-bottom:0">방장이 방을 만들면 <b>4자리 방 번호</b>가 발급돼요.<br>친구들은 그 번호(또는 초대 링크)로<br>바로 들어옵니다!</p>
     </div>
     <div class="spacer"></div>
   </section>
@@ -581,7 +798,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
   <!-- ── create room (host) ── -->
   <section id="scr-create" class="screen">
     <div class="spacer"></div>
-    <div class="sheet" style="text-align:left">
+    <div class="sheet">
       <span class="tag">🎅 방장</span>
       <h2 class="h2">새 마니또 방 만들기</h2>
       <label class="field-label" for="cTitle">방 이름</label>
@@ -638,14 +855,14 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
         <button id="btnRefresh" class="btn ghost-dark" type="button">🔄 새로고침</button>
       </div>
       <div class="lobby-grid" id="lobbyList"></div>
-      <p class="tiny" id="lobbyEmpty" hidden style="text-align:center;margin-top:8px">아직 아무도 없어요. 첫 번째로 이름을 올려 보세요!</p>
+      <p class="tiny" id="lobbyEmpty" hidden style="text-align:center;margin-top:8px">아직 아무도 없어요.<br>첫 번째로 이름을 올려 보세요!</p>
       <div class="row">
         <button id="btnRegOpen" class="btn primary wide" type="button">＋ 내 이름 올리기</button>
       </div>
       <div class="row">
         <button id="btnHostOpen" class="btn soft" type="button">🔐 방장 관리</button>
       </div>
-      <p class="tiny center" style="margin-top:8px">참여자 목록은 5초마다 자동 새로고침돼요 · 방장이 매칭을 시작하면 이 화면이 자동으로 넘어가요!</p>
+      <p class="tiny center" style="margin-top:8px">참여자 목록은 5초마다 자동 새로고침돼요.<br>방장이 매칭을 시작하면 이 화면이 자동으로 넘어가요!</p>
     </div>
     <div class="spacer"></div>
   </section>
@@ -678,7 +895,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
       <p class="hint">이름을 고르고 내 4자리 PIN을 입력하면<br>마니또 뽑기가 시작돼요.</p>
       <div class="name-grid" id="entryNames" role="group" aria-label="참여자 이름 선택"></div>
       <div class="pin-panel" id="pinPanel" hidden>
-        <div class="pin-head"><span class="pin-who" id="pinWho"></span> <span id="pinHeadRest">님, 입장 코드 4자리를 입력해 주세요</span></div>
+        <div class="pin-head"><span class="pin-who" id="pinWho"></span> <span id="pinHeadRest">님, 입장 코드 4자리를<br>입력해 주세요</span></div>
         <input id="pinInput" class="pin-input" type="tel" inputmode="numeric" maxlength="4" pattern="[0-9]*" autocomplete="one-time-code" placeholder="4자리" aria-label="4자리 PIN"/>
         <div class="err" id="pinErr" role="alert"></div>
         <div class="row">
@@ -698,14 +915,14 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
     <div class="draw-head">
       <span class="tag on-dark">🎁 제비뽑기</span>
       <h2 class="h2 light">통을 흔들어 뽑아요!</h2>
-      <p class="hint light" id="drawSub">황금 캡슐이 나올 때까지 신나게 흔들어 주세요</p>
+      <p class="hint light" id="drawSub">황금 캡슐이 나올 때까지<br>신나게 흔들어 주세요</p>
     </div>
     <button id="urnTap" class="urn-tap" type="button" aria-label="제비뽑기 통 흔들기">
       <span class="urn-hint" id="urnHint">👆 통을 톡톡!</span>
     </button>
     <div class="draw-foot">
       <button id="btnShake" class="btn primary big wide" type="button">🫨 흔들어서 뽑기!</button>
-      <p class="tiny light">화면 속 제비뽑기 통을 콕 눌러도 돼요</p>
+      <p class="tiny light">화면 속 제비뽑기 통을<br>콕 눌러도 돼요</p>
     </div>
   </section>
 
@@ -714,13 +931,13 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
     <div class="spacer"></div>
     <div class="sheet result-sheet" id="resSheet">
       <span class="tag">🎉 짜잔!</span>
-      <p class="result-lead"><b id="resMe"></b> 님이 챙겨줄 마니또는…</p>
+      <p class="result-lead"><b id="resMe"></b> 님이 챙겨줄<br>마니또는…</p>
       <div class="result-name" id="resName"></div>
-      <p class="secret-note" id="secretNote">🤫 비밀이에요! 공개 전까지 아무에게도 알려주지 않기!</p>
+      <p class="secret-note" id="secretNote">🤫 비밀이에요!<br>공개 전까지 아무에게도 알려주지 않기!</p>
       <div class="missions" id="missions"></div>
       <div class="team-missions" id="teamMissions" hidden></div>
       <button id="btnToGuess" class="btn primary wide" type="button" data-act="guess">🕵️ 나를 챙겨준 마니또 추리하러 가기 ▶</button>
-      <p class="tiny" id="resFoot">결과는 이 방에 저장돼요 · 다시 열면 바로 볼 수 있어요</p>
+      <p class="tiny" id="resFoot">결과는 이 방에 저장돼요.<br>다시 열면 바로 볼 수 있어요</p>
       <div class="row">
         <button id="btnResultSwitch" class="btn ghost-dark" type="button">↩ 다른 사람으로 입장</button>
       </div>
@@ -760,7 +977,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
       <div id="certArea">
         <div class="cert-frame"><img id="certImg" alt="자동 발급된 명탐정 상장 이미지"></div>
         <a id="certSave" class="btn primary wide" href="#" download="명탐정-상장.png">📥 명탐정 상장 PNG 저장하기</a>
-        <p class="cert-note">이미지를 길게 눌러 사진에 저장해도 돼요!</p>
+        <p class="cert-note">이미지를 길게 눌러<br>사진에 저장해도 돼요!</p>
       </div>
       <div style="margin-top:8px">
         <button id="btnGrNext" class="btn soft wide" type="button">⏰ 전체 공개까지</button>
@@ -789,7 +1006,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
           <button id="btnFlipAll" class="btn small primary" type="button">전체 뒤집기 ✨</button>
         </div>
         <div class="card-grid" id="cardGrid"></div>
-        <p class="tiny light center reveal-tip">카드를 하나씩 눌러 뒤집어 보세요! 🎁 앞면은 “OOO 님이 챙겨줄 마니또는?”</p>
+        <p class="tiny light center reveal-tip">카드를 하나씩 눌러 뒤집어 보세요! 🎁<br>앞면은 “OOO 님이 챙겨줄 마니또는?”</p>
       </div>
       <div id="revealAll" hidden>
         <div class="chain" id="chainView"></div>
@@ -819,7 +1036,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
 
 <!-- ── participant self registration / set PIN ── -->
 <div id="regSheet" class="overlay" hidden>
-  <div class="sheet modal-card" style="text-align:left" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+  <div class="sheet modal-card" role="dialog" aria-modal="true" aria-labelledby="regTitle">
     <span class="tag" id="regTag">＋ 내 이름 올리기</span>
     <h3 class="h3" id="regTitle">방에 내 이름 올리기</h3>
     <p class="hint" id="regHint"></p>
@@ -871,7 +1088,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
       <button id="btnMatch" class="btn primary wide big" type="button">🎄 매칭 시작하기!</button>
     </div>
     <p class="tiny" id="hostMatchNote" style="text-align:center;margin-top:6px"></p>
-    <p class="tiny" style="margin-top:8px">ⓘ 매칭 후에 명단을 바꾸거나 다시 매칭하면 뽑기·추리 기록이 초기화돼요. 공개 시각은 언제든 조정할 수 있어요.</p>
+    <p class="tiny" style="margin-top:8px">ⓘ 매칭 후에 명단을 바꾸거나 다시 매칭하면<br>뽑기·추리 기록이 초기화돼요.<br>공개 시각은 언제든 조정할 수 있어요.</p>
   </div>
 </div>
 
@@ -881,16 +1098,16 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
     <div class="adm-head">
       <div>
         <span class="tag">📜 이용 안내</span>
-        <h2 class="h2" id="rulesTitle">크리스마스 마니또 규칙</h2>
+        <h2 class="h2" id="rulesTitle">크리스마스<br>마니또 규칙</h2>
       </div>
       <button id="rulesClose" class="btn soft small" type="button">닫기 ✕</button>
     </div>
     <div class="rule-list">
-      <div class="rule-item"><b>1️⃣ 방 번호로 입장 & 내 PIN 정하기</b>방장이 알려준 4자리 방 번호로 들어와서 내 이름을 등록(또는 선택)하고, 나만 아는 4자리 PIN 번호를 정해요. (다른 사람과 겹치지 않는 숫자!)</div>
-      <div class="rule-item"><b>2️⃣ 매칭 완료 후 마니또 뽑기</b>방장이 매칭을 시작하면 산타의 3D 뽑기 통에서 내가 몰래 챙겨줄 마니또를 뽑을 수 있어요. (홀수 인원이어도 빠짐없이 1명씩 연결돼요!)</div>
-      <div class="rule-item"><b>3️⃣ 비밀 미션 수행 & 완료 체크</b>전체 공개 전까지 미션을 몰래 수행하고, 내 화면에서 체크해 주세요. 미션 진행 현황은 다 같이 보이지만 내가 누구를 챙기는지는 비밀이에요.</div>
-      <div class="rule-item"><b>4️⃣ 명탐정 추리 (딱 1번!)</b>전체 공개 시각 전까지 “나를 챙겨주는 마니또는 누구일까?”를 딱 1번 제출할 수 있어요. 맞히면 <b>명탐정 상장 이미지</b>가 발급돼요!</div>
-      <div class="rule-item"><b>5️⃣ 전체 공개 타임!</b>설정한 공개 시각이 되면 모든 사람의 마니또 카드와 짝이 한꺼번에 공개됩니다. 🎄</div>
+      <div class="rule-item"><b>1️⃣ 방 번호로 입장 & 내 PIN 정하기</b>방장이 알려준 4자리 방 번호로 들어와서<br>내 이름을 등록(또는 선택)하고,<br>나만 아는 4자리 PIN 번호를 정해요.<br>(다른 사람과 겹치지 않는 숫자!)</div>
+      <div class="rule-item"><b>2️⃣ 매칭 완료 후 마니또 뽑기</b>방장이 매칭을 시작하면<br>산타의 3D 뽑기 통에서<br>내가 몰래 챙겨줄 마니또를 뽑을 수 있어요.<br>(홀수 인원이어도 빠짐없이 1명씩 연결돼요!)</div>
+      <div class="rule-item"><b>3️⃣ 비밀 미션 수행 & 완료 체크</b>전체 공개 전까지 미션을 몰래 수행하고,<br>내 화면에서 체크해 주세요.<br>미션 진행 현황은 다 같이 보이지만<br>내가 누구를 챙기는지는 비밀이에요.</div>
+      <div class="rule-item"><b>4️⃣ 명탐정 추리 (딱 1번!)</b>전체 공개 시각 전까지<br>“나를 챙겨주는 마니또는 누구일까?”를<br>딱 1번 제출할 수 있어요.<br>맞히면 <b>명탐정 상장 이미지</b>가 발급돼요!</div>
+      <div class="rule-item"><b>5️⃣ 전체 공개 타임!</b>설정한 공개 시각이 되면<br>모든 사람의 마니또 카드와 짝이<br>한꺼번에 공개됩니다. 🎄</div>
     </div>
   </div>
 </div>
@@ -905,49 +1122,209 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
       </div>
       <button id="qnaClose" class="btn soft small" type="button">닫기 ✕</button>
     </div>
-    <p class="hint" style="margin-top:4px">궁금한 질문을 누르면 답변이 펼쳐져요!</p>
+    <p class="hint" style="margin-top:4px">궁금한 질문을 누르면<br>답변이 펼쳐져요!</p>
     <div class="qna-list">
       <details class="qna-item">
         <summary>Q. 방장 PIN은 언제 사용하나요?</summary>
-        <div class="qna-a">방을 만든 뒤 상단 <b>[🛠 방장]</b> 버튼을 눌러 방을 관리할 때 쓰는 비밀번호예요.<br>• 참여자가 다 모인 뒤 [매칭 시작하기] 누를 때<br>• 공개 시각이나 미션 내용을 수정할 때<br>• 참여자가 본인 PIN을 잊어버려 초기화해 줄 때 사용합니다. (참여자 입장용 4자리 PIN과는 별개예요!)</div>
+        <div class="qna-a">방을 만든 뒤 상단 <b>[🛠 방장]</b> 버튼을 눌러<br>방을 관리할 때 쓰는 비밀번호예요.<br>• 참여자가 다 모인 뒤 [매칭 시작하기] 누를 때<br>• 공개 시각이나 미션 내용을 수정할 때<br>• 참여자가 본인 PIN을 잊어버려 초기화해 줄 때<br>사용합니다.<br>(참여자 입장용 4자리 PIN과는 별개예요!)</div>
       </details>
       <details class="qna-item">
         <summary>Q. 입장할 때 정한 내 4자리 PIN을 깜빡했어요!</summary>
-        <div class="qna-a">방장에게 [🛠 방장] 관리 화면에서 내 PIN을 초기화해 달라고 부탁해 주세요. 초기화 후 다시 내 이름을 눌러 새 4자리 PIN을 정하고 입장하면 됩니다.</div>
+        <div class="qna-a">방장에게 [🛠 방장] 관리 화면에서<br>내 PIN을 초기화해 달라고 부탁해 주세요.<br>초기화 후 다시 내 이름을 눌러<br>새 4자리 PIN을 정하고 입장하면 됩니다.</div>
       </details>
       <details class="qna-item">
         <summary>Q. 4자리 PIN 입력이 안 되고 중복된다고 나와요!</summary>
-        <div class="qna-a">같은 방에서 이미 다른 분이 똑같은 숫자(예: 0000, 1234)를 쓰고 있으면 겹치지 않도록 등록이 제한돼요. 다른 4자리 숫자를 입력해 주세요!</div>
+        <div class="qna-a">같은 방에서 이미 다른 분이<br>똑같은 숫자(예: 0000, 1234)를 쓰고 있으면<br>겹치지 않도록 등록이 제한돼요.<br>다른 4자리 숫자를 입력해 주세요!</div>
       </details>
       <details class="qna-item">
         <summary>Q. 참여 인원이 홀수이면 한 명은 못 뽑나요?</summary>
-        <div class="qna-a">아니요! 3명 이상이면 홀수 인원이어도 모든 사람이 한 명씩 주고받도록 하나의 순환 고리(A→B→C→A)로 매칭되니 걱정하지 마세요.</div>
+        <div class="qna-a">아니요! 3명 이상이면 홀수 인원이어도<br>모든 사람이 한 명씩 주고받도록<br>하나의 순환 고리(A→B→C→A)로 매칭되니<br>걱정하지 마세요.</div>
       </details>
       <details class="qna-item">
         <summary>Q. 매칭한 뒤에 사람을 추가하거나 다시 매칭하면 어떻게 되나요?</summary>
-        <div class="qna-a">매칭 시작 후 참여자를 추가·삭제하거나 [다시 매칭]을 누르면 지금까지 뽑은 결과와 추리 기록이 전부 초기화돼요. 모든 인원이 들어온 것을 확인한 뒤 매칭을 시작해 주세요.</div>
+        <div class="qna-a">매칭 시작 후 참여자를 추가·삭제하거나<br>[다시 매칭]을 누르면<br>지금까지 뽑은 결과와 추리 기록이<br>전부 초기화돼요.<br>모든 인원이 들어온 것을 확인한 뒤<br>매칭을 시작해 주세요.</div>
       </details>
       <details class="qna-item">
         <summary>Q. 마니또 추리는 여러 번 바꿀 수 있나요?</summary>
-        <div class="qna-a">아니요! 공개 시각 전까지 <b>딱 1번만</b> 제출할 수 있고, 한 번 제출하면 수정이나 취소가 안 돼요. 신중하게 골라 주세요!</div>
+        <div class="qna-a">아니요! 공개 시각 전까지 <b>딱 1번만</b> 제출할 수 있고,<br>한 번 제출하면 수정이나 취소가 안 돼요.<br>신중하게 골라 주세요!</div>
       </details>
       <details class="qna-item">
         <summary>Q. 산타 목소리나 효과음이 안 들려요!</summary>
-        <div class="qna-a">휴대폰이 무음/진동 모드면 소리가 안 나올 수 있어요. 벨소리 모드로 켜고 화면 아무 곳이나 터치하거나 상단 <b>🔊</b> 버튼을 확인해 주세요.<br><b>카톡 안에서 화면을 열 경우</b> 소리가 막힐 수 있으니, 우측 메뉴(⋮)에서 <b>[다른 브라우저(Safari/Chrome)로 열기]</b>를 눌러 보세요.</div>
+        <div class="qna-a">휴대폰이 무음/진동 모드면<br>소리가 안 나올 수 있어요.<br>벨소리 모드로 켜고 화면 아무 곳이나 터치하거나<br>상단 <b>🔊</b> 버튼을 확인해 주세요.<br><b>카톡 안에서 화면을 열 경우</b><br>소리가 막힐 수 있으니, 우측 메뉴(⋮)에서<br><b>[다른 브라우저(Safari/Chrome)로 열기]</b>를<br>눌러 보세요.</div>
       </details>
       <details class="qna-item">
         <summary>Q. 명탐정 상장 이미지 저장이 잘 안 돼요!</summary>
-        <div class="qna-a"><b>카톡 안에서 화면을 열 경우</b> 다운로드 버튼이 바로 동작하지 않을 수 있어요. 상장 이미지를 길게 눌러 <b>[사진에 저장]</b>을 선택하시거나, [다른 브라우저로 열기]로 열어서 저장해 주세요.</div>
+        <div class="qna-a"><b>카톡 안에서 화면을 열 경우</b><br>다운로드 버튼이 바로 동작하지 않을 수 있어요.<br>상장 이미지를 길게 눌러 <b>[사진에 저장]</b>을<br>선택하시거나, [다른 브라우저로 열기]로 열어서<br>저장해 주세요.</div>
       </details>
       <details class="qna-item">
         <summary>Q. 미션 완료 체크를 누르면 내 마니또가 누구인지 들키나요?</summary>
-        <div class="qna-a">아니요! 다른 사람 화면에는 내가 미션을 몇 개 완료했는지(예: 2/3, 🏅 3/3)만 공유될 뿐, 내가 누구를 챙겨주는지는 공개 시각 전까지 절대 보이지 않아요.</div>
+        <div class="qna-a">아니요! 다른 사람 화면에는<br>내가 미션을 몇 개 완료했는지(예: 2/3, 🏅 3/3)만<br>공유될 뿐, 내가 누구를 챙겨주는지는<br>공개 시각 전까지 절대 보이지 않아요.</div>
       </details>
     </div>
   </div>
 </div>
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+
+<!-- ── 🎄 익명 인증 트리 커뮤니티 ── -->
+<div id="treePanel" class="overlay tree-overlay" hidden>
+  <div id="treeSheet" class="tree-sheet" role="dialog" aria-modal="true" aria-labelledby="treeTitle">
+    <header class="tree-head">
+      <div>
+        <span class="tag">🎄 트리</span>
+        <h2 class="h2" id="treeTitle">우리 반 비밀<br>마니또 트리</h2>
+      </div>
+      <button id="treeClose" class="btn soft small" type="button">닫기 ✕</button>
+    </header>
+
+    <!-- 1회 인증 게이트 -->
+    <section id="treeGate" class="tree-gate">
+      <span class="tag">🔐 우리 반 전용</span>
+      <h3 class="h3">방 번호 + 방장 PIN으로 입장</h3>
+      <p class="hint">처음 한 번만 인증하면<br>이 기기에서는 다음부터 바로 열려요!</p>
+      <div class="field-2">
+        <div>
+          <label class="field-label" for="treeGateCode">방 번호 4자리</label>
+          <input id="treeGateCode" class="pin-input small" type="tel" inputmode="numeric" maxlength="4" placeholder="방 번호" autocomplete="off"/>
+        </div>
+        <div>
+          <label class="field-label" for="treeGatePin">방장 PIN 4자리</label>
+          <input id="treeGatePin" class="pin-input small" type="tel" inputmode="numeric" maxlength="4" placeholder="방장 PIN" autocomplete="off"/>
+        </div>
+      </div>
+      <div class="err" id="treeGateErr" role="alert"></div>
+      <button id="treeGateBtn" class="btn primary wide" type="button">🎄 트리 입장하기</button>
+      <p class="tiny center" style="margin-top:8px">방 번호와 방장 PIN은<br>방을 만든 분(또는 단체방 공지)에게 물어보세요.</p>
+    </section>
+
+    <!-- 트리 본문 -->
+    <section id="treeMain" hidden>
+      <div class="tree-meta" id="treeMeta"></div>
+      <div class="tree-stage" aria-label="마니또 트리">
+        <svg class="tree-svg" viewBox="0 0 320 380" aria-hidden="true">
+          <defs>
+            <linearGradient id="trG1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#35ad78"/><stop offset="1" stop-color="#126242"/>
+            </linearGradient>
+            <linearGradient id="trG2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#27935f"/><stop offset="1" stop-color="#0e4f36"/>
+            </linearGradient>
+            <linearGradient id="trG3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1d7f56"/><stop offset="1" stop-color="#0b3d2b"/>
+            </linearGradient>
+            <radialGradient id="trStar" cx="50%" cy="40%" r="65%">
+              <stop offset="0" stop-color="#fff8d4"/><stop offset="0.55" stop-color="#f6c453"/><stop offset="1" stop-color="#dd9d22"/>
+            </radialGradient>
+            <radialGradient id="trGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffe89a" stop-opacity="0.75"/><stop offset="1" stop-color="#ffe89a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- 눈 바닥 -->
+          <ellipse cx="160" cy="356" rx="132" ry="18" fill="#eaf3ff" opacity=".9"/>
+          <!-- 나무 기둥 -->
+          <rect x="142" y="300" width="36" height="24" rx="6" fill="#7a4a22"/>
+          <!-- 아래 가지 -->
+          <path d="M160 170 L24 304 Q18 314 32 314 L288 314 Q302 314 296 304 Z" fill="url(#trG3)" stroke="#0a3324" stroke-width="3" stroke-linejoin="round"/>
+          <!-- 중간 가지 -->
+          <path d="M160 96 L60 226 Q55 236 68 236 L252 236 Q265 236 260 226 Z" fill="url(#trG2)" stroke="#0a3324" stroke-width="3" stroke-linejoin="round"/>
+          <!-- 위 가지 -->
+          <path d="M160 30 L96 144 Q92 154 104 154 L216 154 Q228 154 224 144 Z" fill="url(#trG1)" stroke="#0a3324" stroke-width="3" stroke-linejoin="round"/>
+          <!-- 가지 끝 눈 -->
+          <path d="M98 153 q12.4 -11 24.8 0 q12.4 -11 24.8 0 q12.4 -11 24.8 0 q12.4 -11 24.8 0 q12.4 -11 24.8 0" fill="none" stroke="#f2f8ff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+          <path d="M62 235 q14 -12 28 0 q14 -12 28 0 q14 -12 28 0 q14 -12 28 0 q14 -12 28 0 q14 -12 28 0 q14 -12 28 0" fill="none" stroke="#f2f8ff" stroke-width="5.5" stroke-linecap="round" opacity=".85"/>
+          <path d="M26 313 q13.4 -12 26.8 0 q13.4 -12 26.8 0 q13.4 -12 26.8 0 q13.4 -12 26.8 0 q13.4 -12 26.8 0 q13.4 -12 26.8 0 q13.4 -12 26.8 0 q13.4 -12 26.8 0 q13.4 -12 26.8 0 q13.4 -12 26.8 0" fill="none" stroke="#f2f8ff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+          <!-- 전구 가랜드 -->
+          <g>
+            <circle cx="132" cy="108" r="4" fill="#f6c453"/>
+            <circle cx="160" cy="82" r="4.5" fill="#ff6b6b"/>
+            <circle cx="188" cy="108" r="4" fill="#8ff0b4"/>
+            <circle cx="112" cy="176" r="4.5" fill="#ff6b6b"/>
+            <circle cx="145" cy="164" r="4" fill="#f6c453"/>
+            <circle cx="178" cy="176" r="4.5" fill="#9fd0ff"/>
+            <circle cx="208" cy="190" r="4" fill="#f6c453"/>
+            <circle cx="86" cy="252" r="4.5" fill="#f6c453"/>
+            <circle cx="118" cy="238" r="4" fill="#8ff0b4"/>
+            <circle cx="160" cy="258" r="4.5" fill="#ff6b6b"/>
+            <circle cx="202" cy="240" r="4" fill="#f6c453"/>
+            <circle cx="234" cy="256" r="4.5" fill="#9fd0ff"/>
+            <circle cx="62" cy="296" r="4" fill="#ff6b6b"/>
+            <circle cx="112" cy="290" r="4.5" fill="#f6c453"/>
+            <circle cx="210" cy="292" r="4" fill="#8ff0b4"/>
+            <circle cx="258" cy="296" r="4.5" fill="#f6c453"/>
+          </g>
+          <!-- 선물상자 화분 -->
+          <rect x="116" y="318" width="88" height="42" rx="10" fill="#c9203c" stroke="#97122a" stroke-width="3"/>
+          <rect x="116" y="334" width="88" height="12" fill="#f6c453"/>
+          <rect x="152" y="318" width="16" height="42" fill="#f6c453"/>
+          <path d="M160 320 q-18 -22 -30 -6 q10 12 30 6 Z" fill="#f6c453" stroke="#e0a125" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M160 320 q18 -22 30 -6 q-10 12 -30 6 Z" fill="#f6c453" stroke="#e0a125" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="160" cy="319" r="6" fill="#ffe08a" stroke="#e0a125" stroke-width="2"/>
+          <!-- 별 -->
+          <circle cx="160" cy="22" r="34" fill="url(#trGlow)"/>
+          <polygon points="160,2 165,15.1 179,15.8 168.1,24.6 171.8,38.2 160,30.5 148.2,38.2 151.9,24.6 141,15.8 155,15.1" fill="url(#trStar)" stroke="#b97e10" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <div id="treeOrnaments" class="tree-orn-layer"></div>
+      </div>
+      <p class="tree-tip">✨ 트리 위 장식을 톡 누르면<br>그 글로 데려가요!</p>
+      <div class="tree-filters" id="treeFilters" role="tablist" aria-label="글 태그 필터"></div>
+      <button id="treeWriteToggle" class="btn primary wide tree-write-btn" type="button">✍️ 트리에 글 남기기</button>
+
+      <!-- 글쓰기 폼 -->
+      <div id="treeCompose" class="tree-compose" hidden>
+        <div class="tree-tags" id="treeTags" role="group" aria-label="글 태그 선택">
+          <button class="tree-tagbtn sel" type="button" data-tag="gift">🎁 선물 인증</button>
+          <button class="tree-tagbtn" type="button" data-tag="praise">💌 몰래 칭찬</button>
+          <button class="tree-tagbtn" type="button" data-tag="photo">📸 몰래 사진</button>
+          <button class="tree-tagbtn" type="button" data-tag="chat">💬 자유 수다</button>
+        </div>
+        <textarea id="treeText" class="tree-textarea" rows="3" maxlength="500" placeholder="마니또에게 남길 멘트를 적어 주세요…&#10;(사진만 올려도 돼요!)"></textarea>
+        <p class="tree-notice">📸 공개 시간 이후 사진이 열려도,<br>본인 동의가 없다면 얼굴은 꼭 스티커로 가려서 올려 주세요!<br>(구두 등으로 본인 괜찮다고 동의한 경우만 스티커 생략 가능)</p>
+        <div class="tree-photo-pick">
+          <input id="treeFile" type="file" accept="image/*" hidden/>
+          <button id="treePickBtn" class="btn soft small" type="button">📷 사진 고르기</button>
+          <button id="treePhotoRemove" class="btn ghost-dark small" type="button" hidden>✖ 사진 빼기</button>
+          <span class="tiny" id="treePhotoState">사진을 고르면<br>여기서 얼굴을 스티커로 가릴 수 있어요</span>
+        </div>
+        <div id="treeEditor" hidden>
+          <div class="tree-photo-bar" id="treeStickerBar">
+            <span class="tn-label">스티커</span>
+            <button class="tree-sticker-btn sel" type="button" data-sticker="산타">🎅 산타</button>
+            <button class="tree-sticker-btn" type="button" data-sticker="루돌프">🦌 루돌프</button>
+            <button class="tree-sticker-btn" type="button" data-sticker="눈사람">⛄ 눈사람</button>
+            <button class="tree-sticker-btn" type="button" data-sticker="트리">🎄 트리</button>
+          </div>
+          <div class="tree-photo-bar" id="treeSizeBar">
+            <span class="tn-label">크기</span>
+            <button class="tree-size-btn" type="button" data-size="sm">작게</button>
+            <button class="tree-size-btn sel" type="button" data-size="md">보통</button>
+            <button class="tree-size-btn" type="button" data-size="lg">크게</button>
+            <button class="tree-tool-btn" id="treeUndo" type="button">↩️ 되돌리기</button>
+            <button class="tree-tool-btn" id="treeReset" type="button">초기화</button>
+          </div>
+          <div class="tree-canvas-wrap">
+            <canvas id="treeCanvas" aria-label="스티커 합성 미리보기"></canvas>
+          </div>
+          <p class="tree-canvas-hint" id="treeCanvasHint">👆 사진 속 얼굴을 톡 누르면<br>고른 스티커가 콕 붙어요!<br>스티커가 합성된 JPEG(800px 이하)만 올라가서<br>원본 얼굴은 저장되지 않아요.</p>
+        </div>
+        <div class="tree-nick-row">
+          <span class="tn-label">🤫 이 글에 자동으로 붙을 익명 닉네임</span>
+          <b class="tree-nick-val" id="treeNickVal"></b>
+          <button class="tree-nick-reroll" id="treeNickReroll" type="button">🎲 다시 뽑기</button>
+        </div>
+        <div class="err" id="treeErr" role="alert"></div>
+        <div class="row">
+          <button id="treeCancel" class="btn soft" type="button">접기</button>
+          <button id="treeSubmit" class="btn primary" type="button" style="flex:2 1 0">🎄 트리에 올리기</button>
+        </div>
+        <p class="tiny center" style="margin-top:6px">올린 글과 댓글은 모두 익명이에요<br>실명은 절대 표시되지 않아요!</p>
+      </div>
+
+      <div id="treeFeed" class="tree-feed"></div>
+      <div id="treeEmpty" class="tree-empty" hidden>아직 트리에 걸린 장식이 없어요.<br>첫 번째 장식을 달아 보세요! 🎄</div>
+    </section>
+  </div>
+</div>
 
 <script src="three.min.js"></script>
 <script>
@@ -1804,13 +2181,13 @@ function openRegSheet(target){
     regMode = 'setpin'; regTargetId = target.id;
     regTag.textContent = '🔑 PIN 설정';
     regTitle.textContent = target.name + ' 님의 PIN 정하기';
-    regHint.textContent = '방장이 미리 올려둔 이름이에요! 본인만 쓸 4자리 PIN을 정하면 등록 완료돼요.';
+    regHint.innerHTML = '방장이 미리 올려둔 이름이에요!<br>본인만 쓸 4자리 PIN을 정하면 등록 완료돼요.';
     regName.value = target.name; regName.readOnly = true;
   } else {
     regMode = 'add'; regTargetId = null;
     regTag.textContent = '＋ 내 이름 올리기';
     regTitle.textContent = '방에 내 이름 올리기';
-    regHint.textContent = '이름과 나만 쓸 4자리 PIN을 정하면 돼요. 매칭 뒤 뽑기 때 이 이름과 PIN으로 입장해요!';
+    regHint.innerHTML = '이름과 나만 쓸 4자리 PIN을 정하면 돼요.<br>매칭 뒤 뽑기 때 이 이름과 PIN으로 입장해요!';
     regName.value = ''; regName.readOnly = false;
   }
   regPin.value = ''; regErr.textContent = '';
@@ -1872,7 +2249,7 @@ async function openHostPanel(){
   if (LS.get('host_' + code) !== '1') {
     openModal({
       tag: '🔐 방장 확인', title: '방장 PIN을 입력해 주세요',
-      msg: '방장 관리(명단 수정 · 매칭 · 공개 시각 조정)는 방을 만들 때 정한 <b>4자리 방장 PIN</b>이 필요해요.',
+      msg: '방장 관리(명단 수정 · 매칭 · 공개 시각 조정)는<br>방을 만들 때 정한 <b>4자리 방장 PIN</b>이 필요해요.',
       input: { type: 'tel', placeholder: '4자리', maxlength: 4 }, ok: '열기', cancel: '취소',
       onOk: async function(v){
         const room = await api.getRoom(code).catch(() => null) || S.room;
@@ -1918,9 +2295,9 @@ function renderHostRoster(){
   const matched = !!S.room.is_matched;
   btnMatch.textContent = matched ? '🔁 다시 매칭하기' : '🎄 매칭 시작하기!';
   btnMatch.disabled = S.people.length < 3 || S.busy;
-  hostMatchNote.textContent = S.people.length < 3
-    ? ('참여자가 3명 이상일 때 매칭할 수 있어요 (현재 ' + S.people.length + '명)')
-    : '자기 자신 제외 · 중복 없는 1:1 순환 매칭을 만들어요.';
+  hostMatchNote.innerHTML = S.people.length < 3
+    ? ('참여자가 3명 이상일 때 매칭할 수 있어요<br>(현재 ' + S.people.length + '명)')
+    : '자기 자신 제외 · 중복 없는<br>1:1 순환 매칭을 만들어요.';
   hostStatus.textContent = matched ? '매칭 완료 ✓' : '매칭 전';
 }
 async function saveRoomSettings(){
@@ -2036,13 +2413,13 @@ async function startMatching(){
   const people = S.people.slice();
   if (people.length < 3) { hostErr.textContent = '매칭을 만들려면 참여자가 3명 이상이어야 해요 (현재 ' + people.length + '명).'; renderHostRoster(); return; }
   if (S.room.is_matched) {
-    const ok = await confirmModal('🔁 다시 매칭', '매칭을 새로 만들까요?', '지금까지 뽑기·추리한 기록이 모두 초기화돼요!', '다시 매칭', '취소');
+    const ok = await confirmModal('🔁 다시 매칭', '매칭을 새로 만들까요?', '지금까지 뽑기·추리한 기록이<br>모두 초기화돼요!', '다시 매칭', '취소');
     if (!ok) return;
   }
   const unpinned = people.filter(p => !p.pin);
   if (unpinned.length) {
     const ok = await confirmModal('⚠️ PIN 미설정', 'PIN이 없는 참여자가 ' + unpinned.length + '명 있어요',
-      '<b>' + esc(unpinned.map(p => p.name).join(', ')) + '</b><br>매칭 후 첫 입장 때 각자 PIN을 정할 수 있어요. 그대로 매칭할까요?', '매칭하기', '취소');
+      '<b>' + esc(unpinned.map(p => p.name).join(', ')) + '</b><br>매칭 후 첫 입장 때 각자 PIN을 정할 수 있어요.<br>그대로 매칭할까요?', '매칭하기', '취소');
     if (!ok) return;
   }
   S.busy = true; renderHostRoster(); btnMatch.textContent = '⏳ 매칭 중…';
@@ -2110,7 +2487,7 @@ function selectEntry(id){
   pinPanel.hidden = false;
   pinWho.textContent = p.name;
   const hasPin = !!p.pin;
-  pinHeadRest.textContent = hasPin ? '님, 입장 코드 4자리를 입력해 주세요' : '님, 아직 PIN이 없어요! 지금 쓸 4자리 PIN을 정해 주세요';
+  pinHeadRest.innerHTML = hasPin ? '님, 입장 코드 4자리를<br>입력해 주세요' : '님, 아직 PIN이 없어요!<br>지금 쓸 4자리 PIN을 정해 주세요';
   btnEnter.textContent = hasPin ? '입장하기' : 'PIN 정하고 입장하기';
   pinInput.value = ''; pinErr.textContent = '';
   pinInput.placeholder = '4자리';
@@ -2287,7 +2664,7 @@ function goDraw(){
   urnTap.disabled = false; btnShake.disabled = false;
   urnHint.hidden = false;
   if (THREE_OK) { resetCapsules(); resetLid(); goldVisible = true; hero.visible = false; heroLight.intensity = 0; }
-  drawSub.textContent = '황금 캡슐이 나올 때까지 신나게 흔들어 주세요';
+  drawSub.innerHTML = '황금 캡슐이 나올 때까지<br>신나게 흔들어 주세요';
 }
 async function triggerDraw(){
   if (S.screen !== 'draw' || S.drawState !== 'idle' || !S.me) return;
@@ -2406,7 +2783,7 @@ function goResult(){
   if (!S.me) { goEntry(); return; }
   resMe.textContent = S.me.name;
   resName.textContent = (S.me.target_name || '?') + ' 님';
-  secretNote.textContent = '🤫 비밀이에요! ' + fmtKstShort(S.room.reveal_at) + ' 전까지 아무에게도 알려주지 않기!';
+  secretNote.innerHTML = '🤫 비밀이에요!<br>' + fmtKstShort(S.room.reveal_at) + ' 전까지<br>아무에게도 알려주지 않기!';
   renderMissions();
   updateResultButtons();
   showScreen('result'); enterScene('result');
@@ -2416,13 +2793,13 @@ function updateResultButtons(){
   if (!S.me || !S.room) return;
   if (isRevealed()) {
     btnToGuess.textContent = '🎄 전체 공개 보드 보기'; btnToGuess.dataset.act = 'reveal';
-    resFoot.textContent = '공개 시각이 지났어요! 전체 공개 보드에서 확인해 보세요 🎉';
+    resFoot.innerHTML = '공개 시각이 지났어요!<br>전체 공개 보드에서 확인해 보세요 🎉';
   } else if (S.me.guess_name) {
     btnToGuess.textContent = '🕵️ 내 추리 결과 · 상장 다시 보기'; btnToGuess.dataset.act = 'guessres';
-    resFoot.textContent = '결과는 이 방에 저장돼요 · 다시 열면 바로 볼 수 있어요';
+    resFoot.innerHTML = '결과는 이 방에 저장돼요.<br>다시 열면 바로 볼 수 있어요';
   } else {
     btnToGuess.textContent = '🕵️ 나를 챙겨준 마니또 추리하러 가기 ▶'; btnToGuess.dataset.act = 'guess';
-    resFoot.textContent = '결과는 이 방에 저장돼요 · 다시 열면 바로 볼 수 있어요';
+    resFoot.innerHTML = '결과는 이 방에 저장돼요.<br>다시 열면 바로 볼 수 있어요';
   }
 }
 function switchUser(){
@@ -2463,7 +2840,7 @@ function askGuess(){
   const n = S.guessSelName;
   openModal({
     tag: '🕵️ 최종 확인', title: '이 사람으로 제출할까요?',
-    msg: '<b>' + esc(n) + '</b> 님으로 제출해요.<br>딱 한 번만 제출할 수 있고, 제출 후에는 바꿀 수 없어요!',
+    msg: '<b>' + esc(n) + '</b> 님으로 제출해요.<br>딱 한 번만 제출할 수 있고,<br>제출 후에는 바꿀 수 없어요!',
     ok: '제출하기', cancel: '다시 고르기',
     onOk: function(){ return submitGuess(n); }
   });
@@ -2494,7 +2871,7 @@ async function submitGuess(selName){
 }
 function updateGuessDeadline(){
   if (!S.room) return;
-  guessDeadline.textContent = '⏰ 마감까지 ' + fmtRemain(revealMs() - Date.now()) + ' · 딱 1회만 제출!';
+  guessDeadline.innerHTML = '⏰ 마감까지 ' + fmtRemain(revealMs() - Date.now()) + '<br>딱 1회만 제출!';
 }
 
 /* ---------- guess result / certificate ---------- */
@@ -2766,7 +3143,7 @@ async function poll(){
       renderEntryNames();
       if (prevSel && S.entrySelId === prevSel) {
         const p = S.people.find(x => x.id === prevSel);
-        if (p) { const hasPin = !!p.pin; pinHeadRest.textContent = hasPin ? '님, 입장 코드 4자리를 입력해 주세요' : '님, 아직 PIN이 없어요! 지금 쓸 4자리 PIN을 정해 주세요'; btnEnter.textContent = hasPin ? '입장하기' : 'PIN 정하고 입장하기'; }
+        if (p) { const hasPin = !!p.pin; pinHeadRest.innerHTML = hasPin ? '님, 입장 코드 4자리를<br>입력해 주세요' : '님, 아직 PIN이 없어요!<br>지금 쓸 4자리 PIN을 정해 주세요'; btnEnter.textContent = hasPin ? '입장하기' : 'PIN 정하고 입장하기'; }
       }
     } else if (scr === 'reveal') {
       if (!room.is_matched) { buildReveal(); setRevealTab(S.revealTab); }
@@ -3926,6 +4303,673 @@ function onResize(initial){
 }
 
 /* =====================================================================
+   8.5 🎄 익명 인증 트리 커뮤니티 (Supabase manitto_posts)
+   - [🎄 트리] 버튼 → 우리 반 전용 잠금(방 번호 + 방장 PIN 1회 인증)
+   - 태그별 오너먼트가 트리에 자동 배치, 공개 시각 전 사진은 선물포장 잠금
+   - 사진 선택 → 캔버스에 얼굴 스티커 합성(JPEG 800px 이하) 후 업로드
+   - 글·댓글마다 랜덤 익명 닉네임(12/26 00:00 KST부터 부트캠프 컨셉 전환)
+   - 내 글에 내 댓글 → (글쓴이) 배지 (author_token은 localStorage 대조용)
+   ===================================================================== */
+const TREE_TAGS = {
+  gift:   { label: '🎁 선물 인증', short: '🎁 선물', orn: '🎁', cls: 'orn-gift' },
+  praise: { label: '💌 몰래 칭찬', short: '💌 칭찬', orn: '⭐', cls: 'orn-praise' },
+  photo:  { label: '📸 몰래 사진', short: '📸 사진', orn: '📷', cls: 'orn-photo' },
+  chat:   { label: '💬 자유 수다', short: '💬 수다', orn: '🔔', cls: 'orn-chat' }
+};
+const TREE_TAG_ORDER = ['gift', 'praise', 'photo', 'chat'];
+const TREE_REACTIONS = ['❤️', '😂', '👏', '🎄'];
+const TREE_STICKERS = { '산타': '🎅', '루돌프': '🦌', '눈사람': '⛄', '트리': '🎄' };
+const TREE_SIZES = { sm: 0.13, md: 0.20, lg: 0.30 };
+const TREE_NICK_CUTOFF = Date.parse('2026-12-26T00:00:00+09:00');
+const TREE_NICK_XMAS = {
+  a: ['춤추는', '졸린', '배고픈', '반짝이는', '신난', '따뜻한', '포근한', '수줍은', '코 빨간', '선물 나르는', '엉뚱한', '말랑한', '귀여운', '눈송이 맞은', '노래하는', '뛰어노는', '방긋 웃는', '총총 걷는', '달콤한', '호호 웃는'],
+  n: ['눈사람', '루돌프', '진저맨', '트리', '산타요정', '핫초코', '목도리', '종소리', '썰매', '별', '양말', '눈송이', '장식구', '산타', '엘프', '쿠키', '캐롤', '촛불', '리본', '반짝이']
+};
+const TREE_NICK_BOOTCAMP = {
+  a: ['토큰 다 쓴', '무한루프 도는', '프롬프트 깎는', '배포 기도 중인', '에러에 우는', '바이브 타는', '출석체크 한', '점심 기다리는', '워크북 정독하는', '커피 수혈 중인', '수료증 노리는', '질문 많은', '새벽코딩하는', '커밋 날린', '깃 충돌 난', 'API 키 숨기는', '발표 준비하는', '조원 챙기는', '회고 쓰는', '프롬프트 줍는'],
+  n: ['클로드', '에이전트', '바이브코더', '커밋러', '지피티', '코덱스', 'HRD러', '부트캠퍼', '교육생', '실무자', '기획자', '발표왕', '디버거', '피클러']
+};
+const TREE_ORN_SLOTS = [
+  { l: 74.6, t: 61.1 }, { l: 35.7, t: 35.7 }, { l: 44.3, t: 62.7 }, { l: 59.5, t: 22.4 },
+  { l: 50.3, t: 27.5 }, { l: 21.2, t: 67.0 }, { l: 82.4, t: 75.8 }, { l: 41.2, t: 44.0 },
+  { l: 62.8, t: 67.2 }, { l: 49.4, t: 18.1 }, { l: 30.5, t: 71.8 }, { l: 30.7, t: 48.3 },
+  { l: 61.7, t: 31.9 }, { l: 36.6, t: 56.1 }, { l: 25.6, t: 58.3 }, { l: 52.4, t: 43.7 },
+  { l: 70.9, t: 75.1 }, { l: 64.5, t: 54.4 }, { l: 16.8, t: 75.6 }, { l: 47.7, t: 72.3 },
+  { l: 60.0, t: 76.8 }, { l: 54.5, t: 58.2 }, { l: 39.0, t: 25.8 }, { l: 63.3, t: 43.0 }
+];
+const TREE_ORN_MAX = TREE_ORN_SLOTS.length;
+
+function treeThemeAt(ts){ return (ts || Date.now()) >= TREE_NICK_CUTOFF ? 'bootcamp' : 'xmas'; }
+function treeNicknameAt(ts, avoid){
+  const P = treeThemeAt(ts) === 'bootcamp' ? TREE_NICK_BOOTCAMP : TREE_NICK_XMAS;
+  let out = '';
+  for (let i = 0; i < 12; i++) {
+    out = P.a[randInt(P.a.length)] + ' ' + P.n[randInt(P.n.length)];
+    if (!avoid || out !== avoid) break;
+  }
+  return out;
+}
+function treeRandId(){
+  try {
+    if (window.crypto && window.crypto.getRandomValues) {
+      const a = new Uint8Array(16); window.crypto.getRandomValues(a);
+      let s = ''; for (let i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2);
+      return s;
+    }
+  } catch (e) {}
+  return Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+}
+function treeTokens(){
+  try {
+    const a = JSON.parse(window.localStorage.getItem('my_manitto_post_tokens') || '[]');
+    return Array.isArray(a) ? a : [];
+  } catch (e) { return []; }
+}
+function treeSaveToken(tok){
+  try {
+    const a = treeTokens(); a.push(tok);
+    if (a.length > 300) a.splice(0, a.length - 300);
+    window.localStorage.setItem('my_manitto_post_tokens', JSON.stringify(a));
+  } catch (e) {}
+}
+function treeMyReactions(){
+  try {
+    const o = JSON.parse(window.localStorage.getItem('my_manitto_reactions') || '{}');
+    return (o && typeof o === 'object') ? o : {};
+  } catch (e) { return {}; }
+}
+function treeSaveMyReactions(o){ try { window.localStorage.setItem('my_manitto_reactions', JSON.stringify(o)); } catch (e) {} }
+
+function treeNormData(d){
+  if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { d = {}; } }
+  d = (d && typeof d === 'object') ? d : {};
+  const out = {
+    tag: TREE_TAGS[d.tag] ? d.tag : 'chat',
+    text: typeof d.text === 'string' ? d.text : '',
+    image: (typeof d.image === 'string' && /^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(d.image)) ? d.image : null,
+    reactions: {},
+    comments: Array.isArray(d.comments) ? d.comments.filter(function(c){ return c && typeof c === 'object'; }) : [],
+    author_token: typeof d.author_token === 'string' ? d.author_token : ''
+  };
+  const r = (d.reactions && typeof d.reactions === 'object') ? d.reactions : {};
+  TREE_REACTIONS.forEach(function(e){ out.reactions[e] = Math.max(0, Number(r[e]) || 0); });
+  return out;
+}
+
+const TR = {
+  open: false, code: '', room: null, posts: [], filter: 'all', loadedSig: '',
+  loading: false, composeOpen: false, tag: 'gift',
+  img: null, imgReady: false, objUrl: null, ops: [], sticker: '산타', size: 'md',
+  nick: '', lastNick: '', submitting: false, drafts: {},
+  lastLocked: null, pollTimer: null, tickTimer: null
+};
+
+/* ---------- DOM refs ---------- */
+const treePanel = el('treePanel'), treeSheet = el('treeSheet'), treeClose = el('treeClose');
+const treeGate = el('treeGate'), treeGateCode = el('treeGateCode'), treeGatePin = el('treeGatePin'), treeGateErr = el('treeGateErr'), treeGateBtn = el('treeGateBtn');
+const treeMain = el('treeMain'), treeMeta = el('treeMeta'), treeOrnaments = el('treeOrnaments'), treeFilters = el('treeFilters');
+const treeWriteToggle = el('treeWriteToggle'), treeCompose = el('treeCompose'), treeTags = el('treeTags'), treeText = el('treeText');
+const treeFile = el('treeFile'), treePickBtn = el('treePickBtn'), treePhotoRemove = el('treePhotoRemove'), treePhotoState = el('treePhotoState');
+const treeEditor = el('treeEditor'), treeStickerBar = el('treeStickerBar'), treeSizeBar = el('treeSizeBar'), treeCanvas = el('treeCanvas');
+const treeUndo = el('treeUndo'), treeReset = el('treeReset'), treeNickVal = el('treeNickVal'), treeNickReroll = el('treeNickReroll');
+const treeErr = el('treeErr'), treeCancel = el('treeCancel'), treeSubmit = el('treeSubmit'), treeFeed = el('treeFeed'), treeEmpty = el('treeEmpty');
+
+/* ---------- auth (우리 반 전용 잠금) ---------- */
+function treeAuthKey(code){ return 'tree_auth_' + code; }
+function treeCurrentCode(){
+  const cand = [];
+  if (S.room && S.room.code) cand.push(S.room.code);
+  const last = LS.get('last'); if (last && /^\d{4}$/.test(last) && cand.indexOf(last) < 0) cand.push(last);
+  const tlast = LS.get('tree_last'); if (tlast && /^\d{4}$/.test(tlast) && cand.indexOf(tlast) < 0) cand.push(tlast);
+  for (let i = 0; i < cand.length; i++) { if (treeIsAuthed(cand[i])) return cand[i]; }
+  return cand[0] || '';
+}
+function treeIsAuthed(code){
+  if (!code) return false;
+  if (LS.get(treeAuthKey(code)) === '1') return true;
+  if (LS.get('me_' + code)) return true;          // 이 방에 내 PIN으로 입장한 적 있음
+  if (LS.get('host_' + code) === '1') return true; // 이 방 방장
+  if (S.room && S.room.code === code && S.me) return true;
+  return false;
+}
+function treePhotoLocked(){
+  return !!(TR.room && TR.room.reveal_at) && Date.now() < Date.parse(TR.room.reveal_at);
+}
+function treeLockText(){
+  if (!TR.room || !TR.room.reveal_at) return '🎁 공개 후 사진이 열려요!';
+  const p = kstParts(TR.room.reveal_at);
+  return '🎁 ' + p.mo + '/' + p.d + ' ' + fmt2(p.h) + ':' + fmt2(p.mi) + ' 공개 후 사진이 열려요!';
+}
+
+/* ---------- open / close ---------- */
+function openTree(){
+  treePanel.hidden = false; TR.open = true;
+  treeGateErr.textContent = '';
+  const cur = treeCurrentCode();
+  if (cur && treeIsAuthed(cur)) {
+    enterTree(cur, (S.room && S.room.code === cur) ? S.room : null);
+  } else {
+    treeGate.hidden = false; treeMain.hidden = true;
+    treeGateCode.value = cur || '';
+    treeGatePin.value = '';
+    setTimeout(function(){
+      try { (cur ? treeGatePin : treeGateCode).focus({ preventScroll: true }); } catch (e) {}
+    }, 80);
+  }
+}
+function closeTree(){
+  treePanel.hidden = true; TR.open = false;
+  stopTreeTimers();
+  if (treeNickVal && !treeCompose.hidden) rerollNickSafe();
+}
+function stopTreeTimers(){
+  if (TR.pollTimer) { clearInterval(TR.pollTimer); TR.pollTimer = null; }
+  if (TR.tickTimer) { clearInterval(TR.tickTimer); TR.tickTimer = null; }
+}
+function startTreeTimers(){
+  stopTreeTimers();
+  TR.pollTimer = setInterval(function(){ if (TR.open && !document.hidden) loadTreePosts(true); }, 10000);
+  TR.tickTimer = setInterval(treeTick, 1000);
+}
+function treeTick(){
+  if (!TR.open || !TR.room || !TR.room.reveal_at) return;
+  const locked = treePhotoLocked();
+  if (TR.lastLocked === true && !locked) {
+    TR.lastLocked = false;
+    renderTreeMeta(); renderTreeFeed();
+    toast('🎁 공개 시각이 되어 사진이 열렸어요!');
+  } else { TR.lastLocked = locked; }
+}
+async function treeGateSubmit(){
+  treeGateErr.textContent = '';
+  const code = treeGateCode.value.trim(), pin = treeGatePin.value.trim();
+  if (!/^\d{4}$/.test(code)) { treeGateErr.textContent = '방 번호는 4자리 숫자예요.'; shake(treeGate); return; }
+  if (!/^\d{4}$/.test(pin)) { treeGateErr.textContent = '방장 PIN 4자리를 입력해 주세요.'; shake(treeGate); return; }
+  treeGateBtn.disabled = true; treeGateBtn.textContent = '⏳ 확인 중…';
+  try {
+    const room = await api.getRoom(code);
+    if (!room) { treeGateErr.textContent = '방 번호 ' + code + ' 를 찾을 수 없어요.'; shake(treeGate); return; }
+    const expected = String(room.host_pin || room.admin_pin || '');
+    if (!expected || pin !== expected) { treeGateErr.textContent = '방장 PIN이 맞지 않아요. 다시 확인해 주세요.'; shake(treeGate); return; }
+    LS.set(treeAuthKey(code), '1');
+    treeGatePin.value = '';
+    await enterTree(code, room);
+  } catch (e) {
+    treeGateErr.textContent = e.message || '확인하지 못했어요. 다시 시도해 주세요.';
+  } finally {
+    treeGateBtn.disabled = false; treeGateBtn.textContent = '🎄 트리 입장하기';
+  }
+}
+async function enterTree(code, room){
+  TR.code = code;
+  if (!room) {
+    try { room = await api.getRoom(code); } catch (e) { room = null; }
+  }
+  if (!room) {
+    treeGate.hidden = false; treeMain.hidden = true;
+    treeGateErr.textContent = '방 정보를 불러오지 못했어요. 다시 시도해 주세요.';
+    return;
+  }
+  TR.room = room;
+  LS.set('tree_last', code);
+  treeGate.hidden = true; treeMain.hidden = false;
+  TR.filter = 'all'; TR.posts = []; TR.loadedSig = ''; TR.lastLocked = treePhotoLocked();
+  TR.drafts = {};
+  setComposeOpen(false);
+  resetComposeFields();
+  treeEmpty.hidden = false; treeFeed.innerHTML = '';
+  renderTreeMeta(); renderTreeFilters(); renderTreeOrnaments(); renderTreeFeed();
+  try { treeSheet.scrollTop = 0; treePanel.scrollTop = 0; } catch (e) {}
+  await loadTreePosts(false);
+  startTreeTimers();
+}
+
+/* ---------- fetch / render ---------- */
+function treePostsSig(rows){
+  return rows.map(function(p){
+    const d = treeNormData(p.data);
+    return [p.id, d.tag, d.text.length, d.image ? 1 : 0, d.reactions['❤️'], d.reactions['😂'], d.reactions['👏'], d.reactions['🎄'], d.comments.length, (d.comments.length ? (d.comments[d.comments.length - 1].id || '') : '')].join('.');
+  }).join('|');
+}
+async function loadTreePosts(silent){
+  if (!TR.code || TR.loading) return;
+  TR.loading = true;
+  try {
+    const res = await Promise.all([
+      sb('manitto_posts?room_code=eq.' + enc(TR.code) + '&select=*&order=id.desc'),
+      api.getRoom(TR.code).catch(function(){ return null; })
+    ]);
+    const rows = res[0];
+    if (res[1]) TR.room = res[1];
+    if (!Array.isArray(rows)) throw new Error('트리 글을 불러오지 못했어요.');
+    const sig = treePostsSig(rows);
+    TR.posts = rows;
+    TR.lastLocked = treePhotoLocked();
+    if (!silent) {
+      renderTreeMeta(); renderTreeFilters(); renderTreeOrnaments(); renderTreeFeed();
+    } else if (sig !== TR.loadedSig) {
+      renderTreeMeta(); renderTreeFilters(); renderTreeOrnaments(); renderTreeFeed();
+    }
+    TR.loadedSig = sig;
+  } catch (e) {
+    if (!silent) {
+      treeFeed.innerHTML = ''; treeEmpty.hidden = true;
+      toast(e.message || '트리 글을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
+    }
+  } finally { TR.loading = false; }
+}
+function renderTreeMeta(){
+  const r = TR.room; if (!r) return;
+  const locked = treePhotoLocked();
+  treeMeta.innerHTML =
+    '<span class="tm-room">🎄 ' + esc(r.title || '마니또 방') + '<br>방 번호 ' + esc(r.code) + '</span>' +
+    '<span class="tm-reveal">' + (locked ? ('🔒 사진 공개 전 · ' + esc(fmtKstShort(r.reveal_at)) + ' 공개') : ('🔓 사진 공개됨')) + '</span>' +
+    '<button type="button" class="tree-refresh" id="treeRefreshBtn">🔄 새로고침</button>';
+}
+function renderTreeFilters(){
+  const counts = { all: TR.posts.length };
+  TREE_TAG_ORDER.forEach(function(t){ counts[t] = 0; });
+  TR.posts.forEach(function(p){ const d = treeNormData(p.data); if (counts[d.tag] !== undefined) counts[d.tag]++; });
+  let h = '<button type="button" class="tree-filter' + (TR.filter === 'all' ? ' active' : '') + '" data-filter="all" role="tab" aria-selected="' + (TR.filter === 'all') + '">전체 ' + counts.all + '</button>';
+  TREE_TAG_ORDER.forEach(function(t){
+    const T = TREE_TAGS[t];
+    h += '<button type="button" class="tree-filter' + (TR.filter === t ? ' active' : '') + '" data-filter="' + t + '" role="tab" aria-selected="' + (TR.filter === t) + '">' + T.short + ' ' + counts[t] + '</button>';
+  });
+  treeFilters.innerHTML = h;
+}
+function renderTreeOrnaments(){
+  const list = TR.posts.slice(0, TREE_ORN_MAX);
+  let h = '';
+  list.forEach(function(p, i){
+    const d = treeNormData(p.data), T = TREE_TAGS[d.tag], slot = TREE_ORN_SLOTS[i];
+    if (!slot) return;
+    const extra = (d.tag === 'chat') ? (' c' + (i % 6)) : '';
+    h += '<button type="button" class="tree-orn ' + T.cls + extra + '" data-orn-id="' + esc(p.id) + '" style="left:' + slot.l + '%;top:' + slot.t + '%" aria-label="' + esc(T.label) + ' 글 보러 가기" title="' + esc(T.label) + '">' + T.orn + '</button>';
+  });
+  treeOrnaments.innerHTML = h;
+}
+function renderTreeFeed(){
+  const locked = treePhotoLocked();
+  const mine = treeTokens();
+  const reacts = treeMyReactions();
+  const ae = document.activeElement;
+  let focusCid = null, selS = null, selE = null;
+  if (ae && ae.classList && ae.classList.contains('tc-comment-input')) {
+    focusCid = ae.dataset.commentId;
+    try { selS = ae.selectionStart; selE = ae.selectionEnd; } catch (e) {}
+  }
+  const list = TR.posts.filter(function(p){
+    const d = treeNormData(p.data);
+    return TR.filter === 'all' || d.tag === TR.filter;
+  });
+  treeEmpty.hidden = !(TR.posts.length === 0);
+  if (!list.length) {
+    treeFeed.innerHTML = (TR.posts.length > 0)
+      ? '<div class="tree-empty">' + (TR.filter === 'all' ? '' : esc(TREE_TAGS[TR.filter].label) + ' 글이 아직 없어요.<br>첫 장식을 달아 보세요! 🎄') + '</div>'
+      : '';
+    return;
+  }
+  let h = '';
+  list.forEach(function(p){
+    const d = treeNormData(p.data), T = TREE_TAGS[d.tag];
+    const isMinePost = !!(d.author_token && mine.indexOf(d.author_token) >= 0);
+    const mr = reacts[String(p.id)] || {};
+    h += '<article class="tree-card" id="tree-post-' + esc(p.id) + '" data-id="' + esc(p.id) + '" data-tag="' + d.tag + '">';
+    h += '<div class="tc-head"><span class="tc-tag tc-tag-' + d.tag + '">' + T.label + '</span>' +
+         '<span class="tc-nick">' + esc(p.nickname || '익명') + '</span>' +
+         '<span class="tc-time">' + esc(fmtKstShort(p.created_at)) + '</span></div>';
+    if (d.text) h += '<p class="tc-text">' + esc(d.text) + '</p>';
+    if (d.image) {
+      if (locked) {
+        h += '<div class="tc-locked"><div class="tc-locked-ico">🎁</div>' +
+             '<div class="tc-locked-title">' + esc(treeLockText()) + '</div>' +
+             '<span class="tc-locked-sub">선물 포장 중이에요!<br>공개 시각이 되면 자동으로 열려요 ✨</span></div>';
+      } else {
+        h += '<div class="tc-photo"><img class="tc-img" src="' + d.image + '" alt="마니또 인증 사진" loading="lazy"></div>';
+      }
+    }
+    h += '<div class="tc-actions">';
+    TREE_REACTIONS.forEach(function(e){
+      h += '<button type="button" class="tc-react' + (mr[e] ? ' mine' : '') + '" data-react-id="' + esc(p.id) + '" data-emoji="' + e + '" aria-pressed="' + (mr[e] ? 'true' : 'false') + '">' + e + ' <span>' + (d.reactions[e] || 0) + '</span></button>';
+    });
+    h += '</div>';
+    h += '<div class="tc-comments">';
+    d.comments.forEach(function(c){
+      h += '<div class="tc-comment"><b>' + esc(c.nickname || '익명') + '</b>' +
+           (c.is_author ? ' <span class="tc-badge-author">(글쓴이)</span>' : '') +
+           ' <span>' + esc(c.text || '') + '</span>' +
+           (c.created_at ? '<span class="tc-c-time">' + esc(fmtKstShort(c.created_at)) + '</span>' : '') + '</div>';
+    });
+    const draft = TR.drafts[String(p.id)] || '';
+    h += '<div class="tc-comment-form">' +
+         '<input class="tc-comment-input" data-comment-id="' + esc(p.id) + '" type="text" maxlength="200" placeholder="' + (isMinePost ? '글쓴이로 댓글 달기 (닉네임은 새로 뽑혀요)' : '댓글 달기 (닉네임은 자동으로 뽑혀요)') + '" value="' + esc(draft) + '"/>' +
+         '<button type="button" class="tc-comment-send" data-comment-id="' + esc(p.id) + '">💬</button></div>';
+    h += '</div></article>';
+  });
+  treeFeed.innerHTML = h;
+  if (focusCid) {
+    const inp = treeFeed.querySelector('.tc-comment-input[data-comment-id="' + focusCid + '"]');
+    if (inp) {
+      try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} }
+      try { if (selS !== null && selE !== null) inp.setSelectionRange(selS, selE); } catch (e) {}
+    }
+  }
+}
+function focusTreePost(id){
+  const p = TR.posts.find(function(x){ return String(x.id) === String(id); });
+  if (!p) return;
+  const d = treeNormData(p.data);
+  if (TR.filter !== 'all' && TR.filter !== d.tag) {
+    TR.filter = 'all'; renderTreeFilters(); renderTreeFeed();
+  }
+  const card = document.getElementById('tree-post-' + id);
+  if (!card) return;
+  try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { card.scrollIntoView(); } catch (e2) {} }
+  card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+  setTimeout(function(){ card.classList.remove('flash'); }, 2400);
+}
+
+/* ---------- compose ---------- */
+function treeComposeSync(){
+  $$('.tree-tagbtn', treeTags).forEach(function(b){ b.classList.toggle('sel', b.dataset.tag === TR.tag); });
+  $$('.tree-sticker-btn', treeStickerBar).forEach(function(b){ b.classList.toggle('sel', b.dataset.sticker === TR.sticker); });
+  $$('.tree-size-btn', treeSizeBar).forEach(function(b){ b.classList.toggle('sel', b.dataset.size === TR.size); });
+  const hasImg = !!(TR.img && TR.imgReady);
+  treeEditor.hidden = !hasImg;
+  treePhotoRemove.hidden = !hasImg;
+  treeUndo.disabled = !hasImg || TR.ops.length === 0;
+  treeReset.disabled = !hasImg || TR.ops.length === 0;
+  if (TR.ops.length > 0) treeCanvasHint.innerHTML = '✅ 스티커 ' + TR.ops.length + '개 합성됨 · 이 상태로 저장돼요!<br>(원본 사진 데이터는 올라가지 않아요)';
+  else treeCanvasHint.innerHTML = '👆 사진 속 얼굴을 톡 누르면<br>고른 스티커가 콕 붙어요!<br>스티커가 합성된 JPEG(800px 이하)만 올라가서<br>원본 얼굴은 저장되지 않아요.';
+}
+function resetComposeFields(){
+  TR.tag = 'gift'; TR.ops = []; TR.sticker = '산타'; TR.size = 'md';
+  treeReleasePhoto();
+  if (treeText) treeText.value = '';
+  treeErr.textContent = '';
+  rerollNickSafe();
+  treeComposeSync();
+}
+function setComposeOpen(open){
+  TR.composeOpen = !!open;
+  treeCompose.hidden = !TR.composeOpen;
+  treeWriteToggle.textContent = TR.composeOpen ? '✕ 글쓰기 접기' : '✍️ 트리에 글 남기기';
+  if (TR.composeOpen) {
+    resetComposeFields();
+    setTimeout(function(){ try { treeCompose.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }, 60);
+  }
+}
+function rerollNick(){
+  TR.nick = treeNicknameAt(Date.now(), TR.nick);
+  TR.lastNick = TR.nick;
+  if (treeNickVal) treeNickVal.textContent = TR.nick;
+}
+function rerollNickSafe(){ rerollNick(); }
+function treeReleasePhoto(){
+  if (TR.objUrl) { try { URL.revokeObjectURL(TR.objUrl); } catch (e) {} }
+  TR.objUrl = null; TR.img = null; TR.imgReady = false; TR.ops = [];
+  try { treeCanvas.width = 0; treeCanvas.height = 0; } catch (e) {}
+  treeFile.value = '';
+  treePhotoState.innerHTML = '사진을 고르면<br>여기서 얼굴을 스티커로 가릴 수 있어요';
+  treeComposeSync();
+}
+function drawTreeSticker(ctx, op){
+  const em = TREE_STICKERS[op.type] || '🎅';
+  const fs = Math.max(26, ctx.canvas.width * (TREE_SIZES[op.size] || 0.2));
+  ctx.save();
+  ctx.beginPath(); ctx.arc(op.x, op.y, fs * 0.54, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,246,228,0.97)'; ctx.fill();
+  ctx.lineWidth = Math.max(2, fs * 0.05); ctx.strokeStyle = 'rgba(14,107,62,0.55)'; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = Math.round(fs) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif';
+  ctx.fillText(em, op.x, op.y + fs * 0.03);
+  ctx.restore();
+}
+function renderTreeCanvas(){
+  if (!TR.img || !TR.imgReady) return;
+  const c = treeCanvas, ctx = c.getContext('2d');
+  if (!ctx) return;
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+  try { ctx.drawImage(TR.img, 0, 0, c.width, c.height); } catch (e) {}
+  TR.ops.forEach(function(op){ drawTreeSticker(ctx, op); });
+}
+function loadTreePhotoFile(file){
+  treeErr.textContent = '';
+  if (!file) return;
+  if (file.type && !/^image\//.test(file.type)) { treeErr.textContent = '사진 파일만 고를 수 있어요.'; return; }
+  if (file.size && file.size > 25 * 1024 * 1024) { treeErr.textContent = '사진은 25MB 이하로 골라 주세요.'; return; }
+  treeReleasePhoto();
+  let url;
+  try { url = URL.createObjectURL(file); } catch (e) { treeErr.textContent = '사진을 열지 못했어요.'; return; }
+  const img = new Image();
+  img.onload = function(){
+    try {
+      const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+      if (!w0 || !h0) throw new Error('size');
+      const sc = Math.min(1, 800 / Math.max(w0, h0));
+      const cw = Math.max(1, Math.round(w0 * sc)), ch = Math.max(1, Math.round(h0 * sc));
+      TR.objUrl = url; TR.img = img; TR.imgReady = true; TR.ops = [];
+      treeCanvas.width = cw; treeCanvas.height = ch;
+      treePhotoState.innerHTML = (cw === w0 && ch === h0) ? ('✅ ' + w0 + '×' + h0 + ' 사진이에요<br>스티커 합성 후 JPEG로 저장해요') : ('✅ ' + w0 + '×' + h0 + ' 사진이에요<br>' + cw + '×' + ch + '로 줄여 저장해요');
+      treeComposeSync();
+      renderTreeCanvas();
+      toast('📷 사진을 불러왔어요! 얼굴을 톡 눌러 스티커로 가려 주세요.');
+    } catch (e) {
+      try { URL.revokeObjectURL(url); } catch (e2) {}
+      TR.objUrl = null; TR.img = null; TR.imgReady = false;
+      treeErr.textContent = '사진을 처리하지 못했어요. 다른 사진으로 시도해 주세요.';
+    }
+  };
+  img.onerror = function(){
+    try { URL.revokeObjectURL(url); } catch (e) {}
+    treeErr.textContent = '사진을 열지 못했어요. 다른 사진으로 시도해 주세요.';
+  };
+  img.src = url;
+}
+function placeTreeSticker(e){
+  if (!TR.img || !TR.imgReady) return;
+  const rect = treeCanvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const cx = (e.clientX - rect.left) / rect.width * treeCanvas.width;
+  const cy = (e.clientY - rect.top) / rect.height * treeCanvas.height;
+  if (cx < 0 || cy < 0 || cx > treeCanvas.width || cy > treeCanvas.height) return;
+  TR.ops.push({ x: Math.round(cx), y: Math.round(cy), type: TR.sticker, size: TR.size });
+  renderTreeCanvas(); treeComposeSync();
+}
+async function submitTreePost(){
+  if (TR.submitting) return;
+  treeErr.textContent = '';
+  const text = treeText.value.trim();
+  if (!text && !(TR.img && TR.imgReady)) { treeErr.textContent = '멘트나 사진 중 하나는 꼭 넣어 주세요!'; shake(treeCompose); return; }
+  if (text.length > 500) { treeErr.textContent = '멘트는 500자까지 쓸 수 있어요.'; return; }
+  let image = null;
+  if (TR.img && TR.imgReady) {
+    try { image = treeCanvas.toDataURL('image/jpeg', 0.72); } catch (e) { treeErr.textContent = '사진을 저장하지 못했어요. 다른 사진으로 시도해 주세요.'; return; }
+    if (!/^data:image\/jpeg;base64,/.test(image)) { treeErr.textContent = '사진을 JPEG로 만들지 못했어요.'; return; }
+  }
+  const tok = treeRandId();
+  const nick = TR.nick || treeNicknameAt(Date.now(), '');
+  const row = {
+    room_code: TR.code,
+    nickname: nick,
+    data: {
+      tag: TR.tag, text: text, image: image,
+      reactions: { '❤️': 0, '😂': 0, '👏': 0, '🎄': 0 },
+      comments: [], author_token: tok
+    }
+  };
+  TR.submitting = true; treeSubmit.disabled = true; treeSubmit.textContent = '⏳ 올리는 중…';
+  try {
+    const saved = await sb('manitto_posts', { method: 'POST', body: row });
+    const created = Array.isArray(saved) ? saved[0] : saved;
+    treeSaveToken(tok);
+    if (created && created.id !== undefined) TR.posts.unshift(created);
+    TR.loadedSig = treePostsSig(TR.posts);
+    resetComposeFields();
+    setComposeOpen(false);
+    renderTreeMeta(); renderTreeFilters(); renderTreeOrnaments(); renderTreeFeed();
+    toast('🎄 트리에 새 장식이 달렸어요! (' + nick + ')');
+    if (created && created.id !== undefined) {
+      const card = document.getElementById('tree-post-' + created.id);
+      if (card) { try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+    }
+  } catch (e) {
+    treeErr.textContent = e.message || '트리에 올리지 못했어요. 다시 시도해 주세요.';
+  } finally {
+    TR.submitting = false; treeSubmit.disabled = false; treeSubmit.textContent = '🎄 트리에 올리기';
+  }
+}
+
+/* ---------- reactions & comments ---------- */
+function setLocalPostData(id, data){
+  for (let i = 0; i < TR.posts.length; i++) {
+    if (String(TR.posts[i].id) === String(id)) {
+      TR.posts[i] = Object.assign({}, TR.posts[i], { data: data });
+      return;
+    }
+  }
+}
+async function mutateTreePost(id, fn){
+  const rows = await sb('manitto_posts?id=eq.' + enc(id) + '&select=*');
+  const row = Array.isArray(rows) ? rows[0] : null;
+  if (!row) throw new Error('글을 찾을 수 없어요. 새로고침해 주세요.');
+  let d = treeNormData(row.data);
+  const out = fn(d);
+  if (out === false) return row;
+  if (out) d = out;
+  const saved = await sb('manitto_posts?id=eq.' + enc(id), { method: 'PATCH', body: { data: d } });
+  const updated = Array.isArray(saved) ? saved[0] : null;
+  if (updated) setLocalPostData(id, updated.data);
+  return updated || row;
+}
+async function toggleTreeReaction(id, emoji){
+  const p = TR.posts.find(function(x){ return String(x.id) === String(id); });
+  if (!p) return;
+  const key = String(id);
+  const mine = treeMyReactions();
+  const on = !(mine[key] && mine[key][emoji]);
+  mine[key] = mine[key] || {};
+  if (on) mine[key][emoji] = 1; else delete mine[key][emoji];
+  treeSaveMyReactions(mine);
+  const cur = treeNormData(p.data);
+  const prevReactions = Object.assign({}, cur.reactions);
+  cur.reactions[emoji] = Math.max(0, cur.reactions[emoji] + (on ? 1 : -1));
+  setLocalPostData(id, cur);
+  renderTreeFeed();
+  try {
+    const updated = await mutateTreePost(id, function(d){
+      d.reactions[emoji] = Math.max(0, (d.reactions[emoji] || 0) + (on ? 1 : -1));
+      return d;
+    });
+    if (updated) TR.loadedSig = treePostsSig(TR.posts);
+    renderTreeFeed();
+  } catch (e) {
+    const m2 = treeMyReactions();
+    if (m2[key]) { if (on) delete m2[key][emoji]; else m2[key][emoji] = 1; treeSaveMyReactions(m2); }
+    const back = treeNormData(p.data); back.reactions = prevReactions;
+    setLocalPostData(id, back);
+    renderTreeFeed();
+    toast(e.message || '리액션을 저장하지 못했어요.');
+  }
+}
+async function sendTreeComment(id){
+  const input = treeFeed.querySelector('.tc-comment-input[data-comment-id="' + id + '"]');
+  const text = (input ? input.value : (TR.drafts[String(id)] || '')).trim();
+  if (!text) { toast('댓글 내용을 적어 주세요.'); if (input) { try { input.focus(); } catch (e) {} } return; }
+  if (text.length > 200) { toast('댓글은 200자까지 쓸 수 있어요.'); return; }
+  const btn = treeFeed.querySelector('.tc-comment-send[data-comment-id="' + id + '"]');
+  if (btn) { btn.disabled = true; btn.textContent = '…'; }
+  try {
+    const comment = { id: treeRandId(), nickname: treeNicknameAt(Date.now(), ''), text: text, is_author: false, created_at: new Date().toISOString() };
+    let becameAuthor = false;
+    const updated = await mutateTreePost(id, function(d){
+      if (d.author_token && treeTokens().indexOf(d.author_token) >= 0) { comment.is_author = true; becameAuthor = true; }
+      d.comments = d.comments.concat([comment]);
+      return d;
+    });
+    delete TR.drafts[String(id)];
+    if (updated) TR.loadedSig = treePostsSig(TR.posts);
+    renderTreeFilters(); renderTreeFeed();
+    toast(becameAuthor ? '💬 (글쓴이) 배지가 붙은 댓글을 달았어요!' : '💬 댓글을 달았어요! (' + comment.nickname + ')');
+  } catch (e) {
+    toast(e.message || '댓글을 달지 못했어요. 다시 시도해 주세요.');
+    if (btn) { btn.disabled = false; btn.textContent = '💬'; }
+  }
+}
+
+/* ---------- tree events ---------- */
+if (treePanel) {
+  el('btnTree').addEventListener('click', openTree);
+  treeClose.addEventListener('click', closeTree);
+  treePanel.addEventListener('click', function(e){ if (e.target === treePanel) closeTree(); });
+  treeGateBtn.addEventListener('click', treeGateSubmit);
+  [treeGateCode, treeGatePin].forEach(function(inp){
+    inp.addEventListener('input', function(){ inp.value = inp.value.replace(/\D/g, '').slice(0, 4); if (treeGateErr.textContent) treeGateErr.textContent = ''; });
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); treeGateSubmit(); } });
+  });
+  treeMeta.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('#treeRefreshBtn') : null;
+    if (!b) return;
+    loadTreePosts(false).then(function(){ toast('🔄 트리를 새로고침했어요!'); });
+  });
+  treeFilters.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.tree-filter') : null;
+    if (!b) return;
+    TR.filter = b.dataset.filter || 'all';
+    renderTreeFilters(); renderTreeFeed();
+  });
+  treeOrnaments.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.tree-orn') : null;
+    if (b && b.dataset.ornId) focusTreePost(b.dataset.ornId);
+  });
+  treeWriteToggle.addEventListener('click', function(){ setComposeOpen(!TR.composeOpen); });
+  treeCancel.addEventListener('click', function(){ setComposeOpen(false); });
+  treeTags.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.tree-tagbtn') : null;
+    if (!b) return;
+    TR.tag = b.dataset.tag || 'gift'; treeComposeSync();
+  });
+  treePickBtn.addEventListener('click', function(){ treeFile.click(); });
+  treeFile.addEventListener('change', function(){ const f = treeFile.files && treeFile.files[0]; if (f) loadTreePhotoFile(f); });
+  treePhotoRemove.addEventListener('click', function(){ treeReleasePhoto(); });
+  treeStickerBar.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.tree-sticker-btn') : null;
+    if (!b) return;
+    TR.sticker = b.dataset.sticker || '산타'; treeComposeSync();
+  });
+  treeSizeBar.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.tree-size-btn') : null;
+    if (!b) return;
+    TR.size = b.dataset.size || 'md'; treeComposeSync();
+  });
+  treeUndo.addEventListener('click', function(){ if (TR.ops.length) { TR.ops.pop(); renderTreeCanvas(); treeComposeSync(); } });
+  treeReset.addEventListener('click', function(){ TR.ops = []; renderTreeCanvas(); treeComposeSync(); });
+  treeCanvas.addEventListener('click', placeTreeSticker);
+  treeNickReroll.addEventListener('click', function(){ rerollNick(); });
+  treeSubmit.addEventListener('click', submitTreePost);
+  treeFeed.addEventListener('input', function(e){
+    const inp = e.target.closest ? e.target.closest('.tc-comment-input') : null;
+    if (inp && inp.dataset.commentId) TR.drafts[String(inp.dataset.commentId)] = inp.value;
+  });
+  treeFeed.addEventListener('click', function(e){
+    const rb = e.target.closest ? e.target.closest('.tc-react') : null;
+    if (rb && rb.dataset.reactId) { toggleTreeReaction(rb.dataset.reactId, rb.dataset.emoji); return; }
+    const sb2 = e.target.closest ? e.target.closest('.tc-comment-send') : null;
+    if (sb2 && sb2.dataset.commentId) { sendTreeComment(sb2.dataset.commentId); return; }
+  });
+  treeFeed.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter') return;
+    const inp = e.target.closest ? e.target.closest('.tc-comment-input') : null;
+    if (!inp || !inp.dataset.commentId) return;
+    e.preventDefault();
+    sendTreeComment(inp.dataset.commentId);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && TR.open && modal.hidden && regSheet.hidden && hostPanel.hidden) closeTree();
+  });
+}
+
+/* =====================================================================
    10. events
    ===================================================================== */
 brandChip.addEventListener('click', function(){
@@ -4144,7 +5188,8 @@ function boot(){
       kstInputToIso: kstInputToIso, isoToKstInput: isoToKstInput, fmtKst: fmtKst,
       paused: false,
       setComic: function(t){ S.comicT = t; S.comicBeat = -1; },
-      setAnim: function(t){ S.animT = t; }
+      setAnim: function(t){ S.animT = t; },
+      tree: { open: openTree, close: closeTree, state: TR, submitGate: treeGateSubmit, load: loadTreePosts, submitPost: submitTreePost, toggleReaction: toggleTreeReaction, sendComment: sendTreeComment, nicknameAt: treeNicknameAt, themeAt: treeThemeAt, focusPost: focusTreePost }
     };
   }
 }
