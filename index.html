@@ -926,21 +926,32 @@ const SFX = (function(){
   bgm.volume = 0.28;
   bgm.preload = 'auto';
   const voice = new Audio();
-  voice.volume = 0.96;
+  voice.volume = 1.0;
   voice.preload = 'auto';
-  let ctx = null;
   let muted = (function(){ try { return localStorage.getItem('cm_muted') === '1'; } catch(e){ return false; } })();
   let fast = false;
   let voiceGen = 0;
 
+  let ctx = null, master = null;
+  const sfxCharya = new Audio('./sfx-charya.mp3');
+  const sfxJjajan = new Audio('./sfx-jjajan.mp3');
   function ensureCtx(){
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) ctx = new AC();
+      if (AC) {
+        ctx = new AC();
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -10; comp.knee.value = 12; comp.ratio.value = 6;
+        master = ctx.createGain();
+        master.gain.value = 2.1;
+        master.connect(comp);
+        comp.connect(ctx.destination);
+      }
     }
     if (ctx && ctx.state === 'suspended') ctx.resume().catch(function(){});
     return ctx;
   }
+  function out(){ ensureCtx(); return master || (ctx && ctx.destination); }
   function syncBtn(){
     const b = document.getElementById('btnSound');
     if (b) { b.textContent = muted ? '🔇' : '🔊'; b.setAttribute('aria-label', muted ? '배경음 켜기' : '배경음 끄기'); }
@@ -1013,12 +1024,12 @@ const SFX = (function(){
     g.gain.setValueAtTime(0.0001, t0);
     g.gain.linearRampToValueAtTime(vol || 0.16, t0 + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    osc.connect(g); g.connect(c.destination);
+    osc.connect(g); g.connect(out());
     osc.start(t0); osc.stop(t0 + dur + 0.02);
   }
   function playClick(){
     if (muted) return;
-    tone(660, 1080, 0.055, 'sine', 0.13, 0);
+    tone(660, 1080, 0.055, 'sine', 0.22, 0);
   }
   function playCrash(){
     const c = ensureCtx();
@@ -1030,8 +1041,8 @@ const SFX = (function(){
     for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.25));
     const src = c.createBufferSource(); src.buffer = buf;
     const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(1100, t0); flt.frequency.exponentialRampToValueAtTime(180, t0 + 0.8);
-    const ng = c.createGain(); ng.gain.setValueAtTime(0.55, t0); ng.gain.exponentialRampToValueAtTime(0.001, t0 + 0.82);
-    src.connect(flt); flt.connect(ng); ng.connect(c.destination);
+    const ng = c.createGain(); ng.gain.setValueAtTime(0.75, t0); ng.gain.exponentialRampToValueAtTime(0.001, t0 + 0.82);
+    src.connect(flt); flt.connect(ng); ng.connect(out());
     src.start(t0);
     tone(160, 36, 0.28, 'triangle', 0.45, 0);
     tone(130, 30, 0.30, 'sawtooth', 0.32, 0.12);
@@ -1050,7 +1061,7 @@ const SFX = (function(){
     bg.gain.setValueAtTime(0.0001, t0 + 0.48);
     bg.gain.linearRampToValueAtTime(0.28, t0 + 0.51);
     bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.02);
-    bo.connect(bg); bg.connect(c.destination);
+    bo.connect(bg); bg.connect(out());
     bo.start(t0 + 0.48); bo.stop(t0 + 1.05);
   }
   function playDraw(){
@@ -1067,8 +1078,8 @@ const SFX = (function(){
       for (let k = 0; k < nd.length; k++) nd[k] = (Math.random() * 2 - 1) * Math.exp(-k / (c.sampleRate * 0.014));
       const ns = c.createBufferSource(); ns.buffer = nb;
       const nf = c.createBiquadFilter(); nf.type = 'highpass'; nf.frequency.value = 600;
-      const ngg = c.createGain(); ngg.gain.setValueAtTime(v * 0.55, t0 + d); ngg.gain.exponentialRampToValueAtTime(0.001, t0 + d + 0.045);
-      ns.connect(nf); nf.connect(ngg); ngg.connect(c.destination);
+      const ngg = c.createGain(); ngg.gain.setValueAtTime(v * 0.72, t0 + d); ngg.gain.exponentialRampToValueAtTime(0.001, t0 + d + 0.045);
+      ns.connect(nf); nf.connect(ngg); ngg.connect(out());
       ns.start(t0 + d);
     }
     // 짜잔! 엄청 웅장한 오케스트라 브라스 + 심벌 크래시 (2.25s~)
@@ -1077,8 +1088,8 @@ const SFX = (function(){
     for (let k = 0; k < sd.length; k++) sd[k] = (Math.random() * 2 - 1) * Math.exp(-k / (c.sampleRate * 0.35));
     const ss = c.createBufferSource(); ss.buffer = sb;
     const sf = c.createBiquadFilter(); sf.type = 'highpass'; sf.frequency.value = 2600;
-    const sg = c.createGain(); sg.gain.setValueAtTime(0.24, t0 + 2.25); sg.gain.exponentialRampToValueAtTime(0.001, t0 + 3.35);
-    ss.connect(sf); sf.connect(sg); sg.connect(c.destination); ss.start(t0 + 2.25);
+    const sg = c.createGain(); sg.gain.setValueAtTime(0.36, t0 + 2.25); sg.gain.exponentialRampToValueAtTime(0.001, t0 + 3.35);
+    ss.connect(sf); sf.connect(sg); sg.connect(out()); ss.start(t0 + 2.25);
     tone(130.81, 130.81, 1.1, 'sawtooth', 0.22, 2.25);
     [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.5].forEach(function(f, idx){
       tone(f, f * 1.004, 0.95, 'sawtooth', 0.14, 2.25 + idx * 0.03);
@@ -1089,12 +1100,20 @@ const SFX = (function(){
   }
   function playTada(){
     if (muted) return;
-    // 마니또 카드 등장 시 경쾌하고 선명한 따-단!!
-    tone(392.00, 392.00, 0.12, 'triangle', 0.22, 0);
-    [523.25, 659.25, 783.99, 1046.5].forEach(function(f){
-      tone(f, f * 1.003, 0.58, 'triangle', 0.18, 0.13);
-    });
-    tone(1567.98, 1567.98, 0.45, 'sine', 0.12, 0.20);
+    // 제비뽑기 결과 메인 효과음 (챠랴~~~~) + 배경효과음 (짜잔2 은은하게)
+    try {
+      sfxCharya.currentTime = 0;
+      sfxCharya.volume = 1.0;
+      sfxCharya.play().catch(function(){});
+    } catch(e){}
+    setTimeout(function(){
+      if (muted) return;
+      try {
+        sfxJjajan.currentTime = 0;
+        sfxJjajan.volume = 0.28;
+        sfxJjajan.play().catch(function(){});
+      } catch(e){}
+    }, 150);
   }
   function playWin(){
     const c = ensureCtx();
@@ -1127,7 +1146,7 @@ const SFX = (function(){
       const env = i < 8 ? 0.12 + i * 0.02 : (i > 28 ? 0.26 - (i - 28) * 0.022 : 0.26);
       cg.gain.setValueAtTime(Math.max(0.03, env), t0 + d);
       cg.gain.exponentialRampToValueAtTime(0.001, t0 + d + 0.052);
-      cs.connect(cf); cf.connect(cg); cg.connect(c.destination);
+      cs.connect(cf); cf.connect(cg); cg.connect(out());
       cs.start(t0 + d);
     }
   }
