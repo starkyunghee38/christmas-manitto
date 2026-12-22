@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#081530">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="2026 크리스마스 이브, 우리 반 비밀 마니또! 3D 산타 오프닝과 황금 캡슐 제비뽑기, 익명 인증 트리 커뮤니티와 전체 공개 보드까지 한 번에.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="🎅 크리스마스 마니또">
+<meta property="og:title" content="🎅 크리스마스 마니또 — 우리 반 비밀 마니또">
+<meta property="og:description" content="3D 산타 오프닝 · 황금 캡슐 제비뽑기 · 익명 인증 트리 커뮤니티 · 전체 공개 보드. 우리 반의 크리스마스 마니또가 시작돼요!">
+<meta property="og:image" content="https://christmas-manitto.vercel.app/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://christmas-manitto.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🎅 크리스마스 마니또 — 우리 반 비밀 마니또">
+<meta name="twitter:description" content="3D 산타 오프닝 · 황금 캡슐 제비뽑기 · 익명 인증 트리 커뮤니티 · 전체 공개 보드.">
+<meta name="twitter:image" content="https://christmas-manitto.vercel.app/og-preview.png">
 <title>🎅 크리스마스 마니또</title>
 <style>
 /* =====================================================================
@@ -315,6 +329,45 @@ a.btn{text-decoration:none;}
 .p-val.no{color:#ffb3a8;}
 .personal .btn{margin-top:7px;}
 .reveal-tip{margin-top:6px;}
+/* ⏰ 공개 카운트다운 · 🔮 초성 힌트 · 💌 한 줄 편지 · ✨ 공개 완료 */
+.cd-banner{display:flex;width:fit-content;max-width:100%;align-items:center;justify-content:center;margin:4px auto 8px;padding:7px 15px;border-radius:999px;
+  background:linear-gradient(180deg,#1d4484,#112755);color:#ffe9b0;border:1.5px solid rgba(246,196,83,.6);
+  font-family:var(--font-body);font-weight:900;font-size:14px;letter-spacing:.02em;line-height:1.3;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(0,0,0,.22);font-variant-numeric:tabular-nums;}
+.tree-cd{margin:2px auto 6px;}
+.cd-banner.urgent{background:linear-gradient(180deg,#8a1324,#4d0712);color:#ffd9d2;border-color:#ff7b7b;animation:cdPulse 1s ease-in-out infinite;}
+.cd-banner.done{background:linear-gradient(180deg,#1b5a3a,#0f3a25);color:#d1ffe1;border-color:#59d38c;animation:none;}
+@keyframes cdPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,80,80,0),0 4px 12px rgba(0,0,0,.25);}50%{box-shadow:0 0 0 6px rgba(255,80,80,.28),0 0 18px rgba(255,95,95,.7);}}
+.reveal-done{display:inline-block;margin:7px auto 0;padding:5px 13px;border-radius:999px;background:rgba(20,74,48,.86);border:1.5px solid #59d38c;
+  color:#d9ffe6;font-weight:900;font-size:13px;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.25);}
+.hint-zone{margin:8px 0 4px;}
+.hint-guide{font-size:12px;font-weight:800;color:#6a5630;background:#fff8e8;border:1.5px solid #ecd6a8;border-radius:14px;padding:9px 10px;
+  line-height:1.58;text-align:center;word-break:keep-all;margin-bottom:6px;}
+.mission-guide{font-size:12.5px;font-weight:800;color:#7a5a1e;line-height:1.58;margin:0 2px 6px;text-align:center;word-break:keep-all;}
+.hint-btn{width:100%;}
+.hint-btn.locked{background:#f3ead6;color:#7a5a1e;border:1.5px dashed #d9bd82;box-shadow:none;cursor:default;opacity:.95;filter:none;}
+.hint-result{margin:2px auto 0;padding:9px 11px;border-radius:14px;background:#f3ead6;border:1.5px dashed #d9bd82;color:#4a3c22;font-weight:800;font-size:13px;line-height:1.55;word-break:keep-all;text-align:center;}
+.hint-result b{display:inline-block;font-family:var(--font-display);font-size:23px;color:#8a1a2c;line-height:1.1;vertical-align:-2px;margin:0 2px;}
+.hint-result .hr-sub{display:block;font-size:11.5px;font-weight:700;color:#7a6a4c;margin-top:2px;}
+.mcard-wrap{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.mcard-wrap .mcard{flex:1 1 auto;height:100%;}
+.letter-bubble{position:relative;background:#fff8e6;color:#3b2c12;border:1.5px solid #e6c886;border-radius:11px;padding:5px 6px 4px;
+  font-size:10.5px;font-weight:700;line-height:1.4;text-align:center;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 2px 6px rgba(0,0,0,.22);}
+.letter-bubble::before{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top:0;border-bottom-color:#e6c886;}
+.letter-bubble .lb-text{display:block;}
+.letter-bubble .lb-from{display:block;margin-top:2px;font-size:9.5px;font-weight:800;color:#8a6a2e;line-height:1.3;}
+.p-letters{margin-top:9px;padding-top:8px;border-top:1.5px dashed rgba(246,196,83,.4);}
+.pl-title{font-family:var(--font-display);font-size:15px;color:#ffe08a;margin-bottom:5px;}
+.pl-note{font-size:12px;font-weight:800;color:#ffe9b0;line-height:1.58;text-align:center;margin:0 0 6px;word-break:keep-all;}
+.pl-item{margin-top:6px;}
+.pl-label{display:block;font-size:12.5px;font-weight:800;color:#f4e8c8;margin-bottom:4px;line-height:1.45;word-break:keep-all;text-align:center;}
+.pl-label b{color:#fff4d6;}
+.pl-row{display:flex;gap:5px;align-items:stretch;justify-content:center;}
+.pl-input{flex:1 1 auto;min-width:0;min-height:40px;border:2px solid #e2cda0;border-radius:11px;background:#fffdf6;padding:6px 10px;
+  font-family:var(--font-body);font-weight:700;font-size:13px;color:#241c33;outline:none;-webkit-appearance:none;appearance:none;text-align:center;}
+.pl-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,196,83,.25);}
+.pl-row .btn{flex:0 0 auto;margin-top:0;min-height:40px;padding:0 11px;font-size:12.5px;white-space:nowrap;}
+.pl-row .btn:disabled{opacity:.6;}
 
 /* ---------- overlays ---------- */
 .overlay{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;
@@ -555,12 +608,29 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
 .tree-refresh{appearance:none;-webkit-appearance:none;cursor:pointer;min-height:34px;padding:0 10px;border-radius:999px;border:1.5px solid #d9bd82;
   background:#fffdf7;color:#5c4a28;font-weight:800;font-size:12px;white-space:nowrap;}
 .tree-refresh:active{transform:scale(.96);}
-.tree-stage{position:relative;width:min(100%,360px,calc(72vh * 0.5625));margin:8px auto 0;user-select:none;-webkit-user-select:none;}
-.tree-frame{position:relative;width:100%;aspect-ratio:720/1280;border-radius:22px;overflow:hidden;background:#16264d;
+.tree-stage{position:relative;width:100%;margin:8px auto 0;user-select:none;-webkit-user-select:none;}
+.tree-frame{position:relative;width:100%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,#07133b 0%,#102a72 40%,#1f4798 70%,#6f9cd9 100%);
   box-shadow:0 14px 30px rgba(0,0,0,.28), 0 0 0 1px rgba(255,255,255,.18), inset 0 0 0 2px rgba(255,255,255,.14);}
-.tree-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none;
-  user-select:none;-webkit-user-select:none;-webkit-user-drag:none;}
-.tree-orn-layer{position:absolute;inset:0;}
+.tree-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;pointer-events:none;
+  padding:10px 6px 0;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;}
+.tree-gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline:none;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
+.tree-gl.dragging{cursor:grabbing;}
+.tree-lights{position:absolute;top:0;left:0;right:0;height:46%;overflow:hidden;pointer-events:none;z-index:2;-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 100%);mask-image:linear-gradient(to bottom,#000 58%,transparent 100%);}
+.tree-fairy{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;pointer-events:none;
+  opacity:.92;filter:drop-shadow(0 0 5px rgba(255,214,130,.45));animation:fairyTwinkle 3.6s ease-in-out infinite;}
+@keyframes fairyTwinkle{0%,100%{opacity:.82;filter:drop-shadow(0 0 4px rgba(255,214,130,.35));}50%{opacity:1;filter:drop-shadow(0 0 9px rgba(255,222,150,.75));}}
+.tree-hint{display:none;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;
+  align-items:center;justify-content:center;max-width:calc(100% - 18px);padding:5px 12px;border-radius:999px;
+  background:rgba(7,16,46,.6);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:12px;font-weight:800;line-height:1.35;
+  white-space:nowrap;letter-spacing:-.2px;text-align:center;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  box-shadow:0 2px 10px rgba(0,0,0,.28);}
+.tree-stage.mode-3d .tree-hint{display:inline-flex;}
+.tree-stage.mode-3d .tree-img{display:none;}
+.tree-stage.mode-3d .tree-orn-layer{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}
+.tree-stage.mode-fallback .tree-gl{display:none;}
+.tree-orn-layer{position:absolute;inset:0;z-index:3;}
 .tree-orn{position:absolute;transform:translate(-50%,-50%);appearance:none;-webkit-appearance:none;cursor:pointer;
   width:34px;height:34px;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;
   font-size:18px;line-height:1;transition:transform .12s, box-shadow .15s;touch-action:manipulation;
@@ -577,7 +647,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
 .tree-orn.orn-chat.c4{background:radial-gradient(circle at 35% 30%, #cfe6ff, #4a90e8 65%, #1c4f9c);}
 .tree-orn.orn-chat.c5{background:radial-gradient(circle at 35% 30%, #fff0b8, #e6b422 65%, #9c6a0c);}
 @keyframes ornTwinkle{0%,100%{filter:brightness(1);box-shadow:0 3px 8px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.55), 0 0 0 0 rgba(255,215,94,0);}50%{filter:brightness(1.15);box-shadow:0 3px 8px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.55), 0 0 12px 4px rgba(255,215,94,.65);}}
-.tree-tip{text-align:center;font-size:12px;font-weight:800;color:#8a7a5c;margin:2px 0 8px;line-height:1.4;}
+.tree-tip{text-align:center;font-size:12.5px;font-weight:800;color:#8a7a5c;margin:6px 0 10px;line-height:1.58;word-break:keep-all;}
 .tree-filters{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;}
 .tree-filter{appearance:none;-webkit-appearance:none;cursor:pointer;min-height:40px;padding:0 11px;border-radius:999px;border:1.5px solid #d9bd82;background:#fffdf7;color:#5c4a28;font-weight:800;font-size:12.5px;white-space:nowrap;touch-action:manipulation;}
 .tree-filter:active{transform:scale(.96);}
@@ -651,7 +721,10 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
   .tree-sheet{padding:0 22px 26px;}
   .tree-head{margin:0 -22px;padding:20px 22px 12px;}
   .tree-head .h2{font-size:28px;}
-  .tree-stage{width:min(100%,420px,calc(72vh * 0.5625));}
+  .tree-stage{width:100%;}
+  .tree-frame{aspect-ratio:auto;height:clamp(460px, 68vh, 660px);}
+  .tree-hint{font-size:13px;padding:6px 14px;}
+  .tree-lights{height:50%;}
   .tree-orn{width:42px;height:42px;font-size:22px;}
   .tree-orn.orn-photo{font-size:20px;}
   .tree-tags{grid-template-columns:repeat(4,minmax(0,1fr));}
@@ -877,6 +950,9 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
 .comm-status{ margin: -8px 0 16px; padding: 10px 14px; border-radius: 10px; background: #fff; border: 1px solid #ECEEF2;
   font-size: 13px; font-weight: 600; color: #4B5563; }
 .comm-status b{ color: #E53935; font-weight: 800; }
+.comm-guide{ margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: #fff; border: 1.5px solid #E4E7EC;
+  font-size: 13px; font-weight: 800; line-height: 1.58; color: #3B4048; text-align: center; word-break: keep-all;
+  box-shadow: 0 2px 8px rgba(16,24,40,.04); }
 
 .comm-section{ margin-bottom: 26px; }
 .comm-sec-head{ display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
@@ -1263,7 +1339,7 @@ body.float-off #floatChars{ display: none !important; }
       </div>
       <p class="sub">실시간 방으로 함께하는<br>마니또 뽑기</p>
       <div class="home-sec">
-        <label class="field-label" for="joinCode" style="text-align:center">🎫 방 번호 4자리로 참여하기</label>
+        <label class="field-label" for="joinCode" style="text-align:center">🎫 방장에게 전달받은 방 번호 4자리로 참여하기</label>
         <div class="row" style="margin-top:6px">
           <input id="joinCode" class="pin-input small" style="flex:1 1 auto;min-width:0;margin-top:0" type="tel" inputmode="numeric" maxlength="4" placeholder="방 번호" aria-label="방 번호 4자리" autocomplete="off"/>
           <button id="btnJoin" class="btn primary" type="button" style="flex:0 0 auto;min-width:106px">입장하기 ▶</button>
@@ -1275,7 +1351,7 @@ body.float-off #floatChars{ display: none !important; }
       </div>
       <div class="home-or"><span>또는</span></div>
       <button id="btnOpenCreate" class="btn soft wide big" type="button">🎅 방장: 새 방 만들기</button>
-      <p class="note home-note" style="margin-bottom:0">방장이 방을 만들면 <b>4자리 방 번호</b>가 발급돼요.<br>친구들은 그 번호(또는 초대 링크)로<br>바로 들어옵니다!</p>
+      <p class="note home-note" style="margin-bottom:0">방장이 방을 만들면 4자리 방 번호가 발급돼요.<br>발급된 번호를 입력하시면 입장할 수 있습니다!</p>
       <img class="home-corner-sticker hcs-bl" src="./chi-tree.png" alt="" aria-hidden="true" draggable="false"/>
       <img class="home-corner-sticker hcs-br" src="./chi-usagi-santa.png" alt="" aria-hidden="true" draggable="false"/>
     </div>
@@ -1417,12 +1493,14 @@ body.float-off #floatChars{ display: none !important; }
   <section id="scr-result" class="screen">
     <div class="spacer"></div>
     <div class="sheet result-sheet" id="resSheet">
+      <div class="cd-banner" id="resCd" hidden>🎁 공개까지 00:00:00</div>
       <span class="tag">🎉 짜잔!</span>
       <p class="result-lead"><b id="resMe"></b> 님이 챙겨줄<br>마니또는…</p>
       <div class="result-name" id="resName"></div>
       <p class="secret-note" id="secretNote">🤫 비밀이에요!<br>공개 전까지 아무에게도 알려주지 않기!</p>
       <div class="missions" id="missions"></div>
       <div class="team-missions" id="teamMissions" hidden></div>
+      <div id="hintZone" class="hint-zone" hidden></div>
       <button id="btnToGuess" class="btn primary wide" type="button" data-act="guess">🕵️ 나를 챙겨준 마니또 추리하러 가기 ▶</button>
       <p class="tiny" id="resFoot">결과는 이 방에 저장돼요.<br>다시 열면 바로 볼 수 있어요</p>
       <div class="row">
@@ -1479,6 +1557,7 @@ body.float-off #floatChars{ display: none !important; }
       <span class="tag gold-tag">🎄 전체 공개</span>
       <h1 class="title-lg" id="revealTitle">크리스마스 마니또<br><span class="gold-text">전체 공개</span></h1>
       <p class="reveal-sub" id="revealSub"></p>
+      <p class="reveal-done" id="revealDone">✨ 마니또가 모두 공개되었어요!</p>
       <div class="seg" id="segTabs" role="tablist" aria-label="전체 공개 보기 방식">
         <button class="seg-btn active" id="segFlip" type="button" role="tab" aria-selected="true">🃏 한 명씩 뒤집기</button>
         <button class="seg-btn" id="segAll" type="button" role="tab" aria-selected="false">🕸️ 전체 연결 한눈에</button>
@@ -1595,6 +1674,9 @@ body.float-off #floatChars{ display: none !important; }
       <div class="rule-item"><b>3️⃣ 비밀 미션 수행 & 완료 체크</b>전체 공개 전까지 미션을 몰래 수행하고,<br>내 화면에서 체크해 주세요.<br>미션 진행 현황은 다 같이 보이지만<br>내가 누구를 챙기는지는 비밀이에요.</div>
       <div class="rule-item"><b>4️⃣ 명탐정 추리 (딱 1번!)</b>전체 공개 시각 전까지<br>“나를 챙겨주는 마니또는 누구일까?”를<br>딱 1번 제출할 수 있어요.<br>맞히면 <b>명탐정 상장 이미지</b>가 발급돼요!</div>
       <div class="rule-item"><b>5️⃣ 전체 공개 타임!</b>설정한 공개 시각이 되면<br>모든 사람의 마니또 카드와 짝이<br>한꺼번에 공개됩니다. 🎄</div>
+      <div class="rule-item"><b>6️⃣ 🔮 초성 힌트 (공개 2시간 전, 딱 1회!)</b>공개 시각 2시간 전부터<br>‘나를 챙겨준 마니또’의 이름 중<br>랜덤 1글자의 초성(ㄱ~ㅎ)을<br>딱 1번 열어 볼 수 있어요.</div>
+      <div class="rule-item"><b>7️⃣ 🎄 360° 3D 트리 & 익명 커뮤니티</b>우리 반 비밀 트리는 좌우로 빙글빙글<br>돌려 볼 수 있고, 글을 남기면<br>트리 사방에 새 구슬 장식이 달려요.<br>익명 커뮤니티에서는 글·댓글마다<br>새 랜덤 닉네임이 붙어요.</div>
+      <div class="rule-item"><b>8️⃣ 💌 공개 후 한 줄 편지</b>전체 공개가 되면 내가 챙긴 마니또와<br>나를 챙겨준 마니또에게<br>고마운 한 줄 편지를 남길 수 있어요.<br>편지는 전체 공개 보드에 말풍선으로 보여요!</div>
     </div>
   </div>
 </div>
@@ -1647,6 +1729,18 @@ body.float-off #floatChars{ display: none !important; }
         <summary>Q. 미션 완료 체크를 누르면 내 마니또가 누구인지 들키나요?</summary>
         <div class="qna-a">아니요! 다른 사람 화면에는<br>내가 미션을 몇 개 완료했는지(예: 2/3, 🏅 3/3)만<br>공유될 뿐, 내가 누구를 챙겨주는지는<br>공개 시각 전까지 절대 보이지 않아요.</div>
       </details>
+      <details class="qna-item">
+        <summary>Q. 초성 힌트는 언제, 몇 번까지 쓸 수 있나요?</summary>
+        <div class="qna-a">공개 시각 <b>2시간 전</b>부터 열려요.<br>‘나를 챙겨준 마니또’의 이름 중<br>랜덤 1글자의 초성(ㄱ~ㅎ)을<br><b>딱 1번만</b> 확인할 수 있어요.<br>(한 번 열면 바꿀 수 없어요!)</div>
+      </details>
+      <details class="qna-item">
+        <summary>Q. 3D 트리는 어떻게 돌려 보나요?</summary>
+        <div class="qna-a">트리 화면에서 마우스로 드래그하거나<br>손가락으로 좌우로 스와이프하면<br><b>360° 빙글빙글</b> 돌려 볼 수 있어요.<br>반짝이는 구슬을 톡 누르면<br>그 글로 바로 이동해요!<br>글을 남기면 구슬 장식이 하나씩 늘어나요.</div>
+      </details>
+      <details class="qna-item">
+        <summary>Q. 공개 후 한 줄 편지는 어디에 남기나요?</summary>
+        <div class="qna-a">공개 시각이 지나 전체 공개 보드가 열리면<br>내 결과 화면에서<br>• 내가 챙긴 마니또에게 한 줄<br>• 나를 챙겨준 마니또에게 한 줄<br>을 남길 수 있어요.<br>남긴 편지는 전체 공개 보드의<br>각 사람 카드 아래 말풍선으로 보여요!</div>
+      </details>
     </div>
   </div>
 </div>
@@ -1670,13 +1764,17 @@ body.float-off #floatChars{ display: none !important; }
     <!-- 트리 본문 -->
     <section id="treeMain" hidden>
       <div class="tree-meta" id="treeMeta"></div>
-      <div class="tree-stage" aria-label="마니또 트리">
-        <div class="tree-frame">
-          <img class="tree-img" src="./tree-bg.jpg" alt="우리 반 크리스마스 트리" draggable="false"/>
+      <div class="cd-banner tree-cd" id="treeCd" hidden>🎁 공개까지 00:00:00</div>
+      <div class="tree-stage" id="treeStage" aria-label="마니또 트리">
+        <div class="tree-frame" id="treeFrame">
+          <img class="tree-img" id="treeImg" src="./tree-custom.png" alt="우리 반 크리스마스 트리" draggable="false"/>
+          <canvas id="treeGl" class="tree-gl" aria-label="360도 회전 크리스마스 트리" hidden></canvas>
+          <div class="tree-lights" aria-hidden="true"><img class="tree-fairy" id="treeFairy" src="./lights-fairy.png" alt="" draggable="false"/></div>
+          <div class="tree-hint" id="treeHint">👆 드래그/스와이프로 360° 돌려보세요</div>
           <div id="treeOrnaments" class="tree-orn-layer"></div>
         </div>
       </div>
-      <p class="tree-tip">✨ 트리 위 장식을 톡 누르면<br>그 글로 데려가요!</p>
+      <p class="tree-tip">트리를 좌우로 돌려보고,<br>반짝이는 구슬을 눌러보세요!<br>글을 남기면 트리 사방에 새 장식이 달리고,<br>사진은 17:00 이후에 열려요</p>
       <div class="tree-filters" id="treeFilters" role="tablist" aria-label="글 태그 필터"></div>
       <button id="treeWriteToggle" class="btn primary wide tree-write-btn" type="button">✍️ 트리에 글 남기기</button>
 
@@ -1767,6 +1865,7 @@ body.float-off #floatChars{ display: none !important; }
           <input id="commSearchMain" class="comm-search-input" type="search" placeholder="관심있는 내용을 검색해보세요!" autocomplete="off" aria-label="글 검색"/>
           <button id="commSearchMainClear" class="comm-search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
         </div>
+        <div class="comm-guide" id="commGuide">여기서는 끝까지 100% 비밀!<br>글을 쓸 때마다 랜덤 닉네임이 새로 바뀌어요</div>
 
         <!-- 글쓰기 / 내 글 수정 폼 -->
         <section id="commCompose" class="comm-compose" hidden>
@@ -1883,7 +1982,7 @@ body.float-off #floatChars{ display: none !important; }
   </div>
 </div>
 
-<!-- ── 🔐 경희 님 전용 비밀 마케팅 성과 대시보드 (일반 UI에는 절대 노출되지 않음 · ?dev=kh2026 또는 로고 5연타 + 암호) ── -->
+<!-- ── 🔐 경희 님 전용 비밀 마케팅 성과 대시보드 (일반 UI에는 절대 노출되지 않음 · ?dev=wtbrw2027 또는 로고 5연타 + 암호) ── -->
 <div id="devGate" class="dev-gate" hidden>
   <div class="dev-gate-card" role="dialog" aria-modal="true" aria-labelledby="devGateTitle">
     <div class="dev-gate-lock" aria-hidden="true">🔐</div>
@@ -2095,6 +2194,11 @@ const SFX = (function(){
     if (muted) return;
     tone(660, 1080, 0.055, 'sine', 0.22, 0);
   }
+  function playSparkle(){
+    if (muted) return;
+    // 🔮 초성 힌트 공개용 짧은 반짝임 아르페지오
+    [880, 1174.66, 1567.98, 2093].forEach(function(f, i){ tone(f, f, 0.16, 'sine', 0.13, i * 0.068); });
+  }
   function playCrash(){
     const c = ensureCtx();
     if (!c || muted) return;
@@ -2227,7 +2331,7 @@ const SFX = (function(){
     setSuppressed: setSuppressed, isSuppressed: function(){ return suppressed; }, isBgPaused: function(){ return bgm.paused; }, bgm: bgm,
     isMuted: function(){ return muted; }, isFast: function(){ return fast; },
     playVoice: playVoice, stopVoice: stopVoice, syncBtn: syncBtn,
-    playClick: playClick, playCrash: playCrash, playDraw: playDraw, playTada: playTada, playWin: playWin, playLose: playLose
+    playClick: playClick, playSparkle: playSparkle, playCrash: playCrash, playDraw: playDraw, playTada: playTada, playWin: playWin, playLose: playLose
   };
 })();
 document.addEventListener('pointerdown', function(e){
@@ -2332,6 +2436,7 @@ const S = {
   drawState: 'idle', animT: 0,
   revealTab: 'flip', flipped: {}, revealBuilt: false, revealMatched: false,
   certFromReveal: false, returnToReveal: false,
+  letters: [], lettersSig: '', hintSig: '', revealTadaKey: '', _autoRevealPending: false,
   modalCtx: null, busy: false, polling: false, mutSeq: 0
 };
 function revealMs(){ return S.room ? Date.parse(S.room.reveal_at) : 0; }
@@ -2369,10 +2474,12 @@ const entryNames = el('entryNames'), pinPanel = el('pinPanel'), pinWho = el('pin
 /* draw / result / guess */
 const urnTap = el('urnTap'), urnHint = el('urnHint'), btnShake = el('btnShake'), drawSub = el('drawSub');
 const resSheet = el('resSheet'), resMe = el('resMe'), resName = el('resName'), secretNote = el('secretNote'), missionsEl = el('missions'), teamMissionsEl = el('teamMissions'), btnToGuess = el('btnToGuess'), resFoot = el('resFoot'), btnResultSwitch = el('btnResultSwitch');
+const resCd = el('resCd'), hintZone = el('hintZone');
 const guessNames = el('guessNames'), btnGuess = el('btnGuess'), guessDeadline = el('guessDeadline'), guessSheet = el('guessSheet');
 const certSheet = el('certSheet'), grTag = el('grTag'), grTitle = el('grTitle'), grSay = el('grSay'), certImg = el('certImg'), certSave = el('certSave'), btnGrNext = el('btnGrNext'), wrongCard = el('wrongCard'), certArea = el('certArea');
 /* reveal */
 const personalBox = el('personalBox'), segTabs = el('segTabs'), segFlip = el('segFlip'), segAll = el('segAll'), revealFlip = el('revealFlip'), revealAll = el('revealAll'), revealEmpty = el('revealEmpty'), revealSub = el('revealSub'), flipProgress = el('flipProgress'), btnFlipAll = el('btnFlipAll'), cardGrid = el('cardGrid'), chainView = el('chainView'), linkList = el('linkList');
+const revealDone = el('revealDone');
 /* modal / reg / host / toast */
 const modal = el('modal'), modalTag = el('modalTag'), modalTitle = el('modalTitle'), modalMsg = el('modalMsg'), modalInput = el('modalInput'), modalErr = el('modalErr'), modalCancel = el('modalCancel'), modalOk = el('modalOk');
 const regSheet = el('regSheet'), regTag = el('regTag'), regTitle = el('regTitle'), regHint = el('regHint'), regName = el('regName'), regPin = el('regPin'), regErr = el('regErr'), regCancel = el('regCancel'), regOk = el('regOk');
@@ -2606,6 +2713,9 @@ function refreshRecentButton(){
 function goHome(){
   S.room = null; S.people = []; S.me = null; S.entrySelId = null; S.guessSelName = null;
   S.returnToReveal = false; S.flipped = {}; S.revealBuilt = false;
+  S.letters = []; S.lettersSig = ''; S.hintSig = ''; S.revealTadaKey = ''; S._autoRevealPending = false;
+  if (hintZone) hintZone.hidden = true;
+  if (resCd) resCd.hidden = true;
   setRoomUrl(null);
   homeErr.textContent = '';
   joinCode.value = '';
@@ -2630,6 +2740,7 @@ async function openRoom(code){
     S.room = room; S.people = people;
     S.entrySelId = null; S.guessSelName = null; S.returnToReveal = false;
     S.flipped = {}; S.revealBuilt = false; S.revealTab = 'flip';
+    S.letters = []; S.lettersSig = ''; S.hintSig = ''; S.revealTadaKey = ''; S._autoRevealPending = false;
     LS.set('last', code);
     setRoomUrl(code);
     const meId = LS.get('me_' + code);
@@ -3328,7 +3439,7 @@ function renderMissions(){
   const done = S.me ? getDoneArr(S.me, parts.length) : parts.map(() => false);
   let html = '';
   if (parts.length) {
-    html += '<div style="font-size:12.5px;font-weight:800;color:#7a5a1e;margin:0 2px 2px">✅ 미션 체크리스트 (눌러서 완료 체크!)</div>';
+    html += '<div class="mission-guide">미션 끝날 때마다 하나씩 체크해 보세요!<br>몇 개 했는지만 다 같이 보이고, 내가 누구인지는 마니또에게 공개되지 않아요</div>';
     parts.forEach(function(t, i){
       const isDone = !!done[i];
       html += '<button type="button" class="mission checkable' + (isDone ? ' done' : '') + '" data-midx="' + i + '">' +
@@ -3398,6 +3509,7 @@ function goResult(){
   renderMissions();
   updateResultButtons();
   showScreen('result'); enterScene('result');
+  updateRevealCountdowns(); renderHintZone();
   popEl(resSheet);
 }
 function updateResultButtons(){
@@ -3412,6 +3524,7 @@ function updateResultButtons(){
     btnToGuess.textContent = '🕵️ 나를 챙겨준 마니또 추리하러 가기 ▶'; btnToGuess.dataset.act = 'guess';
     resFoot.innerHTML = '결과는 이 방에 저장돼요.<br>다시 열면 바로 볼 수 있어요';
   }
+  renderHintZone();
 }
 function switchUser(){
   if (S.room) LS.del('me_' + S.room.code);
@@ -3535,6 +3648,7 @@ async function goReveal(){
   if (!S.room) { goHome(); return; }
   try { await refreshRoomData(true); } catch (e) {}
   if (!S.room) return;
+  await loadRevealLetters(true);
   buildReveal();
   updatePersonalSummary();
   showScreen('reveal'); enterScene('reveal');
@@ -3569,6 +3683,8 @@ function buildReveal(){
   // 카드 (한 명씩 뒤집기)
   cardGrid.innerHTML = '';
   ppl.forEach(function(p){
+    const wrap = document.createElement('div');
+    wrap.className = 'mcard-wrap'; wrap.dataset.name = p.name;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'mcard' + (S.flipped[p.id] ? ' flipped' : ''); b.dataset.id = p.id;
     b.setAttribute('aria-label', p.name + ' 님의 마니또 카드 뒤집기');
@@ -3593,7 +3709,10 @@ function buildReveal(){
           (badges ? '<span class="mc-badges">' + badges + '</span>' : '') +
         '</span>' +
       '</span>';
-    cardGrid.appendChild(b);
+    wrap.appendChild(b);
+    const bub = letterBubblesHtmlFor(p.name);
+    if (bub) wrap.insertAdjacentHTML('beforeend', bub);
+    cardGrid.appendChild(wrap);
   });
   // 전체 연결고리 (target_name 을 따라 순환 고리)
   const byName = {}; ppl.forEach(p => { if (p.target_name) byName[p.name] = p.target_name; });
@@ -3660,12 +3779,37 @@ function updatePersonalSummary(){
     guessHtml = '<div class="p-row"><span class="p-label">내 추리</span><span class="p-label">아직 추리하지 않았어요</span></div>';
   }
   personalBox.hidden = false;
+  let lettersHtml = '';
+  if (me.target_name || santa) {
+    const myLetters = S.letters || [];
+    const lt = myLetters.find(function(l){ return l.from_id === me.id && l.role === 'to_target'; });
+    const ls = myLetters.find(function(l){ return l.from_id === me.id && l.role === 'to_santa'; });
+    lettersHtml += '<div class="p-letters" id="pLetters">' +
+      '<div class="pl-note">17:00 공개 후에만 열려요!<br>내가 챙긴 친구 · 나를 챙긴 친구에게 고마운 한 마디를 남겨주세요</div>' +
+      '<div class="pl-title">💌 공개됐으니 서로에게 한 줄 편지</div>';
+    if (me.target_name) {
+      lettersHtml += '<div class="pl-item">' +
+        '<label class="pl-label" for="letterTargetInput">💝 내가 챙긴 마니또 <b>' + esc(me.target_name) + '</b> 님에게 한 줄</label>' +
+        '<div class="pl-row"><input id="letterTargetInput" class="pl-input" type="text" maxlength="80" placeholder="고마운 한 마디를 남겨 보세요" value="' + esc(lt ? lt.text : '') + '" autocomplete="off"/>' +
+        '<button id="letterTargetSend" class="btn small primary" type="button">' + (lt ? '고치기' : '보내기') + '</button></div>' +
+      '</div>';
+    }
+    if (santa) {
+      lettersHtml += '<div class="pl-item">' +
+        '<label class="pl-label" for="letterSantaInput">💌 나를 챙겨준 마니또 <b>' + esc(santa.name) + '</b> 님에게 한 줄</label>' +
+        '<div class="pl-row"><input id="letterSantaInput" class="pl-input" type="text" maxlength="80" placeholder="몰래 챙겨줘서 고마웠어요!" value="' + esc(ls ? ls.text : '') + '" autocomplete="off"/>' +
+        '<button id="letterSantaSend" class="btn small primary" type="button">' + (ls ? '고치기' : '보내기') + '</button></div>' +
+      '</div>';
+    }
+    lettersHtml += '</div>';
+  }
   personalBox.innerHTML =
     '<div class="personal">' +
       '<div class="p-title">👋 ' + esc(me.name) + ' 님의 마니또 결과</div>' +
       '<div class="p-row"><span class="p-label">내가 챙겨줄 마니또</span><span class="p-val">' + esc(me.target_name || '?') + ' 님</span></div>' +
       '<div class="p-row"><span class="p-label">나를 챙겨준 마니또</span><span class="p-val">' + esc(santa ? santa.name : '?') + ' 님</span></div>' +
       guessHtml +
+      lettersHtml +
       '<div class="p-btns">' +
         (me.guess_correct ? '<button class="btn small primary" id="btnCertAgain" type="button">🕵️ 내 명탐정 상장 다시 보기</button>' : '') +
         '<button class="btn small soft" id="btnRevealSwitch" type="button">↩ 다른 사람으로 인증</button>' +
@@ -3715,6 +3859,191 @@ function flipAll(){
 }
 
 /* =====================================================================
+   ⏰ 17:00 공개 실시간 카운트다운 · 🔮 초성 힌트 · 💌 공개 후 한 줄 편지
+   ===================================================================== */
+function setCountdownText(node, revealIso, now){
+  if (!node) return;
+  const ms = Date.parse(revealIso) - now;
+  if (!isFinite(ms)) { node.hidden = true; return; }
+  node.hidden = false;
+  if (ms <= 0) {
+    node.textContent = '✨ 마니또가 모두 공개되었어요!';
+    node.classList.remove('urgent'); node.classList.add('done');
+  } else {
+    node.textContent = '🎁 공개까지 ' + fmtRemain(ms);
+    node.classList.toggle('urgent', ms <= 10 * 60 * 1000);
+    node.classList.remove('done');
+  }
+}
+function updateRevealCountdowns(now){
+  now = now || Date.now();
+  if (resCd && S.room && S.screen === 'result') setCountdownText(resCd, S.room.reveal_at, now);
+  if (treeCd && TR.open && TR.room) setCountdownText(treeCd, TR.room.reveal_at, now);
+}
+
+const HANGUL_CHOSEONG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const HINT_OPEN_BEFORE_MS = 2 * 3600 * 1000;
+function choseongAtChar(ch){
+  const code = ch.charCodeAt(0);
+  if (code >= 0xAC00 && code <= 0xD7A3) return HANGUL_CHOSEONG[Math.floor((code - 0xAC00) / 588)];
+  return '';
+}
+function mySantaPerson(){ return (S.people || []).find(function(p){ return S.me && p.target_name === S.me.name; }) || null; }
+function hintKeyFor(){ return (S.room && S.me) ? ('hint_' + S.room.code + '_' + S.me.id) : ''; }
+function hintSavedFor(){
+  const k = hintKeyFor(); if (!k) return null;
+  try { const v = LS.get(k); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+}
+function hintOpenTime(room){ const t = room && room.reveal_at ? Date.parse(room.reveal_at) : NaN; return isFinite(t) ? (t - HINT_OPEN_BEFORE_MS) : NaN; }
+function hintIsOpen(room, now){
+  if (!room || !room.reveal_at) return false;
+  const t = Date.parse(room.reveal_at);
+  return now >= (t - HINT_OPEN_BEFORE_MS) && now < t;
+}
+function hintOpenLabel(room, now){
+  const openAt = hintOpenTime(room);
+  if (!isFinite(openAt)) return '공개 2시간 전';
+  const p = kstParts(openAt), n = kstParts(now || Date.now());
+  const sameDay = p.y === n.y && p.mo === n.mo && p.d === n.d;
+  return (sameDay ? '' : (p.mo + '/' + p.d + ' ')) + fmt2(p.h) + ':' + fmt2(p.mi);
+}
+const HINT_GUIDE_HTML = '발표 2시간 전부터 딱 한 번!<br>(12/24일 15:00부터 힌트 받기 가능!)<br>나를 챙겨준 마니또 이름 초성 한 글자를 미리 볼 수 있어요<br>(예: 마니또가 \'지피티\'라면 \'ㅈ\' / \'ㅍ\' / \'ㅌ\' 중 하나 랜덤 공개!)';
+function renderHintZone(){
+  if (!hintZone) return;
+  if (!S.room || !S.me || S.screen !== 'result') { hintZone.hidden = true; return; }
+  const now = Date.now();
+  const saved = hintSavedFor();
+  const open = hintIsOpen(S.room, now);
+  const sig = [S.room.code, S.me.id, saved ? (saved.ch + ':' + saved.idx) : '', open ? '1' : '0', open ? '' : hintOpenLabel(S.room, now), isRevealed() ? 'r' : 'n'].join('|');
+  if (sig === S.hintSig) return;
+  S.hintSig = sig;
+  hintZone.hidden = false;
+  if (saved) {
+    hintZone.innerHTML = '<div class="hint-guide">' + HINT_GUIDE_HTML + '</div>' +
+      '<div class="hint-result" id="hintResult">🔮 초성 힌트: <b>「' + esc(saved.ch) + '」</b>' +
+      '<span class="hr-sub">나를 챙겨준 마니또 이름의 ' + (Number(saved.idx) + 1) + '번째 글자 초성! (1회 한정)</span></div>';
+    return;
+  }
+  if (isRevealed()) {
+    hintZone.innerHTML = '<div class="hint-result">🎄 마니또가 모두 공개되었어요!<span class="hr-sub">전체 공개 보드에서 진짜 마니또를 확인해 보세요</span></div>';
+    return;
+  }
+  if (!open) {
+    hintZone.innerHTML = '<div class="hint-guide" id="hintGuide">' + HINT_GUIDE_HTML + '</div>' +
+      '<button id="btnHint" class="btn soft wide hint-btn locked" type="button" disabled>🔒 공개 2시간 전(' + esc(hintOpenLabel(S.room, now)) + ')부터 열려요!</button>';
+    return;
+  }
+  hintZone.innerHTML = '<div class="hint-guide" id="hintGuide">' + HINT_GUIDE_HTML + '</div>' +
+    '<button id="btnHint" class="btn primary wide hint-btn" type="button">🔮 나를 챙겨준 마니또 초성 힌트 (1회)</button>';
+}
+function drawHint(){
+  if (!S.room || !S.me) return;
+  if (!hintIsOpen(S.room, Date.now())) { toast('아직 초성 힌트를 열 수 없어요!'); return; }
+  if (hintSavedFor()) { renderHintZone(); return; }
+  const santa = mySantaPerson();
+  if (!santa) { toast('나를 챙겨준 마니또를 아직 찾을 수 없어요.'); return; }
+  const chars = Array.from(String(santa.name || ''));
+  const cands = [];
+  chars.forEach(function(ch, idx){ const cho = choseongAtChar(ch); if (cho) cands.push({ idx: idx, ch: cho }); });
+  if (!cands.length) cands.push({ idx: 0, ch: chars[0] || '?' });
+  const pick = cands[randInt(cands.length)];
+  try { LS.set(hintKeyFor(), JSON.stringify({ ch: pick.ch, idx: pick.idx, len: chars.length, at: Date.now() })); } catch (e) {}
+  SFX.playSparkle();
+  trackEvent('hint_use', { ch: pick.ch, idx: pick.idx, len: chars.length });
+  S.hintSig = '';
+  renderHintZone();
+  toast('🔮 초성 힌트를 열었어요! 이 힌트는 딱 1번이에요');
+}
+
+/* ---------- 💌 공개 후 서로에게 한 줄 편지 (manitto_posts kind:'letter') ---------- */
+function langLetterText(text){
+  // 문장 호흡에 맞춘 줄바꿈 대상이 아니고, 입력 그대로 한 줄로 저장
+  return String(text || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+}
+async function loadRevealLetters(silent){
+  if (!S.room) return;
+  const code = S.room.code;
+  try {
+    const all = await sb('manitto_posts?room_code=eq.' + enc(code) + '&select=*&order=id.asc');
+    if (!S.room || S.room.code !== code || !Array.isArray(all)) return;
+    const rows = [];
+    all.forEach(function(p){
+      if (postKindOf(p) !== 'letter') return;
+      const d = parsePostData(p.data);
+      rows.push({
+        id: String(p.id),
+        from_name: typeof d.from_name === 'string' ? d.from_name : (p.nickname || ''),
+        to_name: typeof d.to_name === 'string' ? d.to_name : '',
+        role: d.role === 'to_santa' ? 'to_santa' : 'to_target',
+        text: typeof d.text === 'string' ? d.text : '',
+        from_id: typeof d.from_id === 'string' ? d.from_id : '',
+        created_at: p.created_at || '',
+        raw: d
+      });
+    });
+    const sig = rows.map(function(l){ return [l.id, l.from_name, l.to_name, l.role, l.text].join('·'); }).join('|');
+    if (sig === S.lettersSig) return;
+    S.letters = rows; S.lettersSig = sig;
+    renderLettersToBoard();
+  } catch (e) {}
+}
+function letterBubblesHtmlFor(name){
+  const ls = (S.letters || []).filter(function(l){ return l.to_name === name; });
+  if (!ls.length) return '';
+  let h = '';
+  ls.forEach(function(l){
+    h += '<div class="letter-bubble" data-from="' + esc(l.from_name) + '" data-to="' + esc(l.to_name) + '" data-role="' + esc(l.role) + '">' +
+      '<span class="lb-text">' + esc(l.text) + '</span>' +
+      '<span class="lb-from">— ' + esc(l.from_name) + ' 님이 남긴 한 줄</span></div>';
+  });
+  return h;
+}
+function renderLettersToBoard(){
+  if (!cardGrid) return;
+  $$('.mcard-wrap', cardGrid).forEach(function(w){
+    const name = w.getAttribute('data-name') || '';
+    $$('.letter-bubble', w).forEach(function(b){ b.remove(); });
+    const html = letterBubblesHtmlFor(name);
+    if (html) w.insertAdjacentHTML('beforeend', html);
+  });
+}
+async function sendRevealLetter(role){
+  if (!S.room || !S.me) return;
+  const isSanta = role === 'to_santa';
+  const santa = isSanta ? mySantaPerson() : null;
+  const toName = isSanta ? (santa ? santa.name : '') : (S.me.target_name || '');
+  if (!toName) { toast('편지를 받을 분을 찾을 수 없어요.'); return; }
+  const input = el(isSanta ? 'letterSantaInput' : 'letterTargetInput');
+  const btn = el(isSanta ? 'letterSantaSend' : 'letterTargetSend');
+  const text = langLetterText(input ? input.value : '');
+  if (!text) { toast('한 줄 편지를 먼저 적어 주세요.'); if (input) shake(input); return; }
+  if (btn) btn.disabled = true;
+  try {
+    const existing = (S.letters || []).find(function(l){ return l.from_id === S.me.id && l.role === role; });
+    const data = Object.assign({}, existing ? existing.raw : {}, {
+      kind: 'letter', from_name: S.me.name, to_name: toName, role: role, text: text, from_id: S.me.id
+    });
+    if (existing && existing.id) {
+      await sb('manitto_posts?id=eq.' + enc(existing.id), { method: 'PATCH', body: { nickname: S.me.name, data: data } });
+    } else {
+      await sb('manitto_posts', { method: 'POST', body: { room_code: S.room.code, nickname: S.me.name, data: data } });
+    }
+    trackEvent('letter_send', { role: role, chars: text.length, edited: !!existing });
+    SFX.playClick();
+    toast(existing ? '💌 한 줄 편지를 고쳤어요!' : '💌 한 줄 편지를 보냈어요!');
+    S.lettersSig = '';
+    await loadRevealLetters(true);
+    const otherInput = el(isSanta ? 'letterTargetInput' : 'letterSantaInput');
+    const otherDraft = otherInput ? otherInput.value : '';
+    updatePersonalSummary();
+    if (otherDraft) { const oi = el(isSanta ? 'letterTargetInput' : 'letterSantaInput'); if (oi && !oi.value) oi.value = otherDraft; }
+  } catch (e) {
+    toast(e.message || '편지를 보내지 못했어요. 다시 시도해 주세요.');
+    if (btn) btn.disabled = false;
+  }
+}
+
+/* =====================================================================
    7. clock tick · 5초 폴링
    ===================================================================== */
 function tick(){
@@ -3724,11 +4053,18 @@ function tick(){
   else if (S.screen === 'guess') updateGuessDeadline();
   else if (S.screen === 'guessResult') updateGuessResultNext();
   else if (S.screen === 'result') updateResultButtons();
-  // 공개 시각 도달 → 전체 공개로 자동 전환 (단, 공개 보드에서 본인 인증 중인 entry 화면은 예외)
-  if (now >= revealMs() && ['lobby', 'entry', 'intro', 'draw', 'result', 'guess'].indexOf(S.screen) >= 0) {
+  updateRevealCountdowns(now);
+  // 공개 시각 도달 → 새로고침 없이 자동으로 전체 공개 전환 + 팡파레 (단, 공개 보드에서 본인 인증 중인 entry 화면은 예외)
+  if (now >= revealMs() && ['lobby', 'entry', 'intro', 'draw', 'result', 'guess', 'guessResult'].indexOf(S.screen) >= 0) {
     if (S.screen === 'entry' && S.returnToReveal) return;
+    if (S._autoRevealPending) return;
+    S._autoRevealPending = true;
     closeModal();
-    goReveal();
+    if (TR.open) closeTree();
+    if (CM.open) closeCommunity();
+    const rk = S.room.code + '|' + S.room.reveal_at;
+    if (S.revealTadaKey !== rk) { S.revealTadaKey = rk; SFX.playTada(); }
+    Promise.resolve(goReveal()).then(function(){ S._autoRevealPending = false; }, function(){ S._autoRevealPending = false; });
   }
 }
 async function poll(){
@@ -3759,6 +4095,7 @@ async function poll(){
       }
     } else if (scr === 'reveal') {
       if (!room.is_matched) { buildReveal(); setRevealTab(S.revealTab); }
+      loadRevealLetters(true);
     } else if (scr === 'result') {
       renderMissions();
       updateResultButtons();
@@ -5067,7 +5404,9 @@ function parsePostData(d){
 }
 function postKindOf(p){
   const d = parsePostData(p && p.data);
-  return d.kind === 'community' ? 'community' : 'tree';
+  if (d.kind === 'community') return 'community';
+  if (d.kind === 'letter') return 'letter';   // 💌 공개 후 한 줄 편지 (트리/커뮤니티 목록에서 제외)
+  return 'tree';
 }
 function normPostImage(v){
   return (typeof v === 'string' && /^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(v)) ? v : null;
@@ -5135,6 +5474,7 @@ const CM = {
 /* ---------- DOM refs : tree ---------- */
 const treePanel = el('treePanel'), treeSheet = el('treeSheet'), treeClose = el('treeClose'), treeToComm = el('treeToComm');
 const treeMain = el('treeMain'), treeMeta = el('treeMeta'), treeOrnaments = el('treeOrnaments'), treeFilters = el('treeFilters');
+const treeStage = el('treeStage'), treeFrame = el('treeFrame'), treeGl = el('treeGl'), treeHint = el('treeHint'), treeFairy = el('treeFairy'), treeCd = el('treeCd');
 const treeWriteToggle = el('treeWriteToggle'), treeCompose = el('treeCompose'), treeTags = el('treeTags'), treeText = el('treeText');
 const treeFile = el('treeFile'), treePickBtn = el('treePickBtn'), treePhotoRemove = el('treePhotoRemove'), treePhotoState = el('treePhotoState');
 const treeEditor = el('treeEditor'), treeStickerBar = el('treeStickerBar'), treeSizeBar = el('treeSizeBar'), treeCanvas = el('treeCanvas'), treeCanvasHint = el('treeCanvasHint');
@@ -5255,6 +5595,477 @@ function commLockText(){
   return '🎁 ' + revealLabelKst(CM.room) + ' 공개 후 사진이 열려요!';
 }
 
+/* =====================================================================
+   🎄 트리 3D 무대 — Three.js 360° 회전 트리 · 3D 오너먼트 · 선물 · 눈송이
+   - tree-custom.png 를 교차 입체 평면(0/45/90/135°)으로 세워 어느 각도에서도 풍성하게
+   - gifts-new.png 선물 더미를 좌우에 교차 평면으로 배치, lights-fairy.png 는 프레임 상단 2D 스트링
+   - 글마다 카테고리 색 구슬 + 이모지 마커, Raycaster 탭(이동 8px 이하)으로 글 카드로 이동
+   ===================================================================== */
+const T3D = {
+  inited: false, ready: false, failed: false,
+  canvas: null, renderer: null, scene: null, camera: null, spin: null,
+  planes: [], giftMeshes: [], sparkles: [], ornGroup: null, ornItems: [], ornMeshes: [],
+  snow: null, snowData: null, ground: null, starGlow: null, starLight: null, sphereGeo: null,
+  rotY: -0.14, inertia: 0, autoSpeed: 0.13, dragging: false,
+  raf: 0, lastT: 0, elapsed: 0, w: 0, h: 0,
+  ptr: { id: null, sx: 0, sy: 0, lx: 0, ly: 0, active: false, decided: false, drag: false, lt: 0 },
+  ro: null, texOk: false, giftsOk: false, postSig: '', glowTex: {}, emojiTex: {}, dotTex: null, groundTex: null,
+  treeH: 3.6, treeW: 2.695
+};
+const T3D_ORN_HEX = { gift: ['#e2334d', '#f2b632'], praise: ['#ffd23f'], photo: ['#4aa8ff'], chat: ['#35c974'] };
+
+function t3dHexRgb(hex){
+  const n = parseInt(String(hex).replace('#', ''), 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+function t3dMakeGlowTexture(hex){
+  if (T3D.glowTex[hex]) return T3D.glowTex[hex];
+  const c = document.createElement('canvas'); c.width = c.height = 96;
+  const g = c.getContext('2d');
+  const rgb = t3dHexRgb(hex);
+  const gr = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+  gr.addColorStop(0, 'rgba(255,255,255,.96)');
+  gr.addColorStop(0.24, 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',.86)');
+  gr.addColorStop(0.58, 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',.3)');
+  gr.addColorStop(1, 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 96, 96);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  T3D.glowTex[hex] = t; return t;
+}
+function t3dMakeEmojiTexture(emoji){
+  if (T3D.emojiTex[emoji]) return T3D.emojiTex[emoji];
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 9; g.shadowOffsetY = 2;
+  g.font = '84px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif';
+  g.fillText(emoji, 64, 70);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  T3D.emojiTex[emoji] = t; return t;
+}
+function t3dMakeDotTexture(){
+  if (T3D.dotTex) return T3D.dotTex;
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  T3D.dotTex = t; return t;
+}
+function t3dMakeGroundTexture(){
+  if (T3D.groundTex) return T3D.groundTex;
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const gr = g.createRadialGradient(128, 128, 8, 128, 128, 128);
+  gr.addColorStop(0, 'rgba(244,250,255,.96)');
+  gr.addColorStop(0.42, 'rgba(226,240,255,.86)');
+  gr.addColorStop(0.74, 'rgba(200,224,255,.4)');
+  gr.addColorStop(1, 'rgba(180,210,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  T3D.groundTex = t; return t;
+}
+
+function t3dCreate(){
+  if (T3D.inited) return;
+  T3D.inited = true;
+  try {
+    if (typeof THREE === 'undefined') throw new Error('THREE not loaded');
+    const canvas = treeGl;
+    const rr = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    rr.setClearColor(0x000000, 0);
+    rr.outputColorSpace = THREE.SRGBColorSpace;
+    T3D.renderer = rr; T3D.canvas = canvas;
+    canvas.hidden = false;
+    canvas.addEventListener('webglcontextlost', function(ev){ ev.preventDefault(); t3dFail(); }, false);
+
+    const scene = new THREE.Scene();
+    T3D.scene = scene;
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80);
+    T3D.camera = camera;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.25));
+    scene.add(new THREE.HemisphereLight(0xd7e6ff, 0x1a2a55, 0.85));
+    const dir = new THREE.DirectionalLight(0xfff1d6, 1.9); dir.position.set(2.6, 4.4, 5.4); scene.add(dir);
+    const starLight = new THREE.PointLight(0xffd27a, 18, 9, 2); starLight.position.set(0, 1.7, 0.5); scene.add(starLight);
+    const warmLight = new THREE.PointLight(0xffb347, 13, 9, 2); warmLight.position.set(0, 0.1, 2.6); scene.add(warmLight);
+    const rimLight = new THREE.PointLight(0x86b8ff, 10, 12, 2); rimLight.position.set(-2.4, 1.2, -2.6); scene.add(rimLight);
+    T3D.starLight = starLight;
+
+    const spin = new THREE.Group(); scene.add(spin); T3D.spin = spin;
+
+    /* 트리 교차 평면 4장 (0°, 45°, 90°, 135°) */
+    const TREE_H = 3.6, TREE_W = TREE_H * (682 / 911);
+    T3D.treeH = TREE_H; T3D.treeW = TREE_W;
+    const pgeo = new THREE.PlaneGeometry(TREE_W, TREE_H);
+    for (let i = 0; i < 4; i++) {
+      const mat = new THREE.MeshBasicMaterial({ map: null, transparent: true, alphaTest: 0.15, side: THREE.DoubleSide, depthWrite: true, toneMapped: false });
+      const m = new THREE.Mesh(pgeo, mat);
+      m.rotation.y = i * Math.PI / 4;
+      m.renderOrder = 1;
+      m.visible = false;
+      spin.add(m); T3D.planes.push(m);
+    }
+
+    /* 바닥 눈밭 */
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(3.1, 56),
+      new THREE.MeshBasicMaterial({ map: t3dMakeGroundTexture(), transparent: true, opacity: 0.95, depthWrite: false, toneMapped: false }));
+    ground.rotation.x = -Math.PI / 2 + 0.17;
+    ground.position.y = -1.68;
+    ground.renderOrder = 0;
+    spin.add(ground); T3D.ground = ground;
+
+    /* 선물 더미 — gifts-new.png (516×643) 교차 평면, 앞쪽 좌우 2세트 */
+    const gMat = new THREE.MeshBasicMaterial({ map: null, transparent: true, alphaTest: 0.15, side: THREE.DoubleSide, depthWrite: true, toneMapped: false });
+    const gGeo = new THREE.PlaneGeometry(1, 1);
+    [{ x: -0.96, z: 0.62, h: 1.12 }, { x: 0.99, z: 0.7, h: 1.0 }].forEach(function(spec){
+      const w = spec.h * (516 / 643);
+      const grp = new THREE.Group();
+      grp.position.set(spec.x, -1.64 + spec.h / 2, spec.z);
+      [0, Math.PI / 2].forEach(function(ry){
+        const m = new THREE.Mesh(gGeo, gMat);
+        m.scale.set(w, spec.h, 1);
+        m.rotation.y = ry;
+        m.renderOrder = 2;
+        m.visible = false;
+        grp.add(m); T3D.giftMeshes.push(m);
+      });
+      spin.add(grp);
+    });
+
+    /* 상단 별빛 글로우 */
+    const starGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: t3dMakeGlowTexture('#ffd76a'), transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+    starGlow.position.set(0, 1.69, 0.08);
+    starGlow.scale.set(1.35, 1.35, 1);
+    starGlow.renderOrder = 3;
+    spin.add(starGlow); T3D.starGlow = starGlow;
+
+    /* 트리 표면 전구 반짝임 포인트 */
+    for (let i = 0; i < 16; i++) {
+      const tt = 0.2 + ((i * 0.381966) % 1) * 0.72;
+      const th = 1.1 + i * 2.39996;
+      const y = 1.5 - tt * 3.06;
+      const rad = 1.3 * Math.pow(tt, 0.92) * 0.92 + 0.03;
+      const hex = (i % 3 === 0) ? '#ffd27a' : ((i % 3 === 1) ? '#ffe9b0' : '#ff9d6b');
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t3dMakeGlowTexture(hex), transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+      sp.position.set(Math.sin(th) * rad, y, Math.cos(th) * rad);
+      const sc = 0.17 + (i % 4) * 0.035;
+      sp.scale.set(sc, sc, 1);
+      sp.renderOrder = 3;
+      spin.add(sp);
+      T3D.sparkles.push({ sp: sp, sc: sc, base: 0.42 + (i % 5) * 0.06, ph: i * 1.3, speed: 1.5 + (i % 4) * 0.45 });
+    }
+
+    /* 3D 눈송이 파티클 */
+    (function(){
+      const N = 170;
+      const arr = new Float32Array(N * 3);
+      const data = [];
+      for (let i = 0; i < N; i++) {
+        const bx = (Math.random() * 2 - 1) * 3.2;
+        arr[i * 3] = bx;
+        arr[i * 3 + 1] = -1.9 + Math.random() * 4.5;
+        arr[i * 3 + 2] = -2.4 + Math.random() * 5.4;
+        data.push({ bx: bx, v: 0.22 + Math.random() * 0.4, ph: Math.random() * 6.283, amp: 0.1 + Math.random() * 0.22 });
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+      const pts = new THREE.Points(geo, new THREE.PointsMaterial({ map: t3dMakeDotTexture(), size: 0.085, sizeAttenuation: true, transparent: true, opacity: 0.92, depthWrite: false, color: 0xffffff, toneMapped: false }));
+      pts.frustumCulled = false;
+      pts.renderOrder = 5;
+      scene.add(pts);
+      T3D.snow = pts; T3D.snowData = data;
+    })();
+
+    /* 텍스처 로드 */
+    const loader = new THREE.TextureLoader();
+    const maxAniso = rr.capabilities ? rr.capabilities.getMaxAnisotropy() : 4;
+    loader.load('./tree-custom.png', function(tex){
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = Math.min(8, maxAniso || 4);
+      T3D.texOk = true;
+      T3D.planes.forEach(function(m){ m.material.map = tex; m.material.needsUpdate = true; m.visible = true; });
+      t3dCheckReady();
+    }, undefined, function(){ t3dFail(); });
+    loader.load('./gifts-new.png', function(tex){
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = Math.min(8, maxAniso || 4);
+      T3D.giftsOk = true;
+      T3D.giftMeshes.forEach(function(m){ m.material.map = tex; m.material.needsUpdate = true; m.visible = true; });
+    }, undefined, function(){ T3D.giftsOk = false; T3D.giftMeshes.forEach(function(m){ m.visible = false; }); });
+
+    T3D.sphereGeo = new THREE.SphereGeometry(0.135, 24, 18);
+  } catch (e) {
+    console.warn('tree 3D fallback', e);
+    t3dFail();
+  }
+}
+function t3dCheckReady(){
+  if (T3D.ready || !T3D.texOk) return;
+  T3D.ready = true;
+  if (treeStage) {
+    treeStage.classList.remove('mode-fallback');
+    treeStage.classList.add('mode-3d');
+  }
+  t3dResize();
+}
+function t3dFail(){
+  if (T3D.failed) return;
+  T3D.failed = true; T3D.ready = false;
+  t3dStop();
+  if (T3D.canvas) T3D.canvas.hidden = true;
+  if (treeStage) {
+    treeStage.classList.remove('mode-3d');
+    treeStage.classList.add('mode-fallback');
+  }
+}
+function t3dResize(){
+  if (!T3D.renderer || T3D.failed) return;
+  const w = treeFrame ? treeFrame.clientWidth : 0, h = treeFrame ? treeFrame.clientHeight : 0;
+  if (w < 10 || h < 10) return;
+  if (w === T3D.w && h === T3D.h) return;
+  T3D.w = w; T3D.h = h;
+  const rr = T3D.renderer;
+  rr.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  rr.setSize(w, h, false);
+  const cam = T3D.camera;
+  cam.aspect = w / h;
+  const fovRad = cam.fov * Math.PI / 180;
+  const halfV = 2.2;
+  let dist = halfV / Math.tan(fovRad / 2);
+  const distH = 1.56 / (Math.tan(fovRad / 2) * cam.aspect);
+  dist = Math.max(dist, distH);
+  cam.position.set(0, 0.36, dist);
+  cam.lookAt(0, 0.15, 0);
+  cam.updateProjectionMatrix();
+}
+function t3dStart(){
+  if (!T3D.inited) t3dCreate();
+  if (T3D.failed) return;
+  if (!T3D.ro) {
+    if (window.ResizeObserver) {
+      T3D.ro = new ResizeObserver(function(){ t3dResize(); });
+      try { T3D.ro.observe(treeFrame); } catch (e) {}
+    }
+    window.addEventListener('resize', t3dResize);
+    t3dBindPointer();
+  }
+  t3dResize();
+  if (!T3D.raf) { T3D.lastT = 0; T3D.raf = requestAnimationFrame(t3dFrame); }
+  t3dSyncOrnaments();
+}
+function t3dStop(){
+  if (T3D.raf) { cancelAnimationFrame(T3D.raf); T3D.raf = 0; }
+}
+function t3dFrame(ts){
+  if (!TR.open || T3D.failed || !T3D.renderer) { T3D.raf = 0; return; }
+  T3D.raf = requestAnimationFrame(t3dFrame);
+  if (!T3D.lastT) T3D.lastT = ts;
+  let dt = (ts - T3D.lastT) / 1000;
+  T3D.lastT = ts;
+  dt = clamp(dt, 0.001, 0.05);
+  T3D.elapsed += dt;
+  const t = T3D.elapsed;
+
+  if (!T3D.dragging) {
+    T3D.rotY += (T3D.autoSpeed + T3D.inertia) * dt;
+    T3D.inertia *= Math.exp(-2.6 * dt);
+    if (Math.abs(T3D.inertia) < 0.003) T3D.inertia = 0;
+  }
+  T3D.spin.rotation.y = T3D.rotY;
+
+  if (T3D.starGlow) T3D.starGlow.material.opacity = 0.62 + 0.26 * Math.sin(t * 2.3);
+  if (T3D.starLight) T3D.starLight.intensity = 17 + 5 * Math.sin(t * 2.3);
+  for (let i = 0; i < T3D.sparkles.length; i++) {
+    const s = T3D.sparkles[i];
+    const w = 0.5 + 0.5 * Math.sin(t * s.speed + s.ph);
+    s.sp.material.opacity = Math.max(0.06, s.base * (0.35 + 0.9 * w));
+    const k = s.sc * (0.85 + 0.4 * w);
+    s.sp.scale.set(k, k, 1);
+  }
+  for (let i = 0; i < T3D.ornItems.length; i++) {
+    const it = T3D.ornItems[i];
+    it.glow.material.opacity = 0.34 + 0.26 * (0.5 + 0.5 * Math.sin(t * 2.1 + it.phase));
+    let sc = 1;
+    if (it.pulseT > 0) {
+      it.pulseT += dt;
+      const k = it.pulseT / 0.5;
+      if (k >= 1) it.pulseT = 0;
+      else { sc = 1 + 0.55 * Math.sin(k * Math.PI); it.glow.material.opacity = 0.95; }
+    }
+    it.mesh.scale.setScalar(sc);
+  }
+  if (T3D.snow) {
+    const arr = T3D.snow.geometry.attributes.position.array;
+    const data = T3D.snowData;
+    for (let i = 0; i < data.length; i++) {
+      const s = data[i];
+      arr[i * 3 + 1] -= s.v * dt;
+      arr[i * 3] = s.bx + Math.sin(t * 0.7 + s.ph) * s.amp;
+      if (arr[i * 3 + 1] < -1.95) { arr[i * 3 + 1] = 2.55; s.bx = (Math.random() * 2 - 1) * 3.2; }
+    }
+    T3D.snow.geometry.attributes.position.needsUpdate = true;
+  }
+  T3D.renderer.render(T3D.scene, T3D.camera);
+}
+
+/* ---------- 3D 오너먼트 배치 · 탭 판정 ---------- */
+function t3dOrnPose(i){
+  const tt = 0.16 + (((i * 0.61803398875) + 0.13) % 1) * 0.74;
+  const theta = 0.55 + i * 2.399963229728653;
+  const yTop = 1.5, yBot = -1.56;
+  const y = yTop - tt * (yTop - yBot);
+  const rad = 1.3 * Math.pow(tt, 0.92) * 0.88 + 0.02;
+  return { t: tt, theta: theta, y: y, x: Math.sin(theta) * rad, z: Math.cos(theta) * rad, r: rad };
+}
+function t3dSyncOrnaments(){
+  if (!T3D.inited || T3D.failed || !T3D.scene || !T3D.spin) return;
+  const list = TR.posts.slice(0, TREE_ORN_MAX);
+  const sig = list.map(function(p){ const d = treeNormData(p.data); return p.id + ':' + d.tag; }).join('|');
+  if (sig === T3D.postSig) return;
+  T3D.postSig = sig;
+  if (!T3D.ornGroup) { T3D.ornGroup = new THREE.Group(); T3D.spin.add(T3D.ornGroup); }
+  T3D.ornItems.forEach(function(it){
+    [it.mesh, it.sprite, it.glow].forEach(function(o){
+      if (!o) return;
+      T3D.ornGroup.remove(o);
+      if (o.material && o.material.dispose) o.material.dispose();
+    });
+  });
+  T3D.ornItems = []; T3D.ornMeshes = [];
+  list.forEach(function(p, i){
+    const d = treeNormData(p.data), T = TREE_TAGS[d.tag] || TREE_TAGS.chat;
+    const pose = t3dOrnPose(i);
+    const hexArr = T3D_ORN_HEX[d.tag] || T3D_ORN_HEX.chat;
+    const hex = hexArr[i % hexArr.length];
+    const col = new THREE.Color(hex);
+    const mat = new THREE.MeshPhongMaterial({ color: col, emissive: col, emissiveIntensity: 0.28, specular: 0xffffff, shininess: 95 });
+    const mesh = new THREE.Mesh(T3D.sphereGeo, mat);
+    mesh.position.set(pose.x, pose.y, pose.z);
+    mesh.userData.postId = String(p.id);
+    T3D.ornGroup.add(mesh);
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: t3dMakeGlowTexture(hex), transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+    glow.position.copy(mesh.position);
+    glow.scale.set(0.62, 0.62, 1);
+    glow.renderOrder = 3;
+    T3D.ornGroup.add(glow);
+    const outLen = Math.sqrt(pose.x * pose.x + pose.z * pose.z) || 1;
+    const em = new THREE.Sprite(new THREE.SpriteMaterial({ map: t3dMakeEmojiTexture(T.orn), transparent: true, depthWrite: false, toneMapped: false }));
+    em.position.set(pose.x + (pose.x / outLen) * 0.155, pose.y + 0.005, pose.z + (pose.z / outLen) * 0.155);
+    em.scale.set(0.27, 0.27, 1);
+    em.renderOrder = 4;
+    T3D.ornGroup.add(em);
+    T3D.ornItems.push({ id: String(p.id), tag: d.tag, mesh: mesh, glow: glow, sprite: em, pulseT: 0, phase: i * 1.7 });
+    T3D.ornMeshes.push(mesh);
+  });
+}
+function t3dPulse(id){
+  for (let i = 0; i < T3D.ornItems.length; i++) {
+    if (T3D.ornItems[i].id === String(id)) { T3D.ornItems[i].pulseT = 0.001; break; }
+  }
+}
+function t3dHandleTap(cx, cy){
+  if (!T3D.ready || !T3D.camera || !T3D.ornMeshes.length) return false;
+  const rect = T3D.canvas.getBoundingClientRect();
+  if (cx < rect.left || cx > rect.right || cy < rect.top || cy > rect.bottom) return false;
+  const nx = ((cx - rect.left) / rect.width) * 2 - 1;
+  const ny = -((cy - rect.top) / rect.height) * 2 + 1;
+  const ray = new THREE.Raycaster();
+  ray.setFromCamera(new THREE.Vector2(nx, ny), T3D.camera);
+  const hits = ray.intersectObjects(T3D.ornMeshes, false);
+  if (!hits.length) return false;
+  const ph = ray.intersectObjects(T3D.planes, false);
+  if (ph.length && ph[0].distance < hits[0].distance - 0.02) return false; // 나무 뒤에 가려진 장식은 무시
+  const id = hits[0].object.userData.postId;
+  focusTreePost(id);
+  return id;
+}
+function t3dOrnScreenPos(id){
+  if (!T3D.ready || !T3D.camera || !T3D.canvas) return null;
+  const it = T3D.ornItems.find(function(x){ return String(x.id) === String(id); });
+  if (!it) return null;
+  const rect = T3D.canvas.getBoundingClientRect();
+  const world = new THREE.Vector3();
+  it.mesh.getWorldPosition(world);
+  const v = world.clone().project(T3D.camera);
+  const x = rect.left + (v.x * 0.5 + 0.5) * rect.width;
+  const y = rect.top + (-v.y * 0.5 + 0.5) * rect.height;
+  const inFrame = v.z < 1 && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+  let occluded = false;
+  if (inFrame) {
+    const ray = new THREE.Raycaster();
+    ray.set(T3D.camera.position, world.clone().sub(T3D.camera.position).normalize());
+    const ph = ray.intersectObjects(T3D.planes, false);
+    const od = world.distanceTo(T3D.camera.position);
+    if (ph.length && ph[0].distance < od - 0.15) occluded = true;
+  }
+  return { id: it.id, x: x, y: y, inFrame: inFrame, occluded: occluded, wx: world.x, wy: world.y, wz: world.z };
+}
+function t3dFrontOrnPos(){
+  for (let i = 0; i < T3D.ornItems.length; i++) {
+    const pos = t3dOrnScreenPos(T3D.ornItems[i].id);
+    if (pos && pos.inFrame && !pos.occluded) return pos;
+  }
+  return null;
+}
+function t3dBindPointer(){
+  const cv = T3D.canvas;
+  cv.addEventListener('pointerdown', t3dPointerDown);
+  cv.addEventListener('pointermove', t3dPointerMove);
+  cv.addEventListener('pointerup', t3dPointerUp);
+  cv.addEventListener('pointercancel', t3dPointerCancel);
+  cv.addEventListener('dragstart', function(e){ e.preventDefault(); });
+}
+function t3dPointerDown(e){
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  const p = T3D.ptr;
+  p.id = e.pointerId; p.sx = e.clientX; p.sy = e.clientY; p.lx = e.clientX; p.ly = e.clientY;
+  p.active = true; p.decided = false; p.drag = false; p.lt = performance.now();
+  T3D.dragging = false;
+  if (e.pointerType === 'mouse') { try { T3D.canvas.setPointerCapture(e.pointerId); } catch (err) {} }
+}
+function t3dPointerMove(e){
+  const p = T3D.ptr;
+  if (!p.active || e.pointerId !== p.id) return;
+  const dxT = e.clientX - p.sx, dyT = e.clientY - p.sy;
+  const moved = Math.sqrt(dxT * dxT + dyT * dyT);
+  if (!p.decided) {
+    if (moved < 6) return;
+    // 모바일: 세로 스크롤(pan-y)과 충돌하지 않도록 가로 이동이 클 때만 회전 시작
+    if (e.pointerType !== 'mouse' && Math.abs(dxT) <= Math.abs(dyT)) { p.active = false; return; }
+    p.decided = true; p.drag = true; T3D.dragging = true;
+    T3D.canvas.classList.add('dragging');
+    try { T3D.canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+  if (p.drag) {
+    const dx = e.clientX - p.lx;
+    const now = performance.now();
+    const dtm = Math.max(0.008, (now - p.lt) / 1000);
+    p.lt = now;
+    const dRot = dx * 0.0085;
+    T3D.rotY += dRot;
+    T3D.inertia = clamp(T3D.inertia * 0.6 + (dRot / dtm) * 0.4, -7, 7);
+    p.lx = e.clientX; p.ly = e.clientY;
+  }
+}
+function t3dPointerUp(e){
+  const p = T3D.ptr;
+  if (!p.active || e.pointerId !== p.id) return;
+  const wasDrag = p.drag;
+  const dist = Math.sqrt((e.clientX - p.sx) * (e.clientX - p.sx) + (e.clientY - p.sy) * (e.clientY - p.sy));
+  p.active = false; p.drag = false; T3D.dragging = false;
+  T3D.canvas.classList.remove('dragging');
+  try { if (T3D.canvas.hasPointerCapture && T3D.canvas.hasPointerCapture(e.pointerId)) T3D.canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+  if (!wasDrag && dist <= 8) t3dHandleTap(e.clientX, e.clientY); // 이동 8px 이하 = 탭
+}
+function t3dPointerCancel(e){
+  const p = T3D.ptr;
+  if (e.pointerId !== p.id) return;
+  p.active = false; p.drag = false; T3D.dragging = false;
+  T3D.canvas.classList.remove('dragging');
+}
+
 /* ---------- open / close : tree ---------- */
 function openTree(){
   closeCommunity();
@@ -5265,6 +6076,7 @@ function openTree(){
 function closeTree(){
   treePanel.hidden = true; TR.open = false;
   stopTreeTimers();
+  t3dStop();
   syncFloatChars();
 }
 function stopTreeTimers(){
@@ -5277,6 +6089,7 @@ function startTreeTimers(){
   TR.tickTimer = setInterval(treeTick, 1000);
 }
 function treeTick(){
+  updateRevealCountdowns();
   if (!TR.open || !TR.room || !TR.room.reveal_at) return;
   const locked = treePhotoLocked();
   if (TR.lastLocked === true && !locked) {
@@ -5305,6 +6118,7 @@ async function enterTree(code, room){
   updateTreeNotice();
   renderTreeMeta(); renderTreeFilters(); renderTreeOrnaments(); renderTreeFeed();
   try { treePanel.scrollTop = 0; } catch (e) {}
+  t3dStart();
   await loadTreePosts(false);
   startTreeTimers();
 }
@@ -5374,6 +6188,7 @@ function renderTreeOrnaments(){
     h += '<button type="button" class="tree-orn ' + T.cls + extra + '" data-orn-id="' + esc(p.id) + '" style="left:' + slot.l + '%;top:' + slot.t + '%" aria-label="' + esc(T.label) + ' 글 보러 가기" title="' + esc(T.label) + '">' + T.orn + '</button>';
   });
   treeOrnaments.innerHTML = h;
+  if (T3D.inited && !T3D.failed) t3dSyncOrnaments();
 }
 function renderTreeFeed(){
   const locked = treePhotoLocked();
@@ -5428,6 +6243,7 @@ function renderTreeFeed(){
 function focusTreePost(id){
   const p = TR.posts.find(function(x){ return String(x.id) === String(id); });
   if (!p) return;
+  t3dPulse(id);
   const d = treeNormData(p.data);
   if (TR.filter !== 'all' && TR.filter !== d.tag) {
     TR.filter = 'all'; renderTreeFilters(); renderTreeFeed();
@@ -5618,11 +6434,12 @@ async function submitTreePost(){
       toast('✏️ 트리 글을 수정했어요!');
     } else {
       const tok = treeRandId();
+      const postTag = TR.tag;
       const row = {
         room_code: TR.code,
         nickname: nick,
         data: {
-          kind: 'tree', tag: TR.tag, text: text, image: image,
+          kind: 'tree', tag: postTag, text: text, image: image,
           reactions: { '❤️': 0, '😂': 0, '👏': 0, '🎄': 0 },
           comments: [], author_token: tok
         }
@@ -5636,7 +6453,7 @@ async function submitTreePost(){
       setTreeComposeOpen(false);
       renderTreeMeta(); renderTreeFilters(); renderTreeOrnaments(); renderTreeFeed();
       toast('🎄 트리에 새 장식이 달렸어요! (' + nick + ')');
-      trackEvent('post_create', { kind: 'tree', tag: TR.tag, has_image: !!image });
+      trackEvent('post_create', { kind: 'tree', tag: postTag, has_image: !!image });
       if (created && created.id !== undefined) {
         const card = document.getElementById('tree-post-' + created.id);
         if (card) { try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
@@ -6687,10 +7504,10 @@ document.addEventListener('keydown', function(e){
 /* =====================================================================
    9.5 비밀 분석(manitto_events) · 경희 님 전용 마케팅 성과 대시보드
    - 일반 UI에는 어떤 버튼/링크도 노출하지 않는다.
-   - 접근: URL ?dev=kh2026  또는  로고(🎅) 5회 연속 탭 → 암호(kh2026 / 0308)
+   - 접근: URL ?dev=wtbrw2027  또는  로고(🎅) 5회 연속 탭 → 암호(wtbrw2027)
    ===================================================================== */
-const DEV_SECRET = 'kh2026';
-const DEV_PASSWORDS = ['kh2026', '0308'];
+const DEV_SECRET = 'wtbrw2027';
+const DEV_PASSWORDS = ['wtbrw2027'];
 const DEV_VISITOR_KEY = 'manitto_visitor_id';
 const DEV_DEFAULT_TARGET = 21;
 const DEV_INTERACTION_TYPES = ['opening_complete', 'opening_skip_2x', 'draw_complete', 'guess_submit', 'view_open', 'keyword_click', 'search_use', 'post_create', 'comment_create', 'reaction_add'];
@@ -7358,6 +8175,24 @@ urnTap.addEventListener('click', triggerDraw);
 btnShake.addEventListener('click', triggerDraw);
 
 /* result */
+if (hintZone) hintZone.addEventListener('click', function(e){
+  const b = e.target.closest ? e.target.closest('#btnHint') : null;
+  if (b && !b.disabled) drawHint();
+});
+if (personalBox) {
+  personalBox.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('#letterTargetSend, #letterSantaSend') : null;
+    if (!b || b.disabled) return;
+    sendRevealLetter(b.id === 'letterSantaSend' ? 'to_santa' : 'to_target');
+  });
+  personalBox.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter') return;
+    const t = e.target;
+    if (!t || !t.id) return;
+    if (t.id === 'letterTargetInput') { e.preventDefault(); sendRevealLetter('to_target'); }
+    else if (t.id === 'letterSantaInput') { e.preventDefault(); sendRevealLetter('to_santa'); }
+  });
+}
 btnToGuess.addEventListener('click', function(){
   const act = btnToGuess.dataset.act;
   if (act === 'reveal') goReveal();
@@ -7439,7 +8274,7 @@ function boot(){
   // 새 방 만들기 기본값
   cTitle.value = 'AI 바이브코딩 HRD 실무 전문가 부트캠프';
   cReveal.value = '2026-12-24T17:00';
-  cMission.value = '다이소 5,000원 이내 선물 몰래 주기 + 공개 전까지 몰래 칭찬 1개 이상 하기 + 공개 전까지 몰래 마니또랑 같이 사진 찍기';
+  cMission.value = '5,000원 이내 선물 몰래 주기 + 공개 전까지 몰래 칭찬 1개 이상 하기 + 공개 전까지 몰래 마니또랑 같이 사진 찍기';
 
   THREE_OK = initThree();
   document.body.classList.toggle('no-webgl', !THREE_OK);
@@ -7455,7 +8290,7 @@ function boot(){
   showScreen('home'); enterScene('waiting');
   initDevBindings();
 
-  // ?dev=kh2026 → 경희 님 전용 비밀 대시보드 (일반 UI에는 어떤 버튼/링크도 노출되지 않음)
+  // ?dev=wtbrw2027 → 경희 님 전용 비밀 대시보드 (일반 UI에는 어떤 버튼/링크도 노출되지 않음)
   let devParam = null;
   try { devParam = new URLSearchParams(location.search).get('dev'); } catch (e) {}
   if (devParam === DEV_SECRET) { devMode = true; openDevDashboard(); }
@@ -7490,7 +8325,10 @@ function boot(){
       paused: false,
       setComic: function(t){ S.comicT = t; S.comicBeat = -1; },
       setAnim: function(t){ S.animT = t; },
-      tree: { open: openTree, close: closeTree, state: TR, submitGate: viewGateSubmit, gateOpen: gateOpen, load: loadTreePosts, submitPost: submitTreePost, toggleReaction: toggleTreeReaction, editPost: startTreeEdit, deletePost: deleteTreePost, nicknameAt: treeNicknameAt, themeAt: treeThemeAt, focusPost: focusTreePost },
+      tree: { open: openTree, close: closeTree, state: TR, submitGate: viewGateSubmit, gateOpen: gateOpen, load: loadTreePosts, submitPost: submitTreePost, toggleReaction: toggleTreeReaction, editPost: startTreeEdit, deletePost: deleteTreePost, nicknameAt: treeNicknameAt, themeAt: treeThemeAt, focusPost: focusTreePost, kindOf: postKindOf,
+        rotY: function(){ return T3D.rotY; }, setRot: function(v){ T3D.rotY = Number(v) || 0; T3D.inertia = 0; if (T3D.spin) T3D.spin.rotation.y = T3D.rotY; }, setAuto: function(v){ T3D.autoSpeed = Number(v) || 0; },
+        ornPos: function(id){ return t3dOrnScreenPos(id); }, ornFront: function(){ return t3dFrontOrnPos(); }, tapAt: function(x, y){ return t3dHandleTap(x, y); },
+        stage3d: function(){ return { inited: T3D.inited, ready: T3D.ready, failed: T3D.failed, texOk: T3D.texOk, giftsOk: T3D.giftsOk, mode: treeStage ? treeStage.className : '', w: T3D.w, h: T3D.h, planes: T3D.planes.length, giftMeshes: T3D.giftMeshes.length, snow: !!(T3D.snow && T3D.snow.geometry.attributes.position.count), snowCount: T3D.snow ? T3D.snow.geometry.attributes.position.count : 0, sparkles: T3D.sparkles.length, ornCount: T3D.ornItems.length, calls: T3D.renderer ? T3D.renderer.info.render.calls : 0, rot: T3D.rotY, inertia: T3D.inertia, dragging: T3D.dragging }; } },
       community: { open: openCommunity, close: closeCommunity, state: CM, load: loadCommPosts, submitPost: submitCommPost, toggleReaction: toggleCommReaction, sendComment: sendCommComment, editComment: editCommComment, deleteComment: deleteCommComment, editPost: startCommEdit, deletePost: deleteCommPost, search: setCommSearch, keywords: computeCommKeywords, nicknameAt: treeNicknameAt, themeAt: treeThemeAt, focusPost: commFocusPost },
       gate: { open: gateOpen, close: gateClose, submit: viewGateSubmit, state: gateState },
       SFX: SFX,
