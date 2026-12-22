@@ -747,6 +747,326 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
 }
 
 
+
+/* =====================================================================
+   v2 — 상단 메뉴 개편 · 전체 화면 뷰(트리/익명 커뮤니티) · 수정삭제 · 블라인드형 커뮤니티
+   ===================================================================== */
+:root{ --tb-h: 51px; }
+.screen{ padding-top: calc(var(--tb-h, 51px) + 10px); }
+
+/* ---------- 상단 5개 메뉴 ---------- */
+#topbar{ flex-wrap: wrap; row-gap: 5px; }
+.top-actions{ flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 759px){
+  #topbar{ flex-direction: column; justify-content: center; align-items: center; gap: 6px;
+    padding-left: calc(8px + var(--safe-l)); padding-right: calc(8px + var(--safe-r)); }
+  .brand{ height: 32px; font-size: 12px; padding: 0 10px 0 7px; }
+  .brand .b-ico{ font-size: 15px; }
+  .top-actions{ flex: 0 0 auto; width: 100%; flex-wrap: nowrap; justify-content: safe center; gap: 2px; overflow-x: auto; overflow-y: hidden;
+    padding: 1px 2px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .top-actions::-webkit-scrollbar{ display: none; }
+  .ghost-btn{ height: 34px; padding: 0 5px; font-size: 10.2px; letter-spacing: -.02em; flex: 0 0 auto; }
+  .demo-pill{ height: 34px; font-size: 10.2px; }
+}
+@media (max-width: 350px){
+  .ghost-btn{ height: 32px; padding: 0 5px; font-size: 10px; }
+  .brand{ font-size: 11px; height: 28px; }
+  #topbar{ gap: 4px; }
+}
+
+/* ---------- 전체 화면 독립 페이지 뷰 ---------- */
+.fs-view{ position: fixed; inset: 0; z-index: 78; width: 100vw; height: 100vh; height: 100dvh; overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; }
+.fs-view[hidden]{ display: none !important; }
+.fs-head{ position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 8px; }
+.fs-head .fs-title{ min-width: 0; text-align: center; }
+.fs-kicker{ display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #8a1a2c; background: #ffe1d6;
+  padding: 3px 9px; border-radius: 999px; line-height: 1.35; white-space: nowrap; }
+
+/* ---------- 🎄 트리 장식 꾸미기 (기존 크리스마스 다크 톤 유지, 전체 화면) ---------- */
+.tree-view{ background: radial-gradient(120% 70% at 50% 100%, #1d3f79 0%, #0d2350 45%, #06102a 100%); }
+#treePanel .tree-sheet{ width: min(100%, 820px); max-height: none; min-height: 100vh; height: auto; overflow: visible; margin: 0 auto;
+  background: var(--cream); color: var(--ink); border-radius: 0 0 28px 28px;
+  padding: 0 14px calc(var(--safe-b) + 28px); box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 0 0 2px #f1ddb6; text-align: left; }
+#treePanel .tree-head.fs-head{ display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 8px;
+  position: sticky; top: 0; z-index: 31; margin: 0 -14px; padding: calc(var(--safe-t) + 10px) 14px 10px;
+  background: var(--cream); border-radius: 0; justify-content: stretch; text-align: center; }
+#treePanel .tree-head.fs-head > div{ padding: 0; }
+#treePanel .tree-head.fs-head > .btn{ position: static; flex: 0 0 auto; }
+#treePanel .fs-title .h2{ margin: 3px 0 0; font-size: 22px; line-height: 1.2; }
+#treePanel .fs-head .btn{ min-height: 38px; padding: 6px 11px; font-size: 12.5px; white-space: nowrap; }
+#treePanel .tree-meta{ margin-top: 10px; }
+#treePanel .tree-tip{ margin-top: 2px; }
+@media (min-width: 760px){
+  #treePanel .tree-sheet{ padding: 0 22px calc(var(--safe-b) + 30px); }
+  #treePanel .tree-head.fs-head{ margin: 0 -22px; padding: calc(var(--safe-t) + 12px) 22px 12px; }
+  #treePanel .fs-title .h2{ font-size: 26px; }
+}
+@media (max-width: 759px){
+  #treePanel .tree-head.fs-head{ grid-template-columns: auto auto; justify-content: space-between; row-gap: 5px; }
+  #treePanel .tree-head.fs-head .fs-title{ grid-column: 1 / -1; grid-row: 2; }
+  #treePanel .fs-title .h2{ font-size: 19px; }
+  #treePanel .fs-head .btn{ min-height: 34px; padding: 5px 9px; font-size: 11.5px; }
+}
+/* 트리 카드 — 내 글 수정/삭제 버튼 */
+.tc-owner-actions{ display: inline-flex; align-items: center; gap: 5px; }
+.tc-edit, .tc-del{ appearance: none; -webkit-appearance: none; cursor: pointer; min-height: 36px; padding: 4px 10px; border-radius: 999px;
+  border: 1.5px solid #e6d1a3; background: #fff; font-family: var(--font-body); font-weight: 800; font-size: 12.5px; color: #5c4a28; white-space: nowrap;
+  touch-action: manipulation; }
+.tc-del{ color: #b3261e; border-color: #f0c4c0; }
+.tc-edit:active, .tc-del:active{ transform: scale(.95); }
+
+/* ---------- 우리 반 전용 공용 1회 인증 게이트 ---------- */
+.view-gate-overlay{ position: fixed; inset: 0; z-index: 86; display: flex; align-items: flex-start; justify-content: center; overflow-y: auto;
+  padding: calc(var(--safe-t) + 16px) 14px calc(var(--safe-b) + 24px);
+  background: radial-gradient(120% 70% at 50% 100%, #1d3f79 0%, #0d2350 45%, #06102a 100%); }
+.view-gate-card{ width: min(100%, 480px); margin: 5vh auto 0; padding: 16px 16px 18px; border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 0 0 2px #f1ddb6, 0 0 0 3px rgba(246,196,83,.28); }
+.view-gate-top{ position: relative; display: flex; align-items: center; justify-content: center; min-height: 40px; margin-bottom: 4px; }
+.view-gate-top .btn{ position: absolute; left: 0; top: 0; min-height: 38px; padding: 6px 11px; font-size: 12.5px; }
+.view-gate-card .h3{ margin-top: 8px; }
+.view-gate-card .field-2{ margin-top: 10px; }
+
+/* =====================================================================
+   💬 익명 커뮤니티 — 블라인드(Blind) 스타일 화이트/라이트 그레이 풀스크린
+   (광고 배너 없음)
+   ===================================================================== */
+.comm-view{ background: #F6F7F9; color: #1A1D23;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif; }
+.comm-page{ min-height: 100vh; padding-bottom: calc(var(--safe-b) + 44px); }
+.comm-header{ position: sticky; top: 0; z-index: 30; background: #FFFFFF; border-bottom: 1px solid #ECEEF2; }
+.comm-header-in{ max-width: 1240px; margin: 0 auto; padding: calc(var(--safe-t) + 10px) 22px 10px; }
+.comm-top{ display: flex; align-items: center; gap: 14px; }
+.comm-brand{ display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.comm-logo{ width: 30px; height: 30px; border-radius: 9px; background: #E53935; color: #fff; font-weight: 900; font-size: 20px;
+  display: inline-flex; align-items: center; justify-content: center; font-family: Georgia, 'Times New Roman', serif; line-height: 1; }
+.comm-brand-txt{ font-weight: 900; font-size: 18px; letter-spacing: -.02em; color: #111; white-space: nowrap; }
+.comm-top-search{ flex: 1 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0; height: 42px; padding: 0 14px;
+  border: 1.5px solid #E4E7EC; border-radius: 999px; background: #FAFBFC; }
+.comm-top-search:focus-within{ border-color: #E53935; background: #fff; box-shadow: 0 0 0 3px rgba(229,57,53,.10); }
+.cs-ico{ flex: 0 0 auto; font-size: 16px; opacity: .7; }
+.comm-search-input{ flex: 1 1 auto; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: #1A1D23; }
+.comm-search-input::placeholder{ color: #9AA0A6; font-weight: 500; }
+.comm-search-input::-webkit-search-cancel-button{ -webkit-appearance: none; display: none; }
+.comm-search-clear{ flex: 0 0 auto; appearance: none; -webkit-appearance: none; border: 0; cursor: pointer; width: 26px; height: 26px; border-radius: 50%;
+  background: #EEF0F3; color: #6B7280; font-weight: 900; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.comm-search-clear:active{ transform: scale(.94); }
+.comm-top-actions{ display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.comm-ghost-btn{ appearance: none; -webkit-appearance: none; cursor: pointer; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid #E4E7EC;
+  background: #fff; color: #3B4048; font: inherit; font-weight: 700; font-size: 13px; white-space: nowrap; transition: background .15s; touch-action: manipulation; }
+.comm-ghost-btn:active{ background: #F1F3F5; }
+.comm-write-btn{ appearance: none; -webkit-appearance: none; cursor: pointer; height: 38px; padding: 0 16px; border-radius: 10px; border: 0; background: #E53935; color: #fff;
+  font: inherit; font-weight: 800; font-size: 13.5px; white-space: nowrap; box-shadow: 0 2px 6px rgba(229,57,53,.25); transition: filter .15s, transform .1s; touch-action: manipulation; }
+.comm-write-btn:active{ transform: translateY(1px); filter: brightness(.96); }
+.comm-write-btn:disabled{ opacity: .6; transform: none; }
+
+.comm-layout{ max-width: 1240px; margin: 0 auto; padding: 22px 22px 0; display: grid; grid-template-columns: minmax(0,1fr) 320px;
+  grid-template-areas: "top side" "main side"; column-gap: 28px; row-gap: 0; align-items: start; }
+.comm-top-col{ grid-area: top; min-width: 0; }
+.comm-main{ grid-area: main; min-width: 0; }
+.comm-side{ grid-area: side; min-width: 0; position: sticky; top: calc(var(--safe-t) + 78px); }
+
+.comm-search-big{ display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 18px; background: #fff; border: 1.5px solid #1A1D23;
+  border-radius: 999px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(16,24,40,.04); }
+.comm-search-big:focus-within{ border-color: #E53935; box-shadow: 0 0 0 4px rgba(229,57,53,.10); }
+.comm-search-big .comm-search-input{ font-size: 16px; }
+
+.comm-status{ margin: -8px 0 16px; padding: 10px 14px; border-radius: 10px; background: #fff; border: 1px solid #ECEEF2;
+  font-size: 13px; font-weight: 600; color: #4B5563; }
+.comm-status b{ color: #E53935; font-weight: 800; }
+
+.comm-section{ margin-bottom: 26px; }
+.comm-sec-head{ display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.comm-sec-head h3{ margin: 0; font-size: 18px; font-weight: 900; letter-spacing: -.02em; color: #111; }
+.comm-sec-sub{ font-size: 12px; color: #9AA0A6; font-weight: 600; }
+
+/* 토픽 베스트 */
+.comm-best{ background: #fff; border: 1px solid #ECEEF2; border-radius: 14px; overflow: hidden; }
+.comm-best:empty{ display: none; }
+.cb-row{ appearance: none; -webkit-appearance: none; width: 100%; border: 0; background: #fff; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; text-align: left; font: inherit; color: #1A1D23; border-bottom: 1px solid #F1F3F5; touch-action: manipulation; }
+.cb-row:last-child{ border-bottom: 0; }
+.cb-row:active{ background: #F8F9FA; }
+.cb-rank{ flex: 0 0 auto; width: 18px; font-size: 12px; font-weight: 800; color: #B0B6BE; text-align: center; }
+.cb-dot{ flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; background: #F1F3F5; }
+.cb-dot.cat-chat{ background: #EAF2FF; }
+.cb-dot.cat-praise{ background: #FFECEC; }
+.cb-dot.cat-question{ background: #FFF4DE; }
+.cb-dot.cat-bootcamp{ background: #E6F7EF; }
+.cb-dot.cat-chat{ background: #EAF2FF; }
+.cb-dot.cat-praise{ background: #FFECEC; }
+.cb-dot.cat-question{ background: #FFF4DE; }
+.cb-dot.cat-bootcamp{ background: #E6F7EF; }
+.cb-cat{ flex: 0 0 auto; font-size: 12.5px; font-weight: 700; color: #6B7280; white-space: nowrap; }
+.cb-title{ flex: 1 1 auto; min-width: 0; font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cb-badge{ flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px; line-height: 1.45; white-space: nowrap; }
+.cb-badge-king{ background: #FFF0EF; color: #E53935; border: 1px solid #F6C9C7; }
+.cb-badge-hot{ background: #FFF4E8; color: #E0620D; border: 1px solid #F8D8BC; }
+.cb-img{ flex: 0 0 auto; font-size: 13px; color: #9AA0A6; }
+.cb-stats{ flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 700; color: #6B7280; white-space: nowrap; }
+.cb-like, .cb-cmt{ white-space: nowrap; }
+
+/* 채널 필터 */
+.comm-filters{ display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.comm-filter{ appearance: none; -webkit-appearance: none; cursor: pointer; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #E4E7EC;
+  background: #fff; color: #5B616A; font: inherit; font-size: 12.5px; font-weight: 700; white-space: nowrap; touch-action: manipulation; }
+.comm-filter.active{ background: #1A1D23; border-color: #1A1D23; color: #fff; }
+
+/* 자유 톡방 피드 */
+.comm-feed{ display: flex; flex-direction: column; gap: 12px; }
+.comm-card{ background: #fff; border: 1px solid #ECEEF2; border-radius: 16px; padding: 16px 16px 12px; scroll-margin-top: 96px;
+  transition: box-shadow .25s, border-color .25s; overflow-wrap: anywhere; }
+.comm-card.flash{ border-color: #E53935; box-shadow: 0 0 0 3px rgba(229,57,53,.16); }
+.cm-head{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cm-cat{ font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; line-height: 1.4; background: #F1F3F5; color: #4B5563; }
+.cm-cat.cat-praise{ background: #FFECEC; color: #C62828; }
+.cm-cat.cat-question{ background: #FFF4DE; color: #A15C00; }
+.cm-cat.cat-bootcamp{ background: #E6F7EF; color: #1B6E45; }
+.cm-cat.cat-chat{ background: #EAF2FF; color: #255CB8; }
+.cm-nick{ font-size: 13.5px; font-weight: 800; color: #1A1D23; }
+.cm-avatar{ flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 16px; line-height: 1; background: #F1F3F5; box-shadow: inset 0 0 0 1px rgba(16,24,40,.05); }
+.cm-avatar.sm{ width: 22px; height: 22px; font-size: 12.5px; }
+.cm-comment-top .cm-avatar{ margin-right: 2px; }
+.cm-comment-top{ align-items: center; }
+.cm-badge-rank{ display: inline-flex; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px; line-height: 1.45; white-space: nowrap; }
+.cm-badge-rank.cb-badge-king{ background: #FFF0EF; color: #E53935; border: 1px solid #F6C9C7; }
+.cm-badge-rank.cb-badge-hot{ background: #FFF4E8; color: #E0620D; border: 1px solid #F8D8BC; }
+.cm-time{ margin-left: auto; font-size: 11.5px; color: #9AA0A6; font-weight: 600; white-space: nowrap; }
+.cm-text{ margin: 10px 0 0; font-size: 15px; line-height: 1.65; color: #22262C; font-weight: 500; white-space: pre-wrap; word-break: break-word; text-align: left; }
+.cm-photo{ margin-top: 12px; }
+.cm-img{ display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px; border: 1px solid #ECEEF2; background: #F6F7F9; }
+.cm-locked{ margin-top: 12px; border-radius: 14px; padding: 20px 12px 18px; text-align: center; background: #FFF7F7; border: 1.5px dashed #F3B8B6; }
+.cm-locked-ico{ font-size: 34px; line-height: 1; }
+.cm-locked-title{ margin-top: 8px; font-size: 13.5px; font-weight: 800; color: #B3261E; line-height: 1.5; word-break: keep-all; }
+.cm-locked-sub{ display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: #8A6D6B; line-height: 1.5; }
+.cm-actions{ display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.cm-react{ appearance: none; -webkit-appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 11px;
+  border-radius: 999px; border: 1px solid #ECEEF2; background: #FAFBFC; font: inherit; font-size: 13px; font-weight: 700; color: #4B5563;
+  transition: transform .1s, background .15s, border-color .15s; touch-action: manipulation; white-space: nowrap; }
+.cm-react:active{ transform: scale(.95); }
+.cm-react.mine{ background: #FFF0EF; border-color: #F3B3B0; color: #C62828; }
+.cm-react span{ font-size: 12px; color: inherit; opacity: .9; }
+.cm-owner{ display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.cm-edit-btn, .cm-del-btn{ appearance: none; -webkit-appearance: none; cursor: pointer; height: 30px; padding: 0 9px; border-radius: 8px; border: 1px solid #E4E7EC;
+  background: #fff; font: inherit; font-size: 12px; font-weight: 700; color: #5B616A; white-space: nowrap; touch-action: manipulation; }
+.cm-del-btn{ color: #C62828; border-color: #F6D2D1; }
+
+/* 댓글 */
+.cm-comments{ margin-top: 12px; border-top: 1px solid #F1F3F5; padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.cm-comment{ background: #F8F9FB; border-radius: 10px; padding: 8px 10px; font-size: 13px; line-height: 1.55; color: #2B3038; word-break: break-word; }
+.cm-comment-top{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
+.cm-comment-top b{ font-size: 12.5px; font-weight: 800; color: #1A1D23; }
+.cm-badge-author{ display: inline-block; font-size: 10.5px; font-weight: 800; color: #fff; background: #E53935; border-radius: 999px; padding: 1px 6px; line-height: 1.55; white-space: nowrap; }
+.cm-c-time{ font-size: 10.5px; color: #9AA0A6; font-weight: 600; margin-left: auto; white-space: nowrap; }
+.cm-c-owner{ display: inline-flex; gap: 2px; margin-left: 4px; }
+.cm-c-owner button{ appearance: none; -webkit-appearance: none; cursor: pointer; border: 0; background: transparent; padding: 2px 4px; border-radius: 6px;
+  font: inherit; font-size: 11px; font-weight: 700; color: #6B7280; white-space: nowrap; }
+.cm-c-owner button.cm-c-del{ color: #C62828; }
+.cm-comment-text{ white-space: pre-wrap; text-align: left; }
+.cm-comment-form{ display: flex; gap: 6px; align-items: center; margin-top: 2px; }
+.cm-comment-input{ flex: 1 1 auto; min-width: 0; height: 40px; border: 1.5px solid #E4E7EC; border-radius: 10px; background: #fff; padding: 6px 10px;
+  font: inherit; font-size: 13.5px; font-weight: 500; color: #1A1D23; outline: none; text-align: left; -webkit-appearance: none; appearance: none; }
+.cm-comment-input:focus{ border-color: #E53935; box-shadow: 0 0 0 3px rgba(229,57,53,.10); }
+.cm-comment-send{ flex: 0 0 auto; height: 40px; min-width: 58px; border: 0; border-radius: 10px; background: #E53935; color: #fff; font: inherit; font-weight: 800;
+  font-size: 12.5px; cursor: pointer; padding: 0 10px; white-space: nowrap; touch-action: manipulation; }
+.cm-comment-send:disabled{ opacity: .6; }
+
+/* 실시간 인기 키워드 (주식 차트 스타일) */
+.comm-side-card{ background: #fff; border: 1px solid #ECEEF2; border-radius: 16px; padding: 16px 16px 12px; }
+.comm-side-head{ display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; border: 0; background: transparent;
+  padding: 0 0 10px; cursor: pointer; font: inherit; font-size: 15px; font-weight: 900; color: #111; text-align: left; touch-action: manipulation; }
+.comm-kw-caret{ font-size: 12px; color: #9AA0A6; }
+.comm-keywords{ display: flex; flex-direction: column; }
+.comm-keywords.collapsed{ display: none; }
+.kw-row{ appearance: none; -webkit-appearance: none; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent;
+  padding: 7px 2px; font: inherit; text-align: left; border-radius: 8px; touch-action: manipulation; }
+.kw-row:active{ background: #F6F7F9; }
+.kw-rank{ flex: 0 0 auto; width: 22px; height: 22px; border-radius: 6px; background: #F1F3F5; color: #6B7280; font-size: 11.5px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; }
+.kw-word{ flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 700; color: #1A1D23; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kw-mark{ flex: 0 0 auto; font-size: 12px; font-weight: 900; line-height: 1; min-width: 16px; text-align: center; }
+.kw-up{ color: #E53935; }
+.kw-down{ color: #1E88E5; }
+.kw-new{ color: #2E7D32; }
+.kw-flat{ color: #9AA0A6; }
+.comm-kw-empty{ padding: 10px 2px; font-size: 12.5px; font-weight: 600; color: #9AA0A6; line-height: 1.55; }
+.comm-side-note{ margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: #9AA0A6; font-weight: 600; }
+
+.comm-empty{ padding: 28px 14px; text-align: center; color: #8A9098; font-size: 13.5px; font-weight: 600; line-height: 1.6; background: #fff;
+  border: 1px dashed #E4E7EC; border-radius: 14px; }
+
+/* 글쓰기 · 수정 폼 */
+.comm-compose{ background: #fff; border: 1px solid #ECEEF2; border-radius: 16px; padding: 16px; margin-bottom: 22px; box-shadow: 0 6px 20px rgba(16,24,40,.06); }
+.comm-compose-head{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.comm-compose-head h3{ margin: 0; font-size: 16px; font-weight: 900; color: #111; }
+.comm-x-btn{ appearance: none; -webkit-appearance: none; cursor: pointer; border: 0; background: #F1F3F5; width: 30px; height: 30px; border-radius: 50%; font-weight: 800; color: #6B7280; }
+.comm-cats{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.comm-cat-btn{ appearance: none; -webkit-appearance: none; cursor: pointer; height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid #E4E7EC;
+  background: #FAFBFC; font: inherit; font-size: 13px; font-weight: 700; color: #5B616A; white-space: nowrap; touch-action: manipulation; }
+.comm-cat-btn.sel{ background: #E53935; border-color: #E53935; color: #fff; }
+.comm-textarea{ width: 100%; min-height: 96px; border: 1.5px solid #E4E7EC; border-radius: 12px; background: #FAFBFC; padding: 12px; font: inherit; font-size: 14.5px;
+  line-height: 1.6; color: #1A1D23; outline: none; resize: vertical; text-align: left; -webkit-appearance: none; appearance: none; }
+.comm-textarea:focus{ border-color: #E53935; background: #fff; box-shadow: 0 0 0 3px rgba(229,57,53,.10); }
+.comm-notice{ margin: 10px 0 8px; padding: 10px 12px; border-radius: 12px; background: #FFF7F7; border: 1px solid #F6D2D1; color: #A1322C; font-size: 12.5px;
+  font-weight: 700; line-height: 1.6; word-break: keep-all; text-align: center; }
+.comm-photo-pick{ display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.comm-photo-state{ flex: 1 1 150px; min-width: 0; font-size: 12px; line-height: 1.5; color: #8A9098; font-weight: 600; text-align: center; }
+.comm-soft-btn{ appearance: none; -webkit-appearance: none; cursor: pointer; height: 38px; padding: 0 13px; border-radius: 10px; border: 1px solid #E4E7EC;
+  background: #fff; font: inherit; font-size: 13px; font-weight: 700; color: #3B4048; white-space: nowrap; touch-action: manipulation; }
+.comm-soft-btn:active{ background: #F1F3F5; }
+.comm-photo-bar{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 6px; }
+.comm-bar-label{ font-size: 12px; font-weight: 700; color: #6B7280; }
+.comm-chip-btn{ appearance: none; -webkit-appearance: none; cursor: pointer; height: 34px; padding: 0 11px; border-radius: 9px; border: 1px solid #E4E7EC;
+  background: #FAFBFC; font: inherit; font-size: 12.5px; font-weight: 700; color: #3B4048; white-space: nowrap; touch-action: manipulation; }
+.comm-chip-btn.sel{ background: #FFF0EF; border-color: #E53935; color: #C62828; }
+.comm-chip-btn:disabled{ opacity: .45; cursor: default; }
+.comm-canvas-wrap{ margin-top: 6px; border-radius: 12px; overflow: hidden; border: 1px solid #ECEEF2; background: #111318; line-height: 0; }
+#commCanvas{ display: block; width: 100%; height: auto; touch-action: manipulation; cursor: crosshair; }
+.comm-canvas-hint{ font-size: 12px; font-weight: 600; color: #8A9098; margin-top: 6px; line-height: 1.55; word-break: keep-all; text-align: center; }
+.comm-nick-row{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #F8F9FB; border: 1px dashed #E4E7EC; }
+.comm-nick-val{ font-weight: 900; color: #C62828; font-size: 14px; }
+.comm-nick-row .comm-chip-btn{ margin-left: auto; }
+.comm-compose-actions{ display: flex; gap: 8px; margin-top: 12px; }
+.comm-compose-actions .comm-write-btn{ height: 44px; font-size: 15px; }
+.comm-compose-actions .comm-soft-btn{ height: 44px; }
+.comm-tiny-note{ margin: 8px 0 0; text-align: center; font-size: 11.5px; color: #9AA0A6; font-weight: 600; line-height: 1.5; }
+.comm-view .err{ text-align: left !important; margin-top: 6px; }
+
+/* 반응형 — 모바일/좁은 화면 */
+@media (max-width: 959px){
+  .comm-layout{ grid-template-columns: minmax(0,1fr); grid-template-areas: "top" "side" "main"; row-gap: 14px; padding: 14px 14px 0; }
+  .comm-side{ position: static; }
+  .comm-search-big{ margin-bottom: 12px; }
+  .comm-compose{ margin-bottom: 14px; }
+}
+@media (max-width: 759px){
+  .comm-header-in{ padding: calc(var(--safe-t) + 8px) 12px 9px; }
+  .comm-top{ flex-wrap: wrap; gap: 8px; }
+  .comm-brand{ order: 1; }
+  .comm-top-actions{ order: 2; margin-left: auto; gap: 5px; }
+  .comm-top-search{ order: 3; flex: 1 1 100%; height: 38px; }
+  .comm-ghost-btn{ height: 34px; padding: 0 8px; font-size: 11.5px; }
+  .comm-write-btn{ height: 34px; padding: 0 11px; font-size: 12px; }
+  .comm-brand-txt{ font-size: 16px; }
+  .comm-logo{ width: 26px; height: 26px; font-size: 17px; }
+  .comm-search-big{ height: 46px; padding: 0 14px; }
+  .comm-search-big .comm-search-input{ font-size: 14.5px; }
+  .comm-filters{ justify-content: flex-start; }
+  .comm-sec-head h3{ font-size: 16.5px; }
+  .cb-row{ padding: 11px 12px; gap: 8px; }
+  .cb-cat{ font-size: 11.5px; }
+  .cb-title{ font-size: 13.5px; }
+  .cb-stats{ gap: 7px; font-size: 11.5px; }
+  .comm-card{ padding: 14px 13px 11px; }
+  .cm-text{ font-size: 14.5px; }
+  .comm-compose{ padding: 13px; }
+  .comm-side-card{ padding: 13px 13px 10px; }
+}
+@media (max-width: 350px){
+  .comm-brand-txt{ display: none; }
+}
+
 </style>
 </head>
 <body>
@@ -759,9 +1079,10 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
 <header id="topbar">
   <button class="brand" id="brandChip" type="button" title="홈으로"><span class="b-ico">🎅</span><span>크리스마스 마니또</span></button>
   <div class="top-actions">
-    <button id="btnSound" class="ghost-btn" type="button" aria-label="배경음 켜기/끄기">🔊</button>
-    <button id="btnRules" class="ghost-btn" type="button" aria-label="마니또 규칙 보기">📜 규칙</button>
-    <button id="btnTree" class="ghost-btn" type="button" aria-label="마니또 익명 인증 트리 열기">🎄 트리</button>
+    <button id="btnSound" class="ghost-btn" type="button" aria-label="배경음 켜기/끄기">🔊 소리</button>
+    <button id="btnCommunity" class="ghost-btn" type="button" aria-label="블라인드형 익명 커뮤니티 열기">💬 익명 커뮤니티</button>
+    <button id="btnTree" class="ghost-btn" type="button" aria-label="트리 장식 꾸미기 열기">🎄 트리 장식 꾸미기</button>
+    <button id="btnRules" class="ghost-btn" type="button" aria-label="마니또 이용방법 보기">📜 이용방법</button>
     <button id="btnSkip" class="ghost-btn" type="button" hidden>건너뛰기 ≫</button>
     <button id="btnHost" class="ghost-btn" type="button" hidden>🛠 방장</button>
     <button id="btnQna" class="ghost-btn" type="button" aria-label="자주 하는 질문 보기">❓ Q&A</button>
@@ -1168,35 +1489,17 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
 
 
 <!-- ── 🎄 익명 인증 트리 커뮤니티 ── -->
-<div id="treePanel" class="overlay tree-overlay" hidden>
+<div id="treePanel" class="fs-view tree-view" hidden>
   <div id="treeSheet" class="tree-sheet" role="dialog" aria-modal="true" aria-labelledby="treeTitle">
-    <header class="tree-head">
-      <div>
-        <span class="tag">🎄 트리</span>
-        <h2 class="h2" id="treeTitle">우리 반 비밀<br>마니또 트리</h2>
+    <header class="fs-head tree-head">
+      <button id="treeClose" class="btn soft small" type="button">← 마니또로</button>
+      <div class="fs-title">
+        <span class="fs-kicker">🎄 트리 장식 꾸미기</span>
+        <h2 class="h2" id="treeTitle">우리 반 비밀 마니또 트리</h2>
       </div>
-      <button id="treeClose" class="btn soft small" type="button">닫기 ✕</button>
+      <button id="treeToComm" class="btn soft small" type="button">💬 익명 커뮤니티</button>
     </header>
 
-    <!-- 1회 인증 게이트 -->
-    <section id="treeGate" class="tree-gate">
-      <span class="tag">🔐 우리 반 전용</span>
-      <h3 class="h3">방 번호 + 방장 PIN으로 입장</h3>
-      <p class="hint">처음 한 번만 인증하면<br>이 기기에서는 다음부터 바로 열려요!</p>
-      <div class="field-2">
-        <div>
-          <label class="field-label" for="treeGateCode">방 번호 4자리</label>
-          <input id="treeGateCode" class="pin-input small" type="tel" inputmode="numeric" maxlength="4" placeholder="방 번호" autocomplete="off"/>
-        </div>
-        <div>
-          <label class="field-label" for="treeGatePin">방장 PIN 4자리</label>
-          <input id="treeGatePin" class="pin-input small" type="tel" inputmode="numeric" maxlength="4" placeholder="방장 PIN" autocomplete="off"/>
-        </div>
-      </div>
-      <div class="err" id="treeGateErr" role="alert"></div>
-      <button id="treeGateBtn" class="btn primary wide" type="button">🎄 트리 입장하기</button>
-      <p class="tiny center" style="margin-top:8px">방 번호와 방장 PIN은<br>방을 만든 분(또는 단체방 공지)에게 물어보세요.</p>
-    </section>
 
     <!-- 트리 본문 -->
     <section id="treeMain" hidden>
@@ -1279,7 +1582,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
           <button class="tree-tagbtn" type="button" data-tag="chat">💬 자유 수다</button>
         </div>
         <textarea id="treeText" class="tree-textarea" rows="3" maxlength="500" placeholder="마니또에게 남길 멘트를 적어 주세요…&#10;(사진만 올려도 돼요!)"></textarea>
-        <p class="tree-notice">📸 공개 시간 이후 사진이 열려도,<br>본인 동의가 없다면 얼굴은 꼭 스티커로 가려서 올려 주세요!<br>(구두 등으로 본인 괜찮다고 동의한 경우만 스티커 생략 가능)</p>
+        <p class="tree-notice" id="treeNotice">본인 동의가 없다면<br>얼굴은 꼭 스티커로 가려서 올려 주세요!<br>(사진 업로드 후 클릭 시 스티커 부착 가능)<br><br>※본인이 괜찮다고 동의한 경우 스티커 생략 가능<br><br>올려주신 사진은 <span id="treeNoticeWhen">12월 24일 17:00</span> 이후에 볼 수 있어요</p>
         <div class="tree-photo-pick">
           <input id="treeFile" type="file" accept="image/*" hidden/>
           <button id="treePickBtn" class="btn soft small" type="button">📷 사진 고르기</button>
@@ -1317,12 +1620,160 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
           <button id="treeCancel" class="btn soft" type="button">접기</button>
           <button id="treeSubmit" class="btn primary" type="button" style="flex:2 1 0">🎄 트리에 올리기</button>
         </div>
-        <p class="tiny center" style="margin-top:6px">올린 글과 댓글은 모두 익명이에요<br>실명은 절대 표시되지 않아요!</p>
+        <p class="tiny center" style="margin-top:6px">올린 글은 모두 익명이에요<br>실명은 절대 표시되지 않아요!</p>
       </div>
 
       <div id="treeFeed" class="tree-feed"></div>
       <div id="treeEmpty" class="tree-empty" hidden>아직 트리에 걸린 장식이 없어요.<br>첫 번째 장식을 달아 보세요! 🎄</div>
     </section>
+  </div>
+</div>
+
+<!-- ── 💬 익명 커뮤니티 (블라인드 스타일 · 전체 화면) ── -->
+<div id="commPanel" class="fs-view comm-view" hidden>
+  <div id="commPage" class="comm-page" role="dialog" aria-modal="true" aria-labelledby="commTitle">
+    <header class="comm-header">
+      <div class="comm-header-in">
+        <div class="comm-top">
+          <div class="comm-brand">
+            <span class="comm-logo" aria-hidden="true">b</span>
+            <span class="comm-brand-txt" id="commTitle">우리반 블라인드</span>
+          </div>
+          <div class="comm-top-search">
+            <span class="cs-ico" aria-hidden="true">🔍</span>
+            <input id="commSearchTop" class="comm-search-input" type="search" placeholder="관심있는 내용을 검색해보세요!" autocomplete="off" aria-label="글 검색"/>
+            <button id="commSearchTopClear" class="comm-search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+          <div class="comm-top-actions">
+            <button id="commToTree" class="comm-ghost-btn" type="button">🎄 트리 꾸미기</button>
+            <button id="commBack" class="comm-ghost-btn" type="button">← 마니또로</button>
+            <button id="commWriteBtn" class="comm-write-btn" type="button">✏️ 글쓰기</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="comm-layout">
+      <div class="comm-top-col">
+        <div class="comm-search-big">
+          <span class="cs-ico" aria-hidden="true">🔍</span>
+          <input id="commSearchMain" class="comm-search-input" type="search" placeholder="관심있는 내용을 검색해보세요!" autocomplete="off" aria-label="글 검색"/>
+          <button id="commSearchMainClear" class="comm-search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+        </div>
+
+        <!-- 글쓰기 / 내 글 수정 폼 -->
+        <section id="commCompose" class="comm-compose" hidden>
+          <div class="comm-compose-head">
+            <h3 id="commComposeTitle">✏️ 글쓰기</h3>
+            <button id="commComposeClose" class="comm-x-btn" type="button" aria-label="글쓰기 닫기">✕</button>
+          </div>
+          <div class="comm-cats" id="commCats" role="group" aria-label="채널 선택">
+            <button class="comm-cat-btn sel" type="button" data-cat="chat">자유수다</button>
+            <button class="comm-cat-btn" type="button" data-cat="praise">선물·칭찬</button>
+            <button class="comm-cat-btn" type="button" data-cat="question">질문·고민</button>
+            <button class="comm-cat-btn" type="button" data-cat="bootcamp">부트캠프</button>
+          </div>
+          <textarea id="commText" class="comm-textarea" rows="3" maxlength="500" placeholder="자유롭게 톡을 남겨 보세요…&#10;(사진만 올려도 돼요!)"></textarea>
+          <p class="comm-notice" id="commNotice">본인 동의가 없다면<br>얼굴은 꼭 스티커로 가려서 올려 주세요!<br>(사진 업로드 후 클릭 시 스티커 부착 가능)<br><br>※본인이 괜찮다고 동의한 경우 스티커 생략 가능<br><br>올려주신 사진은 <span id="commNoticeWhen">12월 24일 17:00</span> 이후에 볼 수 있어요</p>
+          <div class="comm-photo-pick">
+            <input id="commFile" type="file" accept="image/*" hidden/>
+            <button id="commPickBtn" class="comm-soft-btn" type="button">📷 사진 고르기</button>
+            <button id="commPhotoRemove" class="comm-soft-btn" type="button" hidden>✖ 사진 빼기</button>
+            <span class="comm-photo-state" id="commPhotoState">사진을 고르면<br>여기서 얼굴을 스티커로 가릴 수 있어요</span>
+          </div>
+          <div id="commEditor" hidden>
+            <div class="comm-photo-bar" id="commStickerBar">
+              <span class="comm-bar-label">스티커</span>
+              <button class="comm-chip-btn sel" type="button" data-sticker="산타">🎅 산타</button>
+              <button class="comm-chip-btn" type="button" data-sticker="루돌프">🦌 루돌프</button>
+              <button class="comm-chip-btn" type="button" data-sticker="눈사람">⛄ 눈사람</button>
+              <button class="comm-chip-btn" type="button" data-sticker="트리">🎄 트리</button>
+            </div>
+            <div class="comm-photo-bar" id="commSizeBar">
+              <span class="comm-bar-label">크기</span>
+              <button class="comm-chip-btn" type="button" data-size="sm">작게</button>
+              <button class="comm-chip-btn sel" type="button" data-size="md">보통</button>
+              <button class="comm-chip-btn" type="button" data-size="lg">크게</button>
+              <button class="comm-chip-btn" id="commUndo" type="button">↩️ 되돌리기</button>
+              <button class="comm-chip-btn" id="commReset" type="button">초기화</button>
+            </div>
+            <div class="comm-canvas-wrap">
+              <canvas id="commCanvas" aria-label="스티커 합성 미리보기"></canvas>
+            </div>
+            <p class="comm-canvas-hint" id="commCanvasHint">👆 사진 속 얼굴을 톡 누르면<br>고른 스티커가 콕 붙어요!<br>스티커가 합성된 JPEG(800px 이하)만 올라가서<br>원본 얼굴은 저장되지 않아요.</p>
+          </div>
+          <div class="comm-nick-row">
+            <span class="comm-bar-label">🤫 이 글에 자동으로 붙을 익명 닉네임</span>
+            <b class="comm-nick-val" id="commNickVal"></b>
+            <button id="commNickReroll" class="comm-chip-btn" type="button">🎲 다시 뽑기</button>
+          </div>
+          <div class="err" id="commErr" role="alert"></div>
+          <div class="comm-compose-actions">
+            <button id="commCancel" class="comm-soft-btn" type="button">취소</button>
+            <button id="commSubmit" class="comm-write-btn" type="button" style="flex:1 1 auto">✏️ 올리기</button>
+          </div>
+          <p class="comm-tiny-note">올린 글과 댓글은 모두 익명이에요 · 실명은 절대 표시되지 않아요!</p>
+        </section>
+      </div>
+
+      <main class="comm-main">
+        <div id="commStatus" class="comm-status" hidden></div>
+
+        <section class="comm-section">
+          <div class="comm-sec-head">
+            <h3>토픽 베스트</h3>
+            <span class="comm-sec-sub">좋아요 + 댓글 점수순</span>
+          </div>
+          <div id="commBest" class="comm-best"></div>
+          <div id="commBestEmpty" class="comm-empty" hidden>아직 토픽 베스트가 없어요.<br>첫 번째 톡을 남겨 보세요!</div>
+        </section>
+
+        <section class="comm-section">
+          <div class="comm-sec-head">
+            <h3>자유 톡방</h3>
+            <div id="commFilters" class="comm-filters" role="tablist" aria-label="채널 필터"></div>
+          </div>
+          <div id="commFeed" class="comm-feed"></div>
+          <div id="commEmpty" class="comm-empty" hidden></div>
+        </section>
+      </main>
+
+      <aside class="comm-side">
+        <section class="comm-side-card">
+          <button id="commKwToggle" class="comm-side-head" type="button" aria-expanded="true">
+            <span>📈 실시간 인기 키워드</span>
+            <span class="comm-kw-caret" id="commKwCaret">▾</span>
+          </button>
+          <div id="commKeywords" class="comm-keywords"></div>
+          <p class="comm-side-note">우리 반 톡방의 글과 댓글에서<br>자주 나온 키워드예요.<br>▲ 급상승 · ▼ 급하락 · N 신규</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ── 🔐 우리 반 전용 1회 인증 게이트 (트리 장식 꾸미기 · 익명 커뮤니티 공용) ── -->
+<div id="viewGate" class="view-gate-overlay" hidden>
+  <div class="view-gate-card tree-gate" role="dialog" aria-modal="true" aria-labelledby="viewGateTitle">
+    <div class="view-gate-top">
+      <button id="gateBack" class="btn soft small" type="button">← 마니또로</button>
+    </div>
+    <span class="tag">🔐 우리 반 전용</span>
+    <h3 class="h3" id="viewGateTitle">방 번호 + 방장 PIN으로 입장</h3>
+    <p class="hint" id="viewGateHint">처음 한 번만 인증하면<br>이 기기에서는 다음부터 바로 열려요!</p>
+    <div class="field-2">
+      <div>
+        <label class="field-label" for="gateCode">방 번호 4자리</label>
+        <input id="gateCode" class="pin-input small" type="tel" inputmode="numeric" maxlength="4" placeholder="방 번호" autocomplete="off"/>
+      </div>
+      <div>
+        <label class="field-label" for="gatePin">방장 PIN 4자리</label>
+        <input id="gatePin" class="pin-input small" type="tel" inputmode="numeric" maxlength="4" placeholder="방장 PIN" autocomplete="off"/>
+      </div>
+    </div>
+    <div class="err" id="gateErr" role="alert"></div>
+    <button id="gateBtn" class="btn primary wide" type="button">🎄 트리 입장하기</button>
+    <p class="tiny center" style="margin-top:8px">방 번호와 방장 PIN은<br>방을 만든 분(또는 단체방 공지)에게 물어보세요.<br>트리 장식 꾸미기와 익명 커뮤니티가<br>같은 인증을 함께 써요.</p>
   </div>
 </div>
 
@@ -1417,7 +1868,7 @@ const SFX = (function(){
   function out(){ ensureCtx(); return master || (ctx && ctx.destination); }
   function syncBtn(){
     const b = document.getElementById('btnSound');
-    if (b) { b.textContent = muted ? '🔇' : '🔊'; b.setAttribute('aria-label', muted ? '배경음 켜기' : '배경음 끄기'); }
+    if (b) { b.textContent = muted ? '🔇 소리' : '🔊 소리'; b.setAttribute('aria-label', muted ? '배경음 켜기' : '배경음 끄기'); }
   }
   function applyRate(){
     const r = fast ? 2.0 : 1.0;
@@ -4303,12 +4754,14 @@ function onResize(initial){
 }
 
 /* =====================================================================
-   8.5 🎄 익명 인증 트리 커뮤니티 (Supabase manitto_posts)
-   - [🎄 트리] 버튼 → 우리 반 전용 잠금(방 번호 + 방장 PIN 1회 인증)
-   - 태그별 오너먼트가 트리에 자동 배치, 공개 시각 전 사진은 선물포장 잠금
-   - 사진 선택 → 캔버스에 얼굴 스티커 합성(JPEG 800px 이하) 후 업로드
-   - 글·댓글마다 랜덤 익명 닉네임(12/26 00:00 KST부터 부트캠프 컨셉 전환)
-   - 내 글에 내 댓글 → (글쓴이) 배지 (author_token은 localStorage 대조용)
+   8.5 🎄 트리 장식 꾸미기 + 💬 블라인드형 익명 커뮤니티 (Supabase manitto_posts)
+   - 상단 [🎄 트리 장식 꾸미기] · [💬 익명 커뮤니티] → 전체 화면(full-screen) 독립 페이지 뷰
+   - 두 공간 모두 우리 반 전용 1회 인증 게이트(방 번호 + 방장 PIN)를 공유
+   - manitto_posts.data.kind 로 분리: "tree" | "community" (kind 없으면 기존 호환으로 tree)
+   - 트리: 댓글 없음 · 이모티콘 리액션 + 본인 글 수정/삭제 + 사진 스티커 편집
+   - 커뮤니티: 블라인드 스타일 화이트 테마 · 자유 톡방(글/사진/댓글) · 검색 · 토픽 베스트 · 인기 키워드
+   - 글/댓글마다 랜덤 익명 닉네임(12/26 00:00 KST부터 부트캠프 컨셉 전환)
+   - 내 글/댓글 토큰은 localStorage(my_manitto_post_tokens / my_manitto_comment_tokens) 대조용
    ===================================================================== */
 const TREE_TAGS = {
   gift:   { label: '🎁 선물 인증', short: '🎁 선물', orn: '🎁', cls: 'orn-gift' },
@@ -4338,6 +4791,50 @@ const TREE_ORN_SLOTS = [
   { l: 60.0, t: 76.8 }, { l: 54.5, t: 58.2 }, { l: 39.0, t: 25.8 }, { l: 63.3, t: 43.0 }
 ];
 const TREE_ORN_MAX = TREE_ORN_SLOTS.length;
+
+const COMM_CATS = {
+  chat:     { label: '자유수다',   dot: '💬', cls: 'cat-chat' },
+  praise:   { label: '선물·칭찬',  dot: '🎁', cls: 'cat-praise' },
+  question: { label: '질문·고민',  dot: '💡', cls: 'cat-question' },
+  bootcamp: { label: '부트캠프',   dot: '💻', cls: 'cat-bootcamp' }
+};
+const COMM_CAT_ORDER = ['chat', 'praise', 'question', 'bootcamp'];
+const COMM_REACTIONS = ['❤️', '😂', '👏', '🎉'];
+
+/* 닉네임 키워드 연동 미니 프로필 아바타(동그란 파스텔 원 + 이모지) */
+const NICK_AVATAR_RULES = [
+  ['바이브코더', '💻'], ['커밋러', '💻'], ['디버거', '💻'], ['HRD러', '💼'], ['교육생', '💼'], ['실무자', '💼'], ['기획자', '💼'],
+  ['부트캠퍼', '🎒'], ['발표왕', '🎤'], ['피클러', '🥒'], ['에이전트', '🕵️'], ['클로드', '🤖'], ['지피티', '🤖'], ['코덱스', '🤖'], ['커피', '☕'],
+  ['산타요정', '🎅'], ['산타', '🎅'], ['엘프', '🎅'], ['눈사람', '⛄'], ['루돌프', '🦌'], ['진저맨', '🍪'], ['트리', '🎄'], ['핫초코', '☕'], ['목도리', '🧣'],
+  ['종소리', '🔔'], ['썰매', '🛷'], ['눈송이', '❄️'], ['장식구', '🎀'], ['양말', '🧦'], ['쿠키', '🍪'], ['캐롤', '🎶'], ['촛불', '🕯️'], ['리본', '🎀'], ['반짝이', '✨'], ['별', '⭐']
+];
+const NICK_AVATAR_BG = {
+  '⛄': '#E3F2FD', '🦌': '#FFF3E0', '🎅': '#FFEBEE', '🎄': '#E8F5E9', '🍪': '#FFF8E1', '☕': '#EFEBE9', '🧣': '#FCE4EC', '🔔': '#FFFDE7',
+  '🛷': '#E8EAF6', '⭐': '#FFFDE7', '🧦': '#F3E5F5', '❄️': '#E1F5FE', '🎀': '#FCE4EC', '🎶': '#F3E5F5', '🕯️': '#FFF3E0', '✨': '#FFF8E1',
+  '🤖': '#E3F2FD', '🕵️': '#EDE7F6', '💻': '#E8F5E9', '💼': '#ECEFF1', '🎒': '#FFF3E0', '🎤': '#FCE4EC', '🥒': '#E8F5E9'
+};
+const NICK_BOOTCAMP_HINTS = ['클로드', '지피티', '코덱스', '에이전트', '바이브코더', '커밋러', '디버거', 'HRD러', '교육생', '실무자', '기획자', '부트캠퍼', '발표왕', '피클러', '커피',
+  '토큰', '루프', '프롬프트', '배포', '에러', '바이브', '출석체크', '점심', '워크북', '수료증', '새벽', '커밋', '깃', 'API', '발표', '조원', '회고'];
+function nickAvatarMatch(s){
+  if (!s) return '';
+  for (let i = 0; i < NICK_AVATAR_RULES.length; i++) {
+    if (s.indexOf(NICK_AVATAR_RULES[i][0]) >= 0) return NICK_AVATAR_RULES[i][1];
+  }
+  return '';
+}
+function nickAvatar(nick){
+  const s = String(nick || '').trim();
+  const parts = s.split(/\s+/);
+  let em = (parts.length > 1) ? nickAvatarMatch(parts[parts.length - 1]) : '';
+  if (!em) em = nickAvatarMatch(s);
+  if (!em) {
+    for (let i = 0; i < NICK_BOOTCAMP_HINTS.length; i++) {
+      if (s.indexOf(NICK_BOOTCAMP_HINTS[i]) >= 0) { em = '💻'; break; }
+    }
+  }
+  if (!em) em = '🎄';
+  return { emoji: em, bg: NICK_AVATAR_BG[em] || '#F1F3F5' };
+}
 
 function treeThemeAt(ts){ return (ts || Date.now()) >= TREE_NICK_CUTOFF ? 'bootcamp' : 'xmas'; }
 function treeNicknameAt(ts, avoid){
@@ -4372,6 +4869,28 @@ function treeSaveToken(tok){
     window.localStorage.setItem('my_manitto_post_tokens', JSON.stringify(a));
   } catch (e) {}
 }
+function treeRemoveToken(tok){
+  if (!tok) return;
+  try { window.localStorage.setItem('my_manitto_post_tokens', JSON.stringify(treeTokens().filter(function(x){ return x !== tok; }))); } catch (e) {}
+}
+function commentTokens(){
+  try {
+    const a = JSON.parse(window.localStorage.getItem('my_manitto_comment_tokens') || '[]');
+    return Array.isArray(a) ? a : [];
+  } catch (e) { return []; }
+}
+function commentSaveToken(tok){
+  if (!tok) return;
+  try {
+    const a = commentTokens(); a.push(tok);
+    if (a.length > 1000) a.splice(0, a.length - 1000);
+    window.localStorage.setItem('my_manitto_comment_tokens', JSON.stringify(a));
+  } catch (e) {}
+}
+function commentRemoveToken(tok){
+  if (!tok) return;
+  try { window.localStorage.setItem('my_manitto_comment_tokens', JSON.stringify(commentTokens().filter(function(x){ return x !== tok; }))); } catch (e) {}
+}
 function treeMyReactions(){
   try {
     const o = JSON.parse(window.localStorage.getItem('my_manitto_reactions') || '{}');
@@ -4380,41 +4899,113 @@ function treeMyReactions(){
 }
 function treeSaveMyReactions(o){ try { window.localStorage.setItem('my_manitto_reactions', JSON.stringify(o)); } catch (e) {} }
 
-function treeNormData(d){
+function parsePostData(d){
   if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { d = {}; } }
-  d = (d && typeof d === 'object') ? d : {};
+  return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
+}
+function postKindOf(p){
+  const d = parsePostData(p && p.data);
+  return d.kind === 'community' ? 'community' : 'tree';
+}
+function normPostImage(v){
+  return (typeof v === 'string' && /^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(v)) ? v : null;
+}
+function normPostComments(arr){
+  if (!Array.isArray(arr)) return [];
+  return arr.filter(function(c){ return c && typeof c === 'object'; }).map(function(c){
+    return Object.assign({}, c, {
+      id: String(c.id || ''),
+      nickname: typeof c.nickname === 'string' ? c.nickname : '익명',
+      text: typeof c.text === 'string' ? c.text : '',
+      is_author: !!c.is_author,
+      created_at: typeof c.created_at === 'string' ? c.created_at : '',
+      comment_token: typeof c.comment_token === 'string' ? c.comment_token : ''
+    });
+  });
+}
+function treeNormData(d){
+  d = parsePostData(d);
   const out = {
+    kind: 'tree',
     tag: TREE_TAGS[d.tag] ? d.tag : 'chat',
     text: typeof d.text === 'string' ? d.text : '',
-    image: (typeof d.image === 'string' && /^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(d.image)) ? d.image : null,
+    image: normPostImage(d.image),
     reactions: {},
-    comments: Array.isArray(d.comments) ? d.comments.filter(function(c){ return c && typeof c === 'object'; }) : [],
+    comments: normPostComments(d.comments),
     author_token: typeof d.author_token === 'string' ? d.author_token : ''
   };
   const r = (d.reactions && typeof d.reactions === 'object') ? d.reactions : {};
   TREE_REACTIONS.forEach(function(e){ out.reactions[e] = Math.max(0, Number(r[e]) || 0); });
   return out;
 }
+function commNormData(d){
+  d = parsePostData(d);
+  const rawCat = d.cat || d.tag;
+  const out = {
+    kind: 'community',
+    cat: COMM_CATS[rawCat] ? rawCat : 'chat',
+    text: typeof d.text === 'string' ? d.text : '',
+    image: normPostImage(d.image),
+    reactions: {},
+    comments: normPostComments(d.comments),
+    author_token: typeof d.author_token === 'string' ? d.author_token : ''
+  };
+  const r = (d.reactions && typeof d.reactions === 'object') ? d.reactions : {};
+  COMM_REACTIONS.forEach(function(e){ out.reactions[e] = Math.max(0, Number(r[e]) || 0); });
+  return out;
+}
 
 const TR = {
-  open: false, code: '', room: null, posts: [], filter: 'all', loadedSig: '',
-  loading: false, composeOpen: false, tag: 'gift',
-  img: null, imgReady: false, objUrl: null, ops: [], sticker: '산타', size: 'md',
-  nick: '', lastNick: '', submitting: false, drafts: {},
+  open: false, code: '', room: null, posts: [], filter: 'all', loadedSig: '', loading: false,
+  composeOpen: false, tag: 'gift', editingId: null,
+  img: null, imgReady: false, objUrl: null, ops: [], sticker: '산타', size: 'md', baseImage: null,
+  nick: '', lastNick: '', submitting: false,
+  lastLocked: null, pollTimer: null, tickTimer: null
+};
+const CM = {
+  open: false, code: '', room: null, posts: [], filter: 'all', search: '', loadedSig: '', loading: false,
+  composeOpen: false, editingId: null, cat: 'chat',
+  img: null, imgReady: false, objUrl: null, ops: [], sticker: '산타', size: 'md', baseImage: null,
+  nick: '', submitting: false, drafts: {}, kwCollapsed: false, kwUserToggled: false,
   lastLocked: null, pollTimer: null, tickTimer: null
 };
 
-/* ---------- DOM refs ---------- */
-const treePanel = el('treePanel'), treeSheet = el('treeSheet'), treeClose = el('treeClose');
-const treeGate = el('treeGate'), treeGateCode = el('treeGateCode'), treeGatePin = el('treeGatePin'), treeGateErr = el('treeGateErr'), treeGateBtn = el('treeGateBtn');
+/* ---------- DOM refs : tree ---------- */
+const treePanel = el('treePanel'), treeSheet = el('treeSheet'), treeClose = el('treeClose'), treeToComm = el('treeToComm');
 const treeMain = el('treeMain'), treeMeta = el('treeMeta'), treeOrnaments = el('treeOrnaments'), treeFilters = el('treeFilters');
 const treeWriteToggle = el('treeWriteToggle'), treeCompose = el('treeCompose'), treeTags = el('treeTags'), treeText = el('treeText');
 const treeFile = el('treeFile'), treePickBtn = el('treePickBtn'), treePhotoRemove = el('treePhotoRemove'), treePhotoState = el('treePhotoState');
-const treeEditor = el('treeEditor'), treeStickerBar = el('treeStickerBar'), treeSizeBar = el('treeSizeBar'), treeCanvas = el('treeCanvas');
+const treeEditor = el('treeEditor'), treeStickerBar = el('treeStickerBar'), treeSizeBar = el('treeSizeBar'), treeCanvas = el('treeCanvas'), treeCanvasHint = el('treeCanvasHint');
 const treeUndo = el('treeUndo'), treeReset = el('treeReset'), treeNickVal = el('treeNickVal'), treeNickReroll = el('treeNickReroll');
 const treeErr = el('treeErr'), treeCancel = el('treeCancel'), treeSubmit = el('treeSubmit'), treeFeed = el('treeFeed'), treeEmpty = el('treeEmpty');
+const treeNoticeWhen = el('treeNoticeWhen');
 
-/* ---------- auth (우리 반 전용 잠금) ---------- */
+/* ---------- DOM refs : community ---------- */
+const commPanel = el('commPanel'), commBack = el('commBack'), commToTree = el('commToTree'), commWriteBtn = el('commWriteBtn');
+const commSearchTop = el('commSearchTop'), commSearchMain = el('commSearchMain');
+const commSearchTopClear = el('commSearchTopClear'), commSearchMainClear = el('commSearchMainClear');
+const commStatus = el('commStatus'), commFilters = el('commFilters'), commBest = el('commBest'), commBestEmpty = el('commBestEmpty');
+const commFeed = el('commFeed'), commEmpty = el('commEmpty'), commKeywords = el('commKeywords'), commKwToggle = el('commKwToggle'), commKwCaret = el('commKwCaret');
+const commCompose = el('commCompose'), commComposeTitle = el('commComposeTitle'), commComposeClose = el('commComposeClose'), commCats = el('commCats');
+const commText = el('commText'), commFile = el('commFile'), commPickBtn = el('commPickBtn'), commPhotoRemove = el('commPhotoRemove'), commPhotoState = el('commPhotoState');
+const commEditor = el('commEditor'), commStickerBar = el('commStickerBar'), commSizeBar = el('commSizeBar'), commCanvas = el('commCanvas'), commCanvasHint = el('commCanvasHint');
+const commUndo = el('commUndo'), commReset = el('commReset'), commNickVal = el('commNickVal'), commNickReroll = el('commNickReroll');
+const commErr = el('commErr'), commCancel = el('commCancel'), commSubmit = el('commSubmit');
+const commNoticeWhen = el('commNoticeWhen');
+
+/* ---------- DOM refs : shared auth gate ---------- */
+const viewGate = el('viewGate'), gateCode = el('gateCode'), gatePin = el('gatePin'), gateErr = el('gateErr'), gateBtn = el('gateBtn'), gateBack = el('gateBack');
+const gateState = { view: 'tree' };
+
+/* ---------- 상단바 높이 동기화 (모바일 2줄 메뉴에서도 화면이 가리지 않게) ---------- */
+function syncTopbarHeight(){
+  const tb = document.getElementById('topbar');
+  if (!tb) return;
+  const h = Math.max(44, Math.round(tb.getBoundingClientRect().height));
+  document.documentElement.style.setProperty('--tb-h', h + 'px');
+}
+
+/* ---------- 공용 1회 인증 (트리 · 익명 커뮤니티 공유) ---------- */
 function treeAuthKey(code){ return 'tree_auth_' + code; }
 function treeCurrentCode(){
   const cand = [];
@@ -4432,35 +5023,79 @@ function treeIsAuthed(code){
   if (S.room && S.room.code === code && S.me) return true;
   return false;
 }
-function treePhotoLocked(){
-  return !!(TR.room && TR.room.reveal_at) && Date.now() < Date.parse(TR.room.reveal_at);
+function gateShakeEl(){ try { shake(viewGate.querySelector('.view-gate-card')); } catch (e) {} }
+function gateOpen(view){
+  gateState.view = view === 'community' ? 'community' : 'tree';
+  gateErr.textContent = '';
+  const hint = el('viewGateHint');
+  gateBtn.textContent = gateState.view === 'community' ? '💬 익명 커뮤니티 입장하기' : '🎄 트리 입장하기';
+  if (hint) {
+    hint.innerHTML = gateState.view === 'community'
+      ? '처음 한 번만 인증하면<br>이 기기에서는 다음부터 바로 열려요!<br>인증하면 트리 장식 꾸미기에도<br>그대로 들어갈 수 있어요.'
+      : '처음 한 번만 인증하면<br>이 기기에서는 다음부터 바로 열려요!<br>인증하면 익명 커뮤니티에도<br>그대로 들어갈 수 있어요.';
+  }
+  viewGate.hidden = false;
+  const cur = treeCurrentCode();
+  gateCode.value = cur || '';
+  gatePin.value = '';
+  setTimeout(function(){
+    try { (cur ? gatePin : gateCode).focus({ preventScroll: true }); } catch (e) {}
+  }, 80);
 }
+function gateClose(){ viewGate.hidden = true; }
+async function viewGateSubmit(){
+  gateErr.textContent = '';
+  const code = gateCode.value.trim(), pin = gatePin.value.trim();
+  if (!/^\d{4}$/.test(code)) { gateErr.textContent = '방 번호는 4자리 숫자예요.'; gateShakeEl(); return; }
+  if (!/^\d{4}$/.test(pin)) { gateErr.textContent = '방장 PIN 4자리를 입력해 주세요.'; gateShakeEl(); return; }
+  gateBtn.disabled = true; gateBtn.textContent = '⏳ 확인 중…';
+  try {
+    const room = await api.getRoom(code);
+    if (!room) { gateErr.textContent = '방 번호 ' + code + ' 를 찾을 수 없어요.'; gateShakeEl(); return; }
+    const expected = String(room.host_pin || room.admin_pin || '');
+    if (!expected || pin !== expected) { gateErr.textContent = '방장 PIN이 맞지 않아요. 다시 확인해 주세요.'; gateShakeEl(); return; }
+    LS.set(treeAuthKey(code), '1');
+    gatePin.value = '';
+    gateClose();
+    if (gateState.view === 'community') await enterCommunity(code, room);
+    else await enterTree(code, room);
+  } catch (e) {
+    gateErr.textContent = e.message || '확인하지 못했어요. 다시 시도해 주세요.';
+  } finally {
+    gateBtn.disabled = false;
+    gateBtn.textContent = gateState.view === 'community' ? '💬 익명 커뮤니티 입장하기' : '🎄 트리 입장하기';
+  }
+}
+
+function revealLabelKst(room){
+  if (!room || !room.reveal_at) return '12월 24일 17:00';
+  if (!isFinite(Date.parse(room.reveal_at))) return '12월 24일 17:00';
+  const p = kstParts(room.reveal_at);
+  return p.mo + '월 ' + p.d + '일 ' + fmt2(p.h) + ':' + fmt2(p.mi);
+}
+function updateTreeNotice(){ if (treeNoticeWhen) treeNoticeWhen.textContent = revealLabelKst(TR.room); }
+function updateCommNotice(){ if (commNoticeWhen) commNoticeWhen.textContent = revealLabelKst(CM.room); }
+function treePhotoLocked(){ return !!(TR.room && TR.room.reveal_at) && Date.now() < Date.parse(TR.room.reveal_at); }
+function commPhotoLocked(){ return !!(CM.room && CM.room.reveal_at) && Date.now() < Date.parse(CM.room.reveal_at); }
 function treeLockText(){
   if (!TR.room || !TR.room.reveal_at) return '🎁 공개 후 사진이 열려요!';
   const p = kstParts(TR.room.reveal_at);
   return '🎁 ' + p.mo + '/' + p.d + ' ' + fmt2(p.h) + ':' + fmt2(p.mi) + ' 공개 후 사진이 열려요!';
 }
+function commLockText(){
+  return '🎁 ' + revealLabelKst(CM.room) + ' 공개 후 사진이 열려요!';
+}
 
-/* ---------- open / close ---------- */
+/* ---------- open / close : tree ---------- */
 function openTree(){
-  treePanel.hidden = false; TR.open = true;
-  treeGateErr.textContent = '';
+  closeCommunity();
   const cur = treeCurrentCode();
-  if (cur && treeIsAuthed(cur)) {
-    enterTree(cur, (S.room && S.room.code === cur) ? S.room : null);
-  } else {
-    treeGate.hidden = false; treeMain.hidden = true;
-    treeGateCode.value = cur || '';
-    treeGatePin.value = '';
-    setTimeout(function(){
-      try { (cur ? treeGatePin : treeGateCode).focus({ preventScroll: true }); } catch (e) {}
-    }, 80);
-  }
+  if (cur && treeIsAuthed(cur)) { enterTree(cur, (S.room && S.room.code === cur) ? S.room : null); }
+  else { gateOpen('tree'); }
 }
 function closeTree(){
   treePanel.hidden = true; TR.open = false;
   stopTreeTimers();
-  if (treeNickVal && !treeCompose.hidden) rerollNickSafe();
 }
 function stopTreeTimers(){
   if (TR.pollTimer) { clearInterval(TR.pollTimer); TR.pollTimer = null; }
@@ -4480,55 +5115,32 @@ function treeTick(){
     toast('🎁 공개 시각이 되어 사진이 열렸어요!');
   } else { TR.lastLocked = locked; }
 }
-async function treeGateSubmit(){
-  treeGateErr.textContent = '';
-  const code = treeGateCode.value.trim(), pin = treeGatePin.value.trim();
-  if (!/^\d{4}$/.test(code)) { treeGateErr.textContent = '방 번호는 4자리 숫자예요.'; shake(treeGate); return; }
-  if (!/^\d{4}$/.test(pin)) { treeGateErr.textContent = '방장 PIN 4자리를 입력해 주세요.'; shake(treeGate); return; }
-  treeGateBtn.disabled = true; treeGateBtn.textContent = '⏳ 확인 중…';
-  try {
-    const room = await api.getRoom(code);
-    if (!room) { treeGateErr.textContent = '방 번호 ' + code + ' 를 찾을 수 없어요.'; shake(treeGate); return; }
-    const expected = String(room.host_pin || room.admin_pin || '');
-    if (!expected || pin !== expected) { treeGateErr.textContent = '방장 PIN이 맞지 않아요. 다시 확인해 주세요.'; shake(treeGate); return; }
-    LS.set(treeAuthKey(code), '1');
-    treeGatePin.value = '';
-    await enterTree(code, room);
-  } catch (e) {
-    treeGateErr.textContent = e.message || '확인하지 못했어요. 다시 시도해 주세요.';
-  } finally {
-    treeGateBtn.disabled = false; treeGateBtn.textContent = '🎄 트리 입장하기';
-  }
-}
 async function enterTree(code, room){
   TR.code = code;
-  if (!room) {
-    try { room = await api.getRoom(code); } catch (e) { room = null; }
-  }
-  if (!room) {
-    treeGate.hidden = false; treeMain.hidden = true;
-    treeGateErr.textContent = '방 정보를 불러오지 못했어요. 다시 시도해 주세요.';
-    return;
-  }
+  if (!room) { try { room = await api.getRoom(code); } catch (e) { room = null; } }
+  if (!room) { toast('방 정보를 불러오지 못했어요. 다시 시도해 주세요.'); return; }
+  closeCommunity();
   TR.room = room;
   LS.set('tree_last', code);
-  treeGate.hidden = true; treeMain.hidden = false;
+  treePanel.hidden = false; TR.open = true;
+  treeMain.hidden = false;
   TR.filter = 'all'; TR.posts = []; TR.loadedSig = ''; TR.lastLocked = treePhotoLocked();
-  TR.drafts = {};
-  setComposeOpen(false);
-  resetComposeFields();
+  TR.editingId = null; TR.baseImage = null;
+  setTreeComposeOpen(false, true);
+  resetTreeComposeFields();
   treeEmpty.hidden = false; treeFeed.innerHTML = '';
+  updateTreeNotice();
   renderTreeMeta(); renderTreeFilters(); renderTreeOrnaments(); renderTreeFeed();
-  try { treeSheet.scrollTop = 0; treePanel.scrollTop = 0; } catch (e) {}
+  try { treePanel.scrollTop = 0; } catch (e) {}
   await loadTreePosts(false);
   startTreeTimers();
 }
 
-/* ---------- fetch / render ---------- */
+/* ---------- tree: fetch / render ---------- */
 function treePostsSig(rows){
   return rows.map(function(p){
     const d = treeNormData(p.data);
-    return [p.id, d.tag, d.text.length, d.image ? 1 : 0, d.reactions['❤️'], d.reactions['😂'], d.reactions['👏'], d.reactions['🎄'], d.comments.length, (d.comments.length ? (d.comments[d.comments.length - 1].id || '') : '')].join('.');
+    return [p.id, d.tag, d.text, d.image ? d.image.length : 0, d.reactions['❤️'], d.reactions['😂'], d.reactions['👏'], d.reactions['🎄'], d.author_token ? 1 : 0].join('.');
   }).join('|');
 }
 async function loadTreePosts(silent){
@@ -4539,12 +5151,14 @@ async function loadTreePosts(silent){
       sb('manitto_posts?room_code=eq.' + enc(TR.code) + '&select=*&order=id.desc'),
       api.getRoom(TR.code).catch(function(){ return null; })
     ]);
-    const rows = res[0];
+    const all = res[0];
     if (res[1]) TR.room = res[1];
-    if (!Array.isArray(rows)) throw new Error('트리 글을 불러오지 못했어요.');
+    if (!Array.isArray(all)) throw new Error('트리 글을 불러오지 못했어요.');
+    const rows = all.filter(function(p){ return postKindOf(p) === 'tree'; });
     const sig = treePostsSig(rows);
     TR.posts = rows;
     TR.lastLocked = treePhotoLocked();
+    updateTreeNotice();
     if (!silent) {
       renderTreeMeta(); renderTreeFilters(); renderTreeOrnaments(); renderTreeFeed();
     } else if (sig !== TR.loadedSig) {
@@ -4592,12 +5206,6 @@ function renderTreeFeed(){
   const locked = treePhotoLocked();
   const mine = treeTokens();
   const reacts = treeMyReactions();
-  const ae = document.activeElement;
-  let focusCid = null, selS = null, selE = null;
-  if (ae && ae.classList && ae.classList.contains('tc-comment-input')) {
-    focusCid = ae.dataset.commentId;
-    try { selS = ae.selectionStart; selE = ae.selectionEnd; } catch (e) {}
-  }
   const list = TR.posts.filter(function(p){
     const d = treeNormData(p.data);
     return TR.filter === 'all' || d.tag === TR.filter;
@@ -4632,28 +5240,16 @@ function renderTreeFeed(){
     TREE_REACTIONS.forEach(function(e){
       h += '<button type="button" class="tc-react' + (mr[e] ? ' mine' : '') + '" data-react-id="' + esc(p.id) + '" data-emoji="' + e + '" aria-pressed="' + (mr[e] ? 'true' : 'false') + '">' + e + ' <span>' + (d.reactions[e] || 0) + '</span></button>';
     });
+    if (isMinePost) {
+      h += '<span class="tc-owner-actions">' +
+           '<button type="button" class="tc-edit" data-tree-edit-id="' + esc(p.id) + '">✏️ 수정</button>' +
+           '<button type="button" class="tc-del" data-tree-del-id="' + esc(p.id) + '">🗑️ 삭제</button>' +
+           '</span>';
+    }
     h += '</div>';
-    h += '<div class="tc-comments">';
-    d.comments.forEach(function(c){
-      h += '<div class="tc-comment"><b>' + esc(c.nickname || '익명') + '</b>' +
-           (c.is_author ? ' <span class="tc-badge-author">(글쓴이)</span>' : '') +
-           ' <span>' + esc(c.text || '') + '</span>' +
-           (c.created_at ? '<span class="tc-c-time">' + esc(fmtKstShort(c.created_at)) + '</span>' : '') + '</div>';
-    });
-    const draft = TR.drafts[String(p.id)] || '';
-    h += '<div class="tc-comment-form">' +
-         '<input class="tc-comment-input" data-comment-id="' + esc(p.id) + '" type="text" maxlength="200" placeholder="' + (isMinePost ? '글쓴이로 댓글 달기 (닉네임은 새로 뽑혀요)' : '댓글 달기 (닉네임은 자동으로 뽑혀요)') + '" value="' + esc(draft) + '"/>' +
-         '<button type="button" class="tc-comment-send" data-comment-id="' + esc(p.id) + '">💬</button></div>';
-    h += '</div></article>';
+    h += '</article>';
   });
   treeFeed.innerHTML = h;
-  if (focusCid) {
-    const inp = treeFeed.querySelector('.tc-comment-input[data-comment-id="' + focusCid + '"]');
-    if (inp) {
-      try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} }
-      try { if (selS !== null && selE !== null) inp.setSelectionRange(selS, selE); } catch (e) {}
-    }
-  }
 }
 function focusTreePost(id){
   const p = TR.posts.find(function(x){ return String(x.id) === String(id); });
@@ -4669,7 +5265,23 @@ function focusTreePost(id){
   setTimeout(function(){ card.classList.remove('flash'); }, 2400);
 }
 
-/* ---------- compose ---------- */
+/* ---------- shared sticker drawing ---------- */
+function drawStickerOn(ctx, op){
+  const em = TREE_STICKERS[op.type] || '🎅';
+  const fs = Math.max(26, ctx.canvas.width * (TREE_SIZES[op.size] || 0.2));
+  ctx.save();
+  ctx.beginPath(); ctx.arc(op.x, op.y, fs * 0.54, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,246,228,0.97)'; ctx.fill();
+  ctx.lineWidth = Math.max(2, fs * 0.05); ctx.strokeStyle = 'rgba(14,107,62,0.55)'; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = Math.round(fs) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif';
+  ctx.fillText(em, op.x, op.y + fs * 0.03);
+  ctx.restore();
+}
+
+/* =====================================================================
+   🎄 트리 장식 꾸미기 — compose / edit / delete
+   ===================================================================== */
 function treeComposeSync(){
   $$('.tree-tagbtn', treeTags).forEach(function(b){ b.classList.toggle('sel', b.dataset.tag === TR.tag); });
   $$('.tree-sticker-btn', treeStickerBar).forEach(function(b){ b.classList.toggle('sel', b.dataset.sticker === TR.sticker); });
@@ -4682,48 +5294,44 @@ function treeComposeSync(){
   if (TR.ops.length > 0) treeCanvasHint.innerHTML = '✅ 스티커 ' + TR.ops.length + '개 합성됨 · 이 상태로 저장돼요!<br>(원본 사진 데이터는 올라가지 않아요)';
   else treeCanvasHint.innerHTML = '👆 사진 속 얼굴을 톡 누르면<br>고른 스티커가 콕 붙어요!<br>스티커가 합성된 JPEG(800px 이하)만 올라가서<br>원본 얼굴은 저장되지 않아요.';
 }
-function resetComposeFields(){
-  TR.tag = 'gift'; TR.ops = []; TR.sticker = '산타'; TR.size = 'md';
+function resetTreeComposeFields(){
+  TR.tag = 'gift'; TR.ops = []; TR.sticker = '산타'; TR.size = 'md'; TR.editingId = null; TR.baseImage = null;
   treeReleasePhoto();
   if (treeText) treeText.value = '';
   treeErr.textContent = '';
-  rerollNickSafe();
+  rerollTreeNick();
   treeComposeSync();
+  treeSubmit.textContent = '🎄 트리에 올리기';
+  treeWriteToggle.textContent = TR.composeOpen ? '✕ 글쓰기 접기' : '✍️ 트리에 글 남기기';
 }
-function setComposeOpen(open){
+function setTreeComposeOpen(open, keepFields){
   TR.composeOpen = !!open;
   treeCompose.hidden = !TR.composeOpen;
-  treeWriteToggle.textContent = TR.composeOpen ? '✕ 글쓰기 접기' : '✍️ 트리에 글 남기기';
   if (TR.composeOpen) {
-    resetComposeFields();
+    if (!keepFields) resetTreeComposeFields();
     setTimeout(function(){ try { treeCompose.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }, 60);
+  } else {
+    treeWriteToggle.textContent = '✍️ 트리에 글 남기기';
+    if (!keepFields) { TR.editingId = null; TR.baseImage = null; }
   }
+  if (TR.composeOpen && !TR.editingId) treeWriteToggle.textContent = '✕ 글쓰기 접기';
 }
-function rerollNick(){
+function toggleTreeCompose(){
+  if (TR.composeOpen) { resetTreeComposeFields(); setTreeComposeOpen(false); }
+  else setTreeComposeOpen(true);
+}
+function rerollTreeNick(){
   TR.nick = treeNicknameAt(Date.now(), TR.nick);
   TR.lastNick = TR.nick;
   if (treeNickVal) treeNickVal.textContent = TR.nick;
 }
-function rerollNickSafe(){ rerollNick(); }
 function treeReleasePhoto(){
   if (TR.objUrl) { try { URL.revokeObjectURL(TR.objUrl); } catch (e) {} }
-  TR.objUrl = null; TR.img = null; TR.imgReady = false; TR.ops = [];
+  TR.objUrl = null; TR.img = null; TR.imgReady = false; TR.ops = []; TR.baseImage = null;
   try { treeCanvas.width = 0; treeCanvas.height = 0; } catch (e) {}
-  treeFile.value = '';
-  treePhotoState.innerHTML = '사진을 고르면<br>여기서 얼굴을 스티커로 가릴 수 있어요';
+  if (treeFile) treeFile.value = '';
+  if (treePhotoState) treePhotoState.innerHTML = '사진을 고르면<br>여기서 얼굴을 스티커로 가릴 수 있어요';
   treeComposeSync();
-}
-function drawTreeSticker(ctx, op){
-  const em = TREE_STICKERS[op.type] || '🎅';
-  const fs = Math.max(26, ctx.canvas.width * (TREE_SIZES[op.size] || 0.2));
-  ctx.save();
-  ctx.beginPath(); ctx.arc(op.x, op.y, fs * 0.54, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(255,246,228,0.97)'; ctx.fill();
-  ctx.lineWidth = Math.max(2, fs * 0.05); ctx.strokeStyle = 'rgba(14,107,62,0.55)'; ctx.stroke();
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = Math.round(fs) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif';
-  ctx.fillText(em, op.x, op.y + fs * 0.03);
-  ctx.restore();
 }
 function renderTreeCanvas(){
   if (!TR.img || !TR.imgReady) return;
@@ -4731,7 +5339,7 @@ function renderTreeCanvas(){
   if (!ctx) return;
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
   try { ctx.drawImage(TR.img, 0, 0, c.width, c.height); } catch (e) {}
-  TR.ops.forEach(function(op){ drawTreeSticker(ctx, op); });
+  TR.ops.forEach(function(op){ drawStickerOn(ctx, op); });
 }
 function loadTreePhotoFile(file){
   treeErr.textContent = '';
@@ -4748,7 +5356,7 @@ function loadTreePhotoFile(file){
       if (!w0 || !h0) throw new Error('size');
       const sc = Math.min(1, 800 / Math.max(w0, h0));
       const cw = Math.max(1, Math.round(w0 * sc)), ch = Math.max(1, Math.round(h0 * sc));
-      TR.objUrl = url; TR.img = img; TR.imgReady = true; TR.ops = [];
+      TR.objUrl = url; TR.img = img; TR.imgReady = true; TR.ops = []; TR.baseImage = null;
       treeCanvas.width = cw; treeCanvas.height = ch;
       treePhotoState.innerHTML = (cw === w0 && ch === h0) ? ('✅ ' + w0 + '×' + h0 + ' 사진이에요<br>스티커 합성 후 JPEG로 저장해요') : ('✅ ' + w0 + '×' + h0 + ' 사진이에요<br>' + cw + '×' + ch + '로 줄여 저장해요');
       treeComposeSync();
@@ -4766,6 +5374,30 @@ function loadTreePhotoFile(file){
   };
   img.src = url;
 }
+function loadTreePhotoSrc(src){
+  treeErr.textContent = '';
+  if (!src) return;
+  treeReleasePhoto();
+  const img = new Image();
+  img.onload = function(){
+    try {
+      const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+      if (!w0 || !h0) throw new Error('size');
+      const sc = Math.min(1, 800 / Math.max(w0, h0));
+      const cw = Math.max(1, Math.round(w0 * sc)), ch = Math.max(1, Math.round(h0 * sc));
+      TR.img = img; TR.imgReady = true; TR.ops = []; TR.baseImage = src;
+      treeCanvas.width = cw; treeCanvas.height = ch;
+      treePhotoState.innerHTML = '✅ 기존 사진을 불러왔어요<br>얼굴을 톡 눌러 스티커를 더하거나<br>✖ 사진 빼기로 지울 수 있어요';
+      treeComposeSync();
+      renderTreeCanvas();
+    } catch (e) {
+      TR.img = null; TR.imgReady = false;
+      treeErr.textContent = '기존 사진을 불러오지 못했어요. 사진을 빼거나 새로 골라 주세요.';
+    }
+  };
+  img.onerror = function(){ treeErr.textContent = '기존 사진을 불러오지 못했어요. 사진을 빼거나 새로 골라 주세요.'; };
+  img.src = src;
+}
 function placeTreeSticker(e){
   if (!TR.img || !TR.imgReady) return;
   const rect = treeCanvas.getBoundingClientRect();
@@ -4776,6 +5408,14 @@ function placeTreeSticker(e){
   TR.ops.push({ x: Math.round(cx), y: Math.round(cy), type: TR.sticker, size: TR.size });
   renderTreeCanvas(); treeComposeSync();
 }
+function treeImagePayload(){
+  if (!(TR.img && TR.imgReady)) return null;
+  if (TR.baseImage && TR.ops.length === 0) return TR.baseImage;
+  let image = null;
+  try { image = treeCanvas.toDataURL('image/jpeg', 0.72); } catch (e) { throw new Error('사진을 저장하지 못했어요. 다른 사진으로 시도해 주세요.'); }
+  if (!/^data:image\/jpeg;base64,/.test(image)) throw new Error('사진을 JPEG로 만들지 못했어요.');
+  return image;
+}
 async function submitTreePost(){
   if (TR.submitting) return;
   treeErr.textContent = '';
@@ -4783,55 +5423,117 @@ async function submitTreePost(){
   if (!text && !(TR.img && TR.imgReady)) { treeErr.textContent = '멘트나 사진 중 하나는 꼭 넣어 주세요!'; shake(treeCompose); return; }
   if (text.length > 500) { treeErr.textContent = '멘트는 500자까지 쓸 수 있어요.'; return; }
   let image = null;
-  if (TR.img && TR.imgReady) {
-    try { image = treeCanvas.toDataURL('image/jpeg', 0.72); } catch (e) { treeErr.textContent = '사진을 저장하지 못했어요. 다른 사진으로 시도해 주세요.'; return; }
-    if (!/^data:image\/jpeg;base64,/.test(image)) { treeErr.textContent = '사진을 JPEG로 만들지 못했어요.'; return; }
-  }
-  const tok = treeRandId();
+  try { image = treeImagePayload(); } catch (e) { treeErr.textContent = e.message; return; }
   const nick = TR.nick || treeNicknameAt(Date.now(), '');
-  const row = {
-    room_code: TR.code,
-    nickname: nick,
-    data: {
-      tag: TR.tag, text: text, image: image,
-      reactions: { '❤️': 0, '😂': 0, '👏': 0, '🎄': 0 },
-      comments: [], author_token: tok
-    }
-  };
+  const editingId = TR.editingId;
   TR.submitting = true; treeSubmit.disabled = true; treeSubmit.textContent = '⏳ 올리는 중…';
   try {
-    const saved = await sb('manitto_posts', { method: 'POST', body: row });
-    const created = Array.isArray(saved) ? saved[0] : saved;
-    treeSaveToken(tok);
-    if (created && created.id !== undefined) TR.posts.unshift(created);
-    TR.loadedSig = treePostsSig(TR.posts);
-    resetComposeFields();
-    setComposeOpen(false);
-    renderTreeMeta(); renderTreeFilters(); renderTreeOrnaments(); renderTreeFeed();
-    toast('🎄 트리에 새 장식이 달렸어요! (' + nick + ')');
-    if (created && created.id !== undefined) {
-      const card = document.getElementById('tree-post-' + created.id);
-      if (card) { try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+    if (editingId) {
+      const row = await getPostRow(editingId);
+      if (!row) throw new Error('글을 찾을 수 없어요. 새로고침해 주세요.');
+      const d = treeNormData(row.data);
+      d.kind = 'tree'; d.tag = TR.tag; d.text = text; d.image = image;
+      const saved = await sb('manitto_posts?id=eq.' + enc(editingId), { method: 'PATCH', body: { data: d } });
+      const updated = Array.isArray(saved) ? saved[0] : null;
+      if (updated) setTreeLocalPost(editingId, updated);
+      TR.editingId = null; TR.baseImage = null;
+      TR.loadedSig = treePostsSig(TR.posts);
+      resetTreeComposeFields();
+      setTreeComposeOpen(false);
+      renderTreeMeta(); renderTreeFilters(); renderTreeOrnaments(); renderTreeFeed();
+      toast('✏️ 트리 글을 수정했어요!');
+    } else {
+      const tok = treeRandId();
+      const row = {
+        room_code: TR.code,
+        nickname: nick,
+        data: {
+          kind: 'tree', tag: TR.tag, text: text, image: image,
+          reactions: { '❤️': 0, '😂': 0, '👏': 0, '🎄': 0 },
+          comments: [], author_token: tok
+        }
+      };
+      const saved = await sb('manitto_posts', { method: 'POST', body: row });
+      const created = Array.isArray(saved) ? saved[0] : saved;
+      treeSaveToken(tok);
+      if (created && created.id !== undefined) TR.posts.unshift(created);
+      TR.loadedSig = treePostsSig(TR.posts);
+      resetTreeComposeFields();
+      setTreeComposeOpen(false);
+      renderTreeMeta(); renderTreeFilters(); renderTreeOrnaments(); renderTreeFeed();
+      toast('🎄 트리에 새 장식이 달렸어요! (' + nick + ')');
+      if (created && created.id !== undefined) {
+        const card = document.getElementById('tree-post-' + created.id);
+        if (card) { try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+      }
     }
   } catch (e) {
-    treeErr.textContent = e.message || '트리에 올리지 못했어요. 다시 시도해 주세요.';
+    treeErr.textContent = e.message || (editingId ? '수정하지 못했어요. 다시 시도해 주세요.' : '트리에 올리지 못했어요. 다시 시도해 주세요.');
   } finally {
-    TR.submitting = false; treeSubmit.disabled = false; treeSubmit.textContent = '🎄 트리에 올리기';
+    TR.submitting = false; treeSubmit.disabled = false;
+    treeSubmit.textContent = TR.editingId ? '✅ 수정 저장' : '🎄 트리에 올리기';
   }
 }
+function startTreeEdit(id){
+  const p = TR.posts.find(function(x){ return String(x.id) === String(id); });
+  if (!p) return;
+  const d = treeNormData(p.data);
+  if (!(d.author_token && treeTokens().indexOf(d.author_token) >= 0)) { toast('본인 글만 수정할 수 있어요.'); return; }
+  setTreeComposeOpen(true);
+  TR.editingId = String(id);
+  TR.tag = d.tag; TR.ops = []; TR.sticker = '산타'; TR.size = 'md';
+  treeText.value = d.text || '';
+  treeComposeSync();
+  treeSubmit.textContent = '✅ 수정 저장';
+  treeWriteToggle.textContent = '✏️ 글 수정 중';
+  if (d.image) loadTreePhotoSrc(d.image); else treeReleasePhoto();
+  setTimeout(function(){ try { treeCompose.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 80);
+}
+async function deleteTreePost(id){
+  const p = TR.posts.find(function(x){ return String(x.id) === String(id); });
+  if (!p) return;
+  const d = treeNormData(p.data);
+  if (!(d.author_token && treeTokens().indexOf(d.author_token) >= 0)) { toast('본인 글만 삭제할 수 있어요.'); return; }
+  const ok = await confirmModal('🗑️ 삭제', '이 글을 삭제할까요?', '삭제한 글과 사진은<br>되돌릴 수 없어요.', '삭제', '취소');
+  if (!ok) return;
+  try {
+    await sb('manitto_posts?id=eq.' + enc(id), { method: 'DELETE' });
+    TR.posts = TR.posts.filter(function(x){ return String(x.id) !== String(id); });
+    if (TR.editingId === String(id)) { resetTreeComposeFields(); setTreeComposeOpen(false); }
+    treeRemoveToken(d.author_token);
+    TR.loadedSig = treePostsSig(TR.posts);
+    renderTreeMeta(); renderTreeFilters(); renderTreeOrnaments(); renderTreeFeed();
+    toast('🗑️ 글을 삭제했어요.');
+  } catch (e) { toast(e.message || '삭제하지 못했어요. 다시 시도해 주세요.'); }
+}
 
-/* ---------- reactions & comments ---------- */
-function setLocalPostData(id, data){
+/* ---------- post row helpers ---------- */
+async function getPostRow(id){
+  const rows = await sb('manitto_posts?id=eq.' + enc(id) + '&select=*');
+  return (Array.isArray(rows) && rows[0]) || null;
+}
+function setTreeLocalPost(id, row){
   for (let i = 0; i < TR.posts.length; i++) {
-    if (String(TR.posts[i].id) === String(id)) {
-      TR.posts[i] = Object.assign({}, TR.posts[i], { data: data });
-      return;
-    }
+    if (String(TR.posts[i].id) === String(id)) { TR.posts[i] = Object.assign({}, TR.posts[i], row); return; }
+  }
+}
+function setTreeLocalData(id, data){
+  for (let i = 0; i < TR.posts.length; i++) {
+    if (String(TR.posts[i].id) === String(id)) { TR.posts[i] = Object.assign({}, TR.posts[i], { data: data }); return; }
+  }
+}
+function setCommLocalPost(id, row){
+  for (let i = 0; i < CM.posts.length; i++) {
+    if (String(CM.posts[i].id) === String(id)) { CM.posts[i] = Object.assign({}, CM.posts[i], row); return; }
+  }
+}
+function setCommLocalData(id, data){
+  for (let i = 0; i < CM.posts.length; i++) {
+    if (String(CM.posts[i].id) === String(id)) { CM.posts[i] = Object.assign({}, CM.posts[i], { data: data }); return; }
   }
 }
 async function mutateTreePost(id, fn){
-  const rows = await sb('manitto_posts?id=eq.' + enc(id) + '&select=*');
-  const row = Array.isArray(rows) ? rows[0] : null;
+  const row = await getPostRow(id);
   if (!row) throw new Error('글을 찾을 수 없어요. 새로고침해 주세요.');
   let d = treeNormData(row.data);
   const out = fn(d);
@@ -4839,7 +5541,7 @@ async function mutateTreePost(id, fn){
   if (out) d = out;
   const saved = await sb('manitto_posts?id=eq.' + enc(id), { method: 'PATCH', body: { data: d } });
   const updated = Array.isArray(saved) ? saved[0] : null;
-  if (updated) setLocalPostData(id, updated.data);
+  if (updated) setTreeLocalData(id, updated.data);
   return updated || row;
 }
 async function toggleTreeReaction(id, emoji){
@@ -4854,7 +5556,7 @@ async function toggleTreeReaction(id, emoji){
   const cur = treeNormData(p.data);
   const prevReactions = Object.assign({}, cur.reactions);
   cur.reactions[emoji] = Math.max(0, cur.reactions[emoji] + (on ? 1 : -1));
-  setLocalPostData(id, cur);
+  setTreeLocalData(id, cur);
   renderTreeFeed();
   try {
     const updated = await mutateTreePost(id, function(d){
@@ -4867,45 +5569,779 @@ async function toggleTreeReaction(id, emoji){
     const m2 = treeMyReactions();
     if (m2[key]) { if (on) delete m2[key][emoji]; else m2[key][emoji] = 1; treeSaveMyReactions(m2); }
     const back = treeNormData(p.data); back.reactions = prevReactions;
-    setLocalPostData(id, back);
+    setTreeLocalData(id, back);
     renderTreeFeed();
     toast(e.message || '리액션을 저장하지 못했어요.');
   }
 }
-async function sendTreeComment(id){
-  const input = treeFeed.querySelector('.tc-comment-input[data-comment-id="' + id + '"]');
-  const text = (input ? input.value : (TR.drafts[String(id)] || '')).trim();
+
+/* =====================================================================
+   💬 익명 커뮤니티
+   ===================================================================== */
+function openCommunity(){
+  closeTree();
+  const cur = treeCurrentCode();
+  if (cur && treeIsAuthed(cur)) { enterCommunity(cur, (S.room && S.room.code === cur) ? S.room : null); }
+  else { gateOpen('community'); }
+}
+function closeCommunity(){
+  commPanel.hidden = true; CM.open = false;
+  stopCommTimers();
+}
+function stopCommTimers(){
+  if (CM.pollTimer) { clearInterval(CM.pollTimer); CM.pollTimer = null; }
+  if (CM.tickTimer) { clearInterval(CM.tickTimer); CM.tickTimer = null; }
+}
+function startCommTimers(){
+  stopCommTimers();
+  CM.pollTimer = setInterval(function(){ if (CM.open && !document.hidden) loadCommPosts(true); }, 10000);
+  CM.tickTimer = setInterval(commTick, 1000);
+}
+function commTick(){
+  if (!CM.open || !CM.room || !CM.room.reveal_at) return;
+  const locked = commPhotoLocked();
+  if (CM.lastLocked === true && !locked) {
+    CM.lastLocked = false;
+    renderCommFeed();
+    toast('🎁 공개 시각이 되어 사진이 열렸어요!');
+  } else { CM.lastLocked = locked; }
+}
+async function enterCommunity(code, room){
+  CM.code = code;
+  if (!room) { try { room = await api.getRoom(code); } catch (e) { room = null; } }
+  if (!room) { toast('방 정보를 불러오지 못했어요. 다시 시도해 주세요.'); return; }
+  closeTree();
+  CM.room = room;
+  LS.set('tree_last', code);
+  commPanel.hidden = false; CM.open = true;
+  CM.filter = 'all'; CM.search = ''; CM.posts = []; CM.loadedSig = ''; CM.lastLocked = commPhotoLocked();
+  CM.editingId = null; CM.baseImage = null; CM.drafts = {};
+  if (!CM.kwUserToggled) CM.kwCollapsed = window.innerWidth < 960;
+  setCommComposeOpen(false, true);
+  resetCommComposeFields();
+  syncCommSearchUI();
+  updateCommNotice();
+  commEmpty.hidden = true; commFeed.innerHTML = ''; commBest.innerHTML = '';
+  renderCommAll();
+  try { commPanel.scrollTop = 0; } catch (e) {}
+  await loadCommPosts(false);
+  startCommTimers();
+}
+function commPostsSig(rows){
+  return rows.map(function(p){
+    const d = commNormData(p.data);
+    return [p.id, d.cat, d.text, d.image ? d.image.length : 0, d.reactions['❤️'], d.reactions['😂'], d.reactions['👏'], d.reactions['🎉'],
+      d.comments.length, d.comments.map(function(c){ return c.id + ':' + c.text + ':' + (c.is_author ? 1 : 0); }).join(',')].join('.');
+  }).join('|');
+}
+async function loadCommPosts(silent){
+  if (!CM.code || CM.loading) return;
+  CM.loading = true;
+  try {
+    const res = await Promise.all([
+      sb('manitto_posts?room_code=eq.' + enc(CM.code) + '&select=*&order=id.desc'),
+      api.getRoom(CM.code).catch(function(){ return null; })
+    ]);
+    const all = res[0];
+    if (res[1]) CM.room = res[1];
+    if (!Array.isArray(all)) throw new Error('커뮤니티 글을 불러오지 못했어요.');
+    const rows = all.filter(function(p){ return postKindOf(p) === 'community'; });
+    const sig = commPostsSig(rows);
+    CM.posts = rows;
+    CM.lastLocked = commPhotoLocked();
+    updateCommNotice();
+    if (!silent || sig !== CM.loadedSig) {
+      renderCommAll();
+    }
+    CM.loadedSig = sig;
+  } catch (e) {
+    if (!silent) toast(e.message || '커뮤니티 글을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
+  } finally { CM.loading = false; }
+}
+function renderCommAll(){
+  renderCommFilters(); renderCommBest(); renderCommFeed(); renderCommKeywords(); renderCommStatus();
+}
+function commChannelPosts(){
+  return CM.posts.filter(function(p){
+    const d = commNormData(p.data);
+    return CM.filter === 'all' || d.cat === CM.filter;
+  });
+}
+function commMatchesQuery(p, q){
+  if (!q) return true;
+  const d = commNormData(p.data);
+  const C = COMM_CATS[d.cat];
+  const parts = [C.label, d.text, p.nickname || ''];
+  d.comments.forEach(function(c){ parts.push(c.text || '', c.nickname || ''); });
+  const hay = parts.join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every(function(w){ return hay.indexOf(w) >= 0; });
+}
+function commFeedPosts(){
+  const q = CM.search.trim();
+  return commChannelPosts().filter(function(p){ return commMatchesQuery(p, q); });
+}
+function commScore(d){ return (d.reactions['❤️'] || 0) + d.comments.length; }
+function contributedScore(d){ return commScore(d); }
+function commSummary(d){
+  const t = (d.text || '').trim();
+  if (!t) return d.image ? '(사진)' : '(빈 글)';
+  const first = t.split(/\n/)[0].trim() || t;
+  return first.length > 72 ? first.slice(0, 72) + '…' : first;
+}
+function commRankBadges(){
+  /* 토픽 베스트 점수(좋아요+댓글) 1점 이상일 때만 1위 👑 1위 / 2~3위 🔥 HOT */
+  const ranked = commChannelPosts().slice().sort(function(a, b){
+    const sa = commScore(commNormData(a.data)), sb2 = commScore(commNormData(b.data));
+    if (sb2 !== sa) return sb2 - sa;
+    return (Number(b.id) || 0) - (Number(a.id) || 0);
+  });
+  const map = {};
+  ranked.slice(0, 3).forEach(function(p, i){
+    const sc = commScore(commNormData(p.data));
+    if (sc < 1) return;
+    map[String(p.id)] = i === 0 ? { cls: 'cb-badge-king', txt: '👑 1위' } : { cls: 'cb-badge-hot', txt: '🔥 HOT' };
+  });
+  return map;
+}
+function renderCommFilters(){
+  const counts = { all: CM.posts.length };
+  COMM_CAT_ORDER.forEach(function(c){ counts[c] = 0; });
+  CM.posts.forEach(function(p){ const d = commNormData(p.data); if (counts[d.cat] !== undefined) counts[d.cat]++; });
+  let h = '<button type="button" class="comm-filter' + (CM.filter === 'all' ? ' active' : '') + '" data-comm-filter="all" role="tab" aria-selected="' + (CM.filter === 'all') + '">전체 ' + counts.all + '</button>';
+  COMM_CAT_ORDER.forEach(function(c){
+    const C = COMM_CATS[c];
+    h += '<button type="button" class="comm-filter' + (CM.filter === c ? ' active' : '') + '" data-comm-filter="' + c + '" role="tab" aria-selected="' + (CM.filter === c) + '">' + esc(C.label) + ' ' + counts[c] + '</button>';
+  });
+  commFilters.innerHTML = h;
+}
+function renderCommBest(){
+  const badges = commRankBadges();
+  const list = commChannelPosts().slice().sort(function(a, b){
+    const sa = commScore(commNormData(a.data)), sb2 = commScore(commNormData(b.data));
+    if (sb2 !== sa) return sb2 - sa;
+    return (Number(b.id) || 0) - (Number(a.id) || 0);
+  }).slice(0, 7);
+  commBestEmpty.hidden = list.length > 0;
+  if (!list.length) { commBest.innerHTML = ''; return; }
+  let h = '';
+  list.forEach(function(p, i){
+    const d = commNormData(p.data), C = COMM_CATS[d.cat];
+    const badge = badges[String(p.id)];
+    h += '<button type="button" class="cb-row" data-best-id="' + esc(p.id) + '">' +
+         '<span class="cb-rank">' + (i + 1) + '</span>' +
+         '<span class="cb-dot ' + C.cls + '">' + C.dot + '</span>' +
+         '<span class="cb-cat">' + esc(C.label) + '</span>' +
+         (badge ? '<span class="cb-badge ' + badge.cls + '">' + badge.txt + '</span>' : '') +
+         '<span class="cb-title">' + esc(commSummary(d)) + '</span>' +
+         (d.image ? '<span class="cb-img" aria-label="사진 있음">🖼️</span>' : '') +
+         '<span class="cb-stats"><span class="cb-like">♡ ' + (d.reactions['❤️'] || 0) + '</span><span class="cb-cmt">💬 ' + d.comments.length + '</span></span>' +
+         '</button>';
+  });
+  commBest.innerHTML = h;
+}
+function renderCommFeed(){
+  const locked = commPhotoLocked();
+  const list = commFeedPosts();
+  const total = commChannelPosts().length;
+  const mine = treeTokens();
+  const reacts = treeMyReactions();
+  const ctoks = commentTokens();
+  const badges = commRankBadges();
+  const ae = document.activeElement;
+  let focusCid = null, selS = null, selE = null;
+  if (ae && ae.classList && ae.classList.contains('cm-comment-input')) {
+    focusCid = ae.dataset.cmCommentId;
+    try { selS = ae.selectionStart; selE = ae.selectionEnd; } catch (e) {}
+  }
+  commEmpty.hidden = !(list.length === 0);
+  if (!list.length) {
+    commFeed.innerHTML = '';
+    if (total > 0) commEmpty.innerHTML = '🔍 이 검색어에 맞는 톡이 없어요.<br>다른 키워드로 찾아보거나 <b>✕</b>로 검색을 지워 보세요.';
+    else commEmpty.innerHTML = '아직 톡방이 조용해요.<br>첫 번째 톡을 남겨 보세요! 💬';
+    return;
+  }
+  let h = '';
+  list.forEach(function(p){
+    const d = commNormData(p.data), C = COMM_CATS[d.cat];
+    const isMine = !!(d.author_token && mine.indexOf(d.author_token) >= 0);
+    const mr = reacts[String(p.id)] || {};
+    const badge = badges[String(p.id)];
+    const av = nickAvatar(p.nickname || '');
+    h += '<article class="comm-card" id="comm-post-' + esc(p.id) + '" data-id="' + esc(p.id) + '">';
+    h += '<div class="cm-head"><span class="cm-cat ' + C.cls + '">' + esc(C.label) + '</span>' +
+         (badge ? '<span class="cm-badge-rank ' + badge.cls + '">' + badge.txt + '</span>' : '') +
+         '<span class="cm-avatar" style="background:' + av.bg + '" aria-hidden="true">' + av.emoji + '</span>' +
+         '<span class="cm-nick">' + esc(p.nickname || '익명') + '</span>' +
+         '<span class="cm-time">' + esc(fmtKstShort(p.created_at)) + '</span></div>';
+    if (d.text) h += '<p class="cm-text">' + esc(d.text) + '</p>';
+    if (d.image) {
+      if (locked) {
+        h += '<div class="cm-locked"><div class="cm-locked-ico">🎁</div>' +
+             '<div class="cm-locked-title">' + esc(commLockText()) + '</div>' +
+             '<span class="cm-locked-sub">공개 시각이 되면 자동으로 열려요 ✨</span></div>';
+      } else {
+        h += '<div class="cm-photo"><img class="cm-img" src="' + d.image + '" alt="익명 커뮤니티 사진" loading="lazy"></div>';
+      }
+    }
+    h += '<div class="cm-actions">';
+    COMM_REACTIONS.forEach(function(e, idx){
+      const txt = idx === 0 ? ('❤️ 좋아요 ' + '<span>' + (d.reactions[e] || 0) + '</span>') : (e + ' <span>' + (d.reactions[e] || 0) + '</span>');
+      h += '<button type="button" class="cm-react' + (mr[e] ? ' mine' : '') + '" data-cm-react-id="' + esc(p.id) + '" data-emoji="' + e + '" aria-pressed="' + (mr[e] ? 'true' : 'false') + '">' + txt + '</button>';
+    });
+    if (isMine) {
+      h += '<span class="cm-owner">' +
+           '<button type="button" class="cm-edit-btn" data-cm-edit-id="' + esc(p.id) + '">✏️ 수정</button>' +
+           '<button type="button" class="cm-del-btn" data-cm-del-id="' + esc(p.id) + '">🗑️ 삭제</button>' +
+           '</span>';
+    }
+    h += '</div>';
+    h += '<div class="cm-comments">';
+    d.comments.forEach(function(c){
+      const own = !!(c.comment_token && ctoks.indexOf(c.comment_token) >= 0);
+      const cav = nickAvatar(c.nickname || '');
+      h += '<div class="cm-comment" data-comment-id="' + esc(c.id) + '">' +
+           '<div class="cm-comment-top"><span class="cm-avatar sm" style="background:' + cav.bg + '" aria-hidden="true">' + cav.emoji + '</span><b>' + esc(c.nickname || '익명') + '</b>' +
+           (c.is_author ? '<span class="cm-badge-author">(글쓴이)</span>' : '') +
+           (c.created_at ? '<span class="cm-c-time">' + esc(fmtKstShort(c.created_at)) + '</span>' : '') +
+           (own ? '<span class="cm-c-owner">' +
+             '<button type="button" class="cm-c-edit" data-cm-cedit-post="' + esc(p.id) + '" data-cm-cedit-id="' + esc(c.id) + '">✏️ 수정</button>' +
+             '<button type="button" class="cm-c-del" data-cm-cdel-post="' + esc(p.id) + '" data-cm-cdel-id="' + esc(c.id) + '">🗑️ 삭제</button>' +
+             '</span>' : '') +
+           '</div>' +
+           '<div class="cm-comment-text">' + esc(c.text || '') + '</div></div>';
+    });
+    const draft = CM.drafts[String(p.id)] || '';
+    h += '<div class="cm-comment-form">' +
+         '<input class="cm-comment-input" data-cm-comment-id="' + esc(p.id) + '" type="text" maxlength="200" placeholder="' + (isMine ? '글쓴이로 댓글 달기 (닉네임은 새로 뽑혀요)' : '댓글 달기 (닉네임은 자동으로 뽑혀요)') + '" value="' + esc(draft) + '"/>' +
+         '<button type="button" class="cm-comment-send" data-cm-comment-id="' + esc(p.id) + '">💬 댓글</button></div>';
+    h += '</div></article>';
+  });
+  commFeed.innerHTML = h;
+  if (focusCid) {
+    const inp = commFeed.querySelector('.cm-comment-input[data-cm-comment-id="' + focusCid + '"]');
+    if (inp) {
+      try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} }
+      try { if (selS !== null && selE !== null) inp.setSelectionRange(selS, selE); } catch (e) {}
+    }
+  }
+}
+function renderCommStatus(){
+  const q = CM.search.trim();
+  if (!q) { commStatus.hidden = true; commStatus.innerHTML = ''; return; }
+  const n = commFeedPosts().length;
+  commStatus.hidden = false;
+  commStatus.innerHTML = '🔍 <b>' + esc(q) + '</b> 검색 결과 <b>' + n + '</b>개';
+}
+function syncCommSearchUI(){
+  const v = CM.search;
+  if (commSearchTop && commSearchTop.value !== v) commSearchTop.value = v;
+  if (commSearchMain && commSearchMain.value !== v) commSearchMain.value = v;
+  if (commSearchTopClear) commSearchTopClear.hidden = !v;
+  if (commSearchMainClear) commSearchMainClear.hidden = !v;
+}
+function setCommSearch(q){
+  CM.search = String(q == null ? '' : q);
+  syncCommSearchUI();
+  renderCommBest(); renderCommFeed(); renderCommStatus();
+}
+function commFocusPost(id){
+  const p = CM.posts.find(function(x){ return String(x.id) === String(id); });
+  if (!p) return;
+  const d = commNormData(p.data);
+  let changed = false;
+  if (CM.search.trim()) { CM.search = ''; syncCommSearchUI(); changed = true; }
+  if (CM.filter !== 'all' && CM.filter !== d.cat) { CM.filter = 'all'; changed = true; }
+  if (changed) { renderCommFilters(); renderCommBest(); renderCommFeed(); renderCommKeywords(); renderCommStatus(); }
+  const card = document.getElementById('comm-post-' + id);
+  if (!card) return;
+  try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { card.scrollIntoView(); } catch (e2) {} }
+  card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+  setTimeout(function(){ card.classList.remove('flash'); }, 2400);
+}
+
+/* ---------- 실시간 인기 키워드 (주식 차트 스타일) ---------- */
+const KW_STOP_LIST = [
+  '그리고', '그래서', '그러면', '하지만', '근데', '그런데', '진짜', '너무', '정말', '오늘', '어제', '내일', '우리', '우리반', '우리들',
+  '나는', '내가', '제가', '저는', '너는', '네가', '이거', '저거', '그거', '이게', '그게', '저게', '뭐야', '뭐지', '뭐임', '있어', '없어',
+  '해서', '하지', '다들', '같이', '함께', '완전', '약간', '조금', '다시', '이제', '여기', '거기', '저기', '사람', '생각', '때문', '자주',
+  '많이', '어떻게', '언제', '어디', '누구', '무슨', '이런', '저런', '그런', '하면', '해요', '있어요', '없어요', '같아요', '합니다', '입니다',
+  '거예요', '게요', '그냥', '또는', '아니', '아니요', '맞아', '맞아요', '그래', '응', '네네', '요즘', '오늘도', '내일도', '진짜로', '정말로',
+  '계속', '먼저', '나중에', '그때', '이때', '저때', '해도', '라고', '이라는', '한다', '했다', '이다', '있다', '없다', '같다', '맞다', '아니다',
+  '누가', '무엇', '어떤', '모든', '각각', '서로', '다른', '정도', '이상', '이하', '가장', '제일', '매우', '아주', '너무너무', '좀', '더', '잘',
+  '안', '못', '왜', '뭐', '수', '것', '등', '및', '때', '건', '줄', '듯', '채', '쪽', '분', '명', '개', '번', '차', '중', '전', '후', '내', '외',
+  '간', '반', '년', '월', '일', '시', '초', '원', '더보기', '정말요', '진짜요', '그렇다', '이거지'
+];
+const KW_STOP = (function(){ const o = Object.create(null); KW_STOP_LIST.forEach(function(w){ o[w] = 1; }); return o; })();
+const KW_ENDINGS = [
+  '으로부터', '에게서는', '한테서는', '에서는', '에서도', '으로는', '으로도', '까지는', '부터는', '에게는', '한테는', '이에요', '거예요',
+  '습니다', '입니다', '합니다', '해요', '했어', '해줘', '한다', '하는', '하다', '했다', '있다', '없다', '있어', '없어', '같아', '같은',
+  '는데', '니까', '지만', '어서', '아서', '해서', '하지', '되면', '돼요', '예요', '으로', '에서', '에게', '한테', '부터', '까지', '처럼',
+  '보다', '같이', '하고', '이랑', '이라고', '라는', '이다', '었다', '았다', '으로서', '로서',
+  '은', '는', '이', '가', '을', '를', '에', '의', '도', '만', '로', '와', '과', '야', '아', '다', '요', '죠', '네', '지', '면', '서', '고',
+  '며', '나', '든', '까', '함', '임', '됨'
+];
+function kwStem(tok){
+  let t = tok;
+  for (let pass = 0; pass < 2; pass++) {
+    let changed = false;
+    for (let i = 0; i < KW_ENDINGS.length; i++) {
+      const suf = KW_ENDINGS[i];
+      if (t.length - suf.length >= 2 && t.slice(-suf.length) === suf) { t = t.slice(0, -suf.length); changed = true; break; }
+    }
+    if (!changed) break;
+  }
+  return t;
+}
+function kwTokensOfText(text){
+  const out = [];
+  if (!text) return out;
+  const clean = String(text).replace(/[^\uAC00-\uD7A3\u3131-\u318Ea-zA-Z0-9]+/g, ' ');
+  const raw = clean.split(/\s+/);
+  for (let i = 0; i < raw.length; i++) {
+    let t = raw[i].replace(/[\u3131-\u318E]+/g, '');
+    if (!t) continue;
+    if (/^[A-Za-z0-9]+$/.test(t)) {
+      t = t.toLowerCase();
+      if (t.length < 2 || /^\d+$/.test(t)) continue;
+    } else {
+      t = kwStem(t);
+      if (t.length < 2) continue;
+      if (/^\d+$/.test(t)) continue;
+    }
+    if (KW_STOP[t]) continue;
+    out.push(t);
+  }
+  return out;
+}
+function computeCommKeywords(posts){
+  const sorted = posts.slice().sort(function(a, b){
+    const ta = Date.parse(a.created_at || '') || 0, tb = Date.parse(b.created_at || '') || 0;
+    if (ta !== tb) return ta - tb;
+    return (Number(a.id) || 0) - (Number(b.id) || 0);
+  });
+  const n = sorted.length;
+  if (!n) return [];
+  const half = Math.floor(n / 2);
+  const prevPosts = sorted.slice(0, half), recentPosts = sorted.slice(half);
+  function tally(arr){
+    const m = Object.create(null);
+    arr.forEach(function(p){
+      const d = commNormData(p.data);
+      const corpus = [d.text].concat(d.comments.map(function(c){ return c.text; })).join(' ');
+      kwTokensOfText(corpus).forEach(function(k){ m[k] = (m[k] || 0) + 1; });
+    });
+    return m;
+  }
+  const prev = tally(prevPosts), recent = tally(recentPosts);
+  const seen = Object.create(null);
+  Object.keys(prev).forEach(function(k){ seen[k] = 1; });
+  Object.keys(recent).forEach(function(k){ seen[k] = 1; });
+  const keys = Object.keys(seen);
+  const rows = keys.map(function(k){
+    const pc = prev[k] || 0, rc = recent[k] || 0;
+    return { kw: k, prev: pc, recent: rc, total: pc + rc, score: rc * 1.4 + pc * 0.6 };
+  });
+  rows.sort(function(a, b){
+    if (b.score !== a.score) return b.score - a.score;
+    if (b.recent !== a.recent) return b.recent - a.recent;
+    if (b.total !== a.total) return b.total - a.total;
+    return a.kw < b.kw ? -1 : a.kw > b.kw ? 1 : 0;
+  });
+  const top = rows.slice(0, 10);
+  top.forEach(function(r, i){
+    r.rank = i + 1;
+    let st;
+    if (r.prev === 0 && r.recent > 0) st = 'new';
+    else if (r.recent === 0 && r.prev > 0) st = 'down';
+    else if (r.prev === 0 && r.recent === 0) st = 'flat';
+    else {
+      const ratio = r.recent / r.prev;
+      if (ratio >= 1.5) st = 'up';
+      else if (ratio <= 0.67) st = 'down';
+      else st = 'flat';
+    }
+    r.status = st;
+  });
+  return top;
+}
+function renderCommKeywords(){
+  const rows = computeCommKeywords(commChannelPosts());
+  if (!rows.length) {
+    commKeywords.innerHTML = '<div class="comm-kw-empty">아직 인기 키워드가 없어요.<br>톡이 쌓이면 여기에 표시돼요!</div>';
+  } else {
+    let h = '';
+    rows.forEach(function(r){
+      const mark = r.status === 'up' ? '▲' : r.status === 'down' ? '▼' : r.status === 'new' ? 'N' : '-';
+      const label = r.status === 'up' ? '급상승' : r.status === 'down' ? '급하락' : r.status === 'new' ? '신규 진입' : '유지';
+      h += '<button type="button" class="kw-row" data-kw="' + esc(r.kw) + '" title="&quot;' + esc(r.kw) + '&quot; 검색">' +
+           '<span class="kw-rank">' + r.rank + '</span>' +
+           '<span class="kw-word">' + esc(r.kw) + '</span>' +
+           '<span class="kw-mark kw-' + r.status + '" aria-label="' + label + '">' + mark + '</span>' +
+           '</button>';
+    });
+    commKeywords.innerHTML = h;
+  }
+  commKeywords.classList.toggle('collapsed', !!CM.kwCollapsed);
+  if (commKwCaret) commKwCaret.textContent = CM.kwCollapsed ? '▸' : '▾';
+  if (commKwToggle) commKwToggle.setAttribute('aria-expanded', CM.kwCollapsed ? 'false' : 'true');
+}
+
+/* ---------- community: compose / photo editor ---------- */
+function commComposeSync(){
+  $$('.comm-cat-btn', commCats).forEach(function(b){ b.classList.toggle('sel', b.dataset.cat === CM.cat); });
+  $$('.comm-chip-btn[data-sticker]', commStickerBar).forEach(function(b){ b.classList.toggle('sel', b.dataset.sticker === CM.sticker); });
+  $$('.comm-chip-btn[data-size]', commSizeBar).forEach(function(b){ b.classList.toggle('sel', b.dataset.size === CM.size); });
+  const hasImg = !!(CM.img && CM.imgReady);
+  commEditor.hidden = !hasImg;
+  commPhotoRemove.hidden = !hasImg;
+  commUndo.disabled = !hasImg || CM.ops.length === 0;
+  commReset.disabled = !hasImg || CM.ops.length === 0;
+  if (CM.ops.length > 0) commCanvasHint.innerHTML = '✅ 스티커 ' + CM.ops.length + '개 합성됨 · 이 상태로 저장돼요!<br>(원본 사진 데이터는 올라가지 않아요)';
+  else commCanvasHint.innerHTML = '👆 사진 속 얼굴을 톡 누르면<br>고른 스티커가 콕 붙어요!<br>스티커가 합성된 JPEG(800px 이하)만 올라가서<br>원본 얼굴은 저장되지 않아요.';
+}
+function resetCommComposeFields(){
+  CM.cat = 'chat'; CM.ops = []; CM.sticker = '산타'; CM.size = 'md'; CM.editingId = null; CM.baseImage = null;
+  commReleasePhoto();
+  if (commText) commText.value = '';
+  if (commErr) commErr.textContent = '';
+  rerollCommNick();
+  commComposeSync();
+  if (commSubmit) commSubmit.textContent = '✏️ 올리기';
+  if (commComposeTitle) commComposeTitle.textContent = '✏️ 글쓰기';
+}
+function setCommComposeOpen(open, keepFields){
+  CM.composeOpen = !!open;
+  commCompose.hidden = !CM.composeOpen;
+  if (CM.composeOpen) {
+    if (!keepFields) resetCommComposeFields();
+    setTimeout(function(){ try { commCompose.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }, 60);
+  } else if (!keepFields) { CM.editingId = null; CM.baseImage = null; }
+  if (commWriteBtn) commWriteBtn.textContent = CM.composeOpen ? '✕ 글쓰기 닫기' : '✏️ 글쓰기';
+}
+function toggleCommCompose(){
+  if (CM.composeOpen) { resetCommComposeFields(); setCommComposeOpen(false); }
+  else setCommComposeOpen(true);
+}
+function rerollCommNick(){
+  CM.nick = treeNicknameAt(Date.now(), CM.nick);
+  if (commNickVal) commNickVal.textContent = CM.nick;
+}
+function commReleasePhoto(){
+  if (CM.objUrl) { try { URL.revokeObjectURL(CM.objUrl); } catch (e) {} }
+  CM.objUrl = null; CM.img = null; CM.imgReady = false; CM.ops = []; CM.baseImage = null;
+  try { commCanvas.width = 0; commCanvas.height = 0; } catch (e) {}
+  if (commFile) commFile.value = '';
+  if (commPhotoState) commPhotoState.innerHTML = '사진을 고르면<br>여기서 얼굴을 스티커로 가릴 수 있어요';
+  commComposeSync();
+}
+function renderCommCanvas(){
+  if (!CM.img || !CM.imgReady) return;
+  const c = commCanvas, ctx = c.getContext('2d');
+  if (!ctx) return;
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+  try { ctx.drawImage(CM.img, 0, 0, c.width, c.height); } catch (e) {}
+  CM.ops.forEach(function(op){ drawStickerOn(ctx, op); });
+}
+function loadCommPhotoFile(file){
+  commErr.textContent = '';
+  if (!file) return;
+  if (file.type && !/^image\//.test(file.type)) { commErr.textContent = '사진 파일만 고를 수 있어요.'; return; }
+  if (file.size && file.size > 25 * 1024 * 1024) { commErr.textContent = '사진은 25MB 이하로 골라 주세요.'; return; }
+  commReleasePhoto();
+  let url;
+  try { url = URL.createObjectURL(file); } catch (e) { commErr.textContent = '사진을 열지 못했어요.'; return; }
+  const img = new Image();
+  img.onload = function(){
+    try {
+      const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+      if (!w0 || !h0) throw new Error('size');
+      const sc = Math.min(1, 800 / Math.max(w0, h0));
+      const cw = Math.max(1, Math.round(w0 * sc)), ch = Math.max(1, Math.round(h0 * sc));
+      CM.objUrl = url; CM.img = img; CM.imgReady = true; CM.ops = []; CM.baseImage = null;
+      commCanvas.width = cw; commCanvas.height = ch;
+      commPhotoState.innerHTML = (cw === w0 && ch === h0) ? ('✅ ' + w0 + '×' + h0 + ' 사진이에요<br>스티커 합성 후 JPEG로 저장해요') : ('✅ ' + w0 + '×' + h0 + ' 사진이에요<br>' + cw + '×' + ch + '로 줄여 저장해요');
+      commComposeSync();
+      renderCommCanvas();
+      toast('📷 사진을 불러왔어요! 얼굴을 톡 눌러 스티커로 가려 주세요.');
+    } catch (e) {
+      try { URL.revokeObjectURL(url); } catch (e2) {}
+      CM.objUrl = null; CM.img = null; CM.imgReady = false;
+      commErr.textContent = '사진을 처리하지 못했어요. 다른 사진으로 시도해 주세요.';
+    }
+  };
+  img.onerror = function(){
+    try { URL.revokeObjectURL(url); } catch (e) {}
+    commErr.textContent = '사진을 열지 못했어요. 다른 사진으로 시도해 주세요.';
+  };
+  img.src = url;
+}
+function loadCommPhotoSrc(src){
+  commErr.textContent = '';
+  if (!src) return;
+  commReleasePhoto();
+  const img = new Image();
+  img.onload = function(){
+    try {
+      const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+      if (!w0 || !h0) throw new Error('size');
+      const sc = Math.min(1, 800 / Math.max(w0, h0));
+      const cw = Math.max(1, Math.round(w0 * sc)), ch = Math.max(1, Math.round(h0 * sc));
+      CM.img = img; CM.imgReady = true; CM.ops = []; CM.baseImage = src;
+      commCanvas.width = cw; commCanvas.height = ch;
+      commPhotoState.innerHTML = '✅ 기존 사진을 불러왔어요<br>얼굴을 톡 눌러 스티커를 더하거나<br>✖ 사진 빼기로 지울 수 있어요';
+      commComposeSync();
+      renderCommCanvas();
+    } catch (e) {
+      CM.img = null; CM.imgReady = false;
+      commErr.textContent = '기존 사진을 불러오지 못했어요. 사진을 빼거나 새로 골라 주세요.';
+    }
+  };
+  img.onerror = function(){ commErr.textContent = '기존 사진을 불러오지 못했어요. 사진을 빼거나 새로 골라 주세요.'; };
+  img.src = src;
+}
+function placeCommSticker(e){
+  if (!CM.img || !CM.imgReady) return;
+  const rect = commCanvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const cx = (e.clientX - rect.left) / rect.width * commCanvas.width;
+  const cy = (e.clientY - rect.top) / rect.height * commCanvas.height;
+  if (cx < 0 || cy < 0 || cx > commCanvas.width || cy > commCanvas.height) return;
+  CM.ops.push({ x: Math.round(cx), y: Math.round(cy), type: CM.sticker, size: CM.size });
+  renderCommCanvas(); commComposeSync();
+}
+function commImagePayload(){
+  if (!(CM.img && CM.imgReady)) return null;
+  if (CM.baseImage && CM.ops.length === 0) return CM.baseImage;
+  let image = null;
+  try { image = commCanvas.toDataURL('image/jpeg', 0.72); } catch (e) { throw new Error('사진을 저장하지 못했어요. 다른 사진으로 시도해 주세요.'); }
+  if (!/^data:image\/jpeg;base64,/.test(image)) throw new Error('사진을 JPEG로 만들지 못했어요.');
+  return image;
+}
+async function submitCommPost(){
+  if (CM.submitting) return;
+  commErr.textContent = '';
+  const text = commText.value.trim();
+  if (!text && !(CM.img && CM.imgReady)) { commErr.textContent = '내용이나 사진 중 하나는 꼭 넣어 주세요!'; shake(commCompose); return; }
+  if (text.length > 500) { commErr.textContent = '글은 500자까지 쓸 수 있어요.'; return; }
+  let image = null;
+  try { image = commImagePayload(); } catch (e) { commErr.textContent = e.message; return; }
+  const nick = CM.nick || treeNicknameAt(Date.now(), '');
+  const editingId = CM.editingId;
+  CM.submitting = true; commSubmit.disabled = true; commSubmit.textContent = '⏳ 올리는 중…';
+  try {
+    if (editingId) {
+      const row = await getPostRow(editingId);
+      if (!row) throw new Error('글을 찾을 수 없어요. 새로고침해 주세요.');
+      const d = commNormData(row.data);
+      d.kind = 'community'; d.cat = CM.cat; d.text = text; d.image = image;
+      const saved = await sb('manitto_posts?id=eq.' + enc(editingId), { method: 'PATCH', body: { data: d } });
+      const updated = Array.isArray(saved) ? saved[0] : null;
+      if (updated) setCommLocalPost(editingId, updated);
+      CM.editingId = null; CM.baseImage = null;
+      CM.loadedSig = commPostsSig(CM.posts);
+      resetCommComposeFields();
+      setCommComposeOpen(false);
+      renderCommAll();
+      toast('✏️ 글을 수정했어요!');
+    } else {
+      const tok = treeRandId();
+      const row = {
+        room_code: CM.code,
+        nickname: nick,
+        data: {
+          kind: 'community', cat: CM.cat, text: text, image: image,
+          reactions: { '❤️': 0, '😂': 0, '👏': 0, '🎉': 0 },
+          comments: [], author_token: tok
+        }
+      };
+      const saved = await sb('manitto_posts', { method: 'POST', body: row });
+      const created = Array.isArray(saved) ? saved[0] : saved;
+      treeSaveToken(tok);
+      if (created && created.id !== undefined) CM.posts.unshift(created);
+      CM.loadedSig = commPostsSig(CM.posts);
+      resetCommComposeFields();
+      setCommComposeOpen(false);
+      renderCommAll();
+      toast('💬 익명 커뮤니티에 톡을 올렸어요! (' + nick + ')');
+      if (created && created.id !== undefined) {
+        const card = document.getElementById('comm-post-' + created.id);
+        if (card) { try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+      }
+    }
+  } catch (e) {
+    commErr.textContent = e.message || (editingId ? '수정하지 못했어요. 다시 시도해 주세요.' : '글을 올리지 못했어요. 다시 시도해 주세요.');
+  } finally {
+    CM.submitting = false; commSubmit.disabled = false;
+    commSubmit.textContent = CM.editingId ? '✅ 수정 저장' : '✏️ 올리기';
+  }
+}
+function startCommEdit(id){
+  const p = CM.posts.find(function(x){ return String(x.id) === String(id); });
+  if (!p) return;
+  const d = commNormData(p.data);
+  if (!(d.author_token && treeTokens().indexOf(d.author_token) >= 0)) { toast('본인 글만 수정할 수 있어요.'); return; }
+  setCommComposeOpen(true);
+  CM.editingId = String(id);
+  CM.cat = d.cat; CM.ops = []; CM.sticker = '산타'; CM.size = 'md';
+  commText.value = d.text || '';
+  commComposeSync();
+  commSubmit.textContent = '✅ 수정 저장';
+  commComposeTitle.textContent = '✏️ 글 수정';
+  if (d.image) loadCommPhotoSrc(d.image); else commReleasePhoto();
+  setTimeout(function(){ try { commCompose.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 80);
+}
+async function deleteCommPost(id){
+  const p = CM.posts.find(function(x){ return String(x.id) === String(id); });
+  if (!p) return;
+  const d = commNormData(p.data);
+  if (!(d.author_token && treeTokens().indexOf(d.author_token) >= 0)) { toast('본인 글만 삭제할 수 있어요.'); return; }
+  const ok = await confirmModal('🗑️ 삭제', '이 글을 삭제할까요?', '삭제한 글과 사진, 댓글은<br>되돌릴 수 없어요.', '삭제', '취소');
+  if (!ok) return;
+  try {
+    await sb('manitto_posts?id=eq.' + enc(id), { method: 'DELETE' });
+    CM.posts = CM.posts.filter(function(x){ return String(x.id) !== String(id); });
+    if (CM.editingId === String(id)) { resetCommComposeFields(); setCommComposeOpen(false); }
+    treeRemoveToken(d.author_token);
+    CM.loadedSig = commPostsSig(CM.posts);
+    renderCommAll();
+    toast('🗑️ 글을 삭제했어요.');
+  } catch (e) { toast(e.message || '삭제하지 못했어요. 다시 시도해 주세요.'); }
+}
+
+/* ---------- community: reactions & comments ---------- */
+async function mutateCommPost(id, fn){
+  const row = await getPostRow(id);
+  if (!row) throw new Error('글을 찾을 수 없어요. 새로고침해 주세요.');
+  let d = commNormData(row.data);
+  const out = fn(d);
+  if (out === false) return row;
+  if (out) d = out;
+  const saved = await sb('manitto_posts?id=eq.' + enc(id), { method: 'PATCH', body: { data: d } });
+  const updated = Array.isArray(saved) ? saved[0] : null;
+  if (updated) setCommLocalData(id, updated.data || d);
+  return updated || row;
+}
+async function toggleCommReaction(id, emoji){
+  const p = CM.posts.find(function(x){ return String(x.id) === String(id); });
+  if (!p) return;
+  const key = String(id);
+  const mine = treeMyReactions();
+  const on = !(mine[key] && mine[key][emoji]);
+  mine[key] = mine[key] || {};
+  if (on) mine[key][emoji] = 1; else delete mine[key][emoji];
+  treeSaveMyReactions(mine);
+  const cur = commNormData(p.data);
+  const prevReactions = Object.assign({}, cur.reactions);
+  cur.reactions[emoji] = Math.max(0, cur.reactions[emoji] + (on ? 1 : -1));
+  setCommLocalData(id, cur);
+  renderCommBest(); renderCommFeed();
+  try {
+    const updated = await mutateCommPost(id, function(d){
+      d.reactions[emoji] = Math.max(0, (d.reactions[emoji] || 0) + (on ? 1 : -1));
+      return d;
+    });
+    if (updated) CM.loadedSig = commPostsSig(CM.posts);
+    renderCommBest(); renderCommFeed(); renderCommKeywords();
+  } catch (e) {
+    const m2 = treeMyReactions();
+    if (m2[key]) { if (on) delete m2[key][emoji]; else m2[key][emoji] = 1; treeSaveMyReactions(m2); }
+    const back = commNormData(p.data); back.reactions = prevReactions;
+    setCommLocalData(id, back);
+    renderCommBest(); renderCommFeed();
+    toast(e.message || '리액션을 저장하지 못했어요.');
+  }
+}
+async function sendCommComment(id){
+  const input = commFeed.querySelector('.cm-comment-input[data-cm-comment-id="' + id + '"]');
+  const text = (input ? input.value : (CM.drafts[String(id)] || '')).trim();
   if (!text) { toast('댓글 내용을 적어 주세요.'); if (input) { try { input.focus(); } catch (e) {} } return; }
   if (text.length > 200) { toast('댓글은 200자까지 쓸 수 있어요.'); return; }
-  const btn = treeFeed.querySelector('.tc-comment-send[data-comment-id="' + id + '"]');
+  const btn = commFeed.querySelector('.cm-comment-send[data-cm-comment-id="' + id + '"]');
   if (btn) { btn.disabled = true; btn.textContent = '…'; }
   try {
-    const comment = { id: treeRandId(), nickname: treeNicknameAt(Date.now(), ''), text: text, is_author: false, created_at: new Date().toISOString() };
+    const ctok = treeRandId();
+    const comment = { id: treeRandId(), nickname: treeNicknameAt(Date.now(), ''), text: text, is_author: false, created_at: new Date().toISOString(), comment_token: ctok };
     let becameAuthor = false;
-    const updated = await mutateTreePost(id, function(d){
+    const updated = await mutateCommPost(id, function(d){
       if (d.author_token && treeTokens().indexOf(d.author_token) >= 0) { comment.is_author = true; becameAuthor = true; }
       d.comments = d.comments.concat([comment]);
       return d;
     });
-    delete TR.drafts[String(id)];
-    if (updated) TR.loadedSig = treePostsSig(TR.posts);
-    renderTreeFilters(); renderTreeFeed();
+    commentSaveToken(ctok);
+    delete CM.drafts[String(id)];
+    if (updated) CM.loadedSig = commPostsSig(CM.posts);
+    renderCommFilters(); renderCommBest(); renderCommFeed(); renderCommKeywords();
     toast(becameAuthor ? '💬 (글쓴이) 배지가 붙은 댓글을 달았어요!' : '💬 댓글을 달았어요! (' + comment.nickname + ')');
   } catch (e) {
     toast(e.message || '댓글을 달지 못했어요. 다시 시도해 주세요.');
-    if (btn) { btn.disabled = false; btn.textContent = '💬'; }
+    if (btn) { btn.disabled = false; btn.textContent = '💬 댓글'; }
   }
 }
+function editCommComment(postId, commentId){
+  const p = CM.posts.find(function(x){ return String(x.id) === String(postId); });
+  if (!p) return;
+  const d = commNormData(p.data);
+  const c = d.comments.find(function(x){ return String(x.id) === String(commentId); });
+  if (!c) return;
+  const ctoks = commentTokens();
+  if (!(c.comment_token && ctoks.indexOf(c.comment_token) >= 0)) { toast('본인 댓글만 수정할 수 있어요.'); return; }
+  openModal({
+    tag: '✏️ 댓글 수정',
+    title: '댓글을 수정할까요?',
+    msg: '수정한 내용은 바로 반영돼요.',
+    input: { type: 'text', value: c.text, placeholder: '댓글 내용', maxlength: 200 },
+    ok: '저장', cancel: '취소',
+    onOk: async function(val){
+      const text = String(val || '').trim();
+      if (!text) throw new Error('댓글 내용을 적어 주세요.');
+      if (text.length > 200) throw new Error('댓글은 200자까지 쓸 수 있어요.');
+      await mutateCommPost(postId, function(dd){
+        const cc = dd.comments.find(function(x){ return String(x.id) === String(commentId); });
+        if (!cc) throw new Error('댓글을 찾을 수 없어요. 새로고침해 주세요.');
+        cc.text = text;
+        return dd;
+      });
+      CM.loadedSig = commPostsSig(CM.posts);
+      renderCommFilters(); renderCommBest(); renderCommFeed(); renderCommKeywords();
+      toast('✏️ 댓글을 수정했어요!');
+    }
+  });
+}
+async function deleteCommComment(postId, commentId){
+  const p = CM.posts.find(function(x){ return String(x.id) === String(postId); });
+  if (!p) return;
+  const d = commNormData(p.data);
+  const c = d.comments.find(function(x){ return String(x.id) === String(commentId); });
+  if (!c) return;
+  const ctoks = commentTokens();
+  if (!(c.comment_token && ctoks.indexOf(c.comment_token) >= 0)) { toast('본인 댓글만 삭제할 수 있어요.'); return; }
+  const ok = await confirmModal('🗑️ 댓글 삭제', '이 댓글을 삭제할까요?', '삭제한 댓글은<br>되돌릴 수 없어요.', '삭제', '취소');
+  if (!ok) return;
+  try {
+    await mutateCommPost(postId, function(dd){
+      dd.comments = dd.comments.filter(function(x){ return String(x.id) !== String(commentId); });
+      return dd;
+    });
+    commentRemoveToken(c.comment_token);
+    CM.loadedSig = commPostsSig(CM.posts);
+    renderCommFilters(); renderCommBest(); renderCommFeed(); renderCommKeywords();
+    toast('🗑️ 댓글을 삭제했어요.');
+  } catch (e) { toast(e.message || '댓글을 삭제하지 못했어요. 다시 시도해 주세요.'); }
+}
 
-/* ---------- tree events ---------- */
+/* =====================================================================
+   8.6 events : tree · community · shared gate
+   ===================================================================== */
 if (treePanel) {
   el('btnTree').addEventListener('click', openTree);
+  el('btnCommunity').addEventListener('click', openCommunity);
   treeClose.addEventListener('click', closeTree);
-  treePanel.addEventListener('click', function(e){ if (e.target === treePanel) closeTree(); });
-  treeGateBtn.addEventListener('click', treeGateSubmit);
-  [treeGateCode, treeGatePin].forEach(function(inp){
-    inp.addEventListener('input', function(){ inp.value = inp.value.replace(/\D/g, '').slice(0, 4); if (treeGateErr.textContent) treeGateErr.textContent = ''; });
-    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); treeGateSubmit(); } });
+  treeToComm.addEventListener('click', function(){ closeTree(); openCommunity(); });
+  treeMain.addEventListener('click', function(e){
+    const eb = e.target.closest ? e.target.closest('[data-tree-edit-id]') : null;
+    if (eb) { startTreeEdit(eb.dataset.treeEditId); return; }
+    const db = e.target.closest ? e.target.closest('[data-tree-del-id]') : null;
+    if (db) { deleteTreePost(db.dataset.treeDelId); return; }
   });
   treeMeta.addEventListener('click', function(e){
     const b = e.target.closest ? e.target.closest('#treeRefreshBtn') : null;
@@ -4922,8 +6358,8 @@ if (treePanel) {
     const b = e.target.closest ? e.target.closest('.tree-orn') : null;
     if (b && b.dataset.ornId) focusTreePost(b.dataset.ornId);
   });
-  treeWriteToggle.addEventListener('click', function(){ setComposeOpen(!TR.composeOpen); });
-  treeCancel.addEventListener('click', function(){ setComposeOpen(false); });
+  treeWriteToggle.addEventListener('click', toggleTreeCompose);
+  treeCancel.addEventListener('click', function(){ resetTreeComposeFields(); setTreeComposeOpen(false); });
   treeTags.addEventListener('click', function(e){
     const b = e.target.closest ? e.target.closest('.tree-tagbtn') : null;
     if (!b) return;
@@ -4945,29 +6381,124 @@ if (treePanel) {
   treeUndo.addEventListener('click', function(){ if (TR.ops.length) { TR.ops.pop(); renderTreeCanvas(); treeComposeSync(); } });
   treeReset.addEventListener('click', function(){ TR.ops = []; renderTreeCanvas(); treeComposeSync(); });
   treeCanvas.addEventListener('click', placeTreeSticker);
-  treeNickReroll.addEventListener('click', function(){ rerollNick(); });
+  treeNickReroll.addEventListener('click', function(){ rerollTreeNick(); });
   treeSubmit.addEventListener('click', submitTreePost);
-  treeFeed.addEventListener('input', function(e){
-    const inp = e.target.closest ? e.target.closest('.tc-comment-input') : null;
-    if (inp && inp.dataset.commentId) TR.drafts[String(inp.dataset.commentId)] = inp.value;
-  });
   treeFeed.addEventListener('click', function(e){
     const rb = e.target.closest ? e.target.closest('.tc-react') : null;
     if (rb && rb.dataset.reactId) { toggleTreeReaction(rb.dataset.reactId, rb.dataset.emoji); return; }
-    const sb2 = e.target.closest ? e.target.closest('.tc-comment-send') : null;
-    if (sb2 && sb2.dataset.commentId) { sendTreeComment(sb2.dataset.commentId); return; }
-  });
-  treeFeed.addEventListener('keydown', function(e){
-    if (e.key !== 'Enter') return;
-    const inp = e.target.closest ? e.target.closest('.tc-comment-input') : null;
-    if (!inp || !inp.dataset.commentId) return;
-    e.preventDefault();
-    sendTreeComment(inp.dataset.commentId);
-  });
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && TR.open && modal.hidden && regSheet.hidden && hostPanel.hidden) closeTree();
   });
 }
+
+if (commPanel) {
+  commBack.addEventListener('click', closeCommunity);
+  commToTree.addEventListener('click', function(){ closeCommunity(); openTree(); });
+  commWriteBtn.addEventListener('click', toggleCommCompose);
+  commComposeClose.addEventListener('click', function(){ resetCommComposeFields(); setCommComposeOpen(false); });
+  commCancel.addEventListener('click', function(){ resetCommComposeFields(); setCommComposeOpen(false); });
+  commCats.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.comm-cat-btn') : null;
+    if (!b) return;
+    CM.cat = b.dataset.cat || 'chat'; commComposeSync();
+  });
+  commPickBtn.addEventListener('click', function(){ commFile.click(); });
+  commFile.addEventListener('change', function(){ const f = commFile.files && commFile.files[0]; if (f) loadCommPhotoFile(f); });
+  commPhotoRemove.addEventListener('click', function(){ commReleasePhoto(); });
+  commStickerBar.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.comm-chip-btn[data-sticker]') : null;
+    if (!b) return;
+    CM.sticker = b.dataset.sticker || '산타'; commComposeSync();
+  });
+  commSizeBar.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.comm-chip-btn[data-size]') : null;
+    if (!b) return;
+    CM.size = b.dataset.size || 'md'; commComposeSync();
+  });
+  commUndo.addEventListener('click', function(){ if (CM.ops.length) { CM.ops.pop(); renderCommCanvas(); commComposeSync(); } });
+  commReset.addEventListener('click', function(){ CM.ops = []; renderCommCanvas(); commComposeSync(); });
+  commCanvas.addEventListener('click', placeCommSticker);
+  commNickReroll.addEventListener('click', function(){ rerollCommNick(); });
+  commSubmit.addEventListener('click', submitCommPost);
+
+  [commSearchTop, commSearchMain].forEach(function(inp){
+    if (!inp) return;
+    inp.addEventListener('input', function(){ CM.search = inp.value; syncCommSearchUI(); renderCommBest(); renderCommFeed(); renderCommStatus(); });
+  });
+  [[commSearchTopClear, commSearchTop], [commSearchMainClear, commSearchMain]].forEach(function(pair){
+    if (!pair[0]) return;
+    pair[0].addEventListener('click', function(){
+      CM.search = ''; syncCommSearchUI(); renderCommBest(); renderCommFeed(); renderCommStatus();
+      if (pair[1]) { try { pair[1].focus(); } catch (e) {} }
+    });
+  });
+  commFilters.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.comm-filter') : null;
+    if (!b) return;
+    CM.filter = b.dataset.commFilter || 'all';
+    renderCommFilters(); renderCommBest(); renderCommFeed(); renderCommKeywords(); renderCommStatus();
+  });
+  commBest.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.cb-row') : null;
+    if (b && b.dataset.bestId) commFocusPost(b.dataset.bestId);
+  });
+  commKeywords.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.kw-row') : null;
+    if (!b || !b.dataset.kw) return;
+    const kw = b.dataset.kw;
+    if (CM.filter !== 'all') { CM.filter = 'all'; renderCommFilters(); renderCommKeywords(); }
+    setCommSearch(kw);
+    try { commStatus.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
+  });
+  commKwToggle.addEventListener('click', function(){
+    CM.kwCollapsed = !CM.kwCollapsed;
+    CM.kwUserToggled = true;
+    commKeywords.classList.toggle('collapsed', !!CM.kwCollapsed);
+    commKwCaret.textContent = CM.kwCollapsed ? '▸' : '▾';
+    commKwToggle.setAttribute('aria-expanded', CM.kwCollapsed ? 'false' : 'true');
+  });
+  commFeed.addEventListener('input', function(e){
+    const inp = e.target.closest ? e.target.closest('.cm-comment-input') : null;
+    if (inp && inp.dataset.cmCommentId) CM.drafts[String(inp.dataset.cmCommentId)] = inp.value;
+  });
+  commFeed.addEventListener('click', function(e){
+    if (!e.target.closest) return;
+    const rb = e.target.closest('.cm-react');
+    if (rb && rb.dataset.cmReactId) { toggleCommReaction(rb.dataset.cmReactId, rb.dataset.emoji); return; }
+    const sb = e.target.closest('.cm-comment-send');
+    if (sb && sb.dataset.cmCommentId) { sendCommComment(sb.dataset.cmCommentId); return; }
+    const eb = e.target.closest('.cm-edit-btn');
+    if (eb && eb.dataset.cmEditId) { startCommEdit(eb.dataset.cmEditId); return; }
+    const db = e.target.closest('.cm-del-btn');
+    if (db && db.dataset.cmDelId) { deleteCommPost(db.dataset.cmDelId); return; }
+    const ce = e.target.closest('.cm-c-edit');
+    if (ce && ce.dataset.cmCeditPost && ce.dataset.cmCeditId) { editCommComment(ce.dataset.cmCeditPost, ce.dataset.cmCeditId); return; }
+    const cd = e.target.closest('.cm-c-del');
+    if (cd && cd.dataset.cmCdelPost && cd.dataset.cmCdelId) { deleteCommComment(cd.dataset.cmCdelPost, cd.dataset.cmCdelId); return; }
+  });
+  commFeed.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter') return;
+    const inp = e.target.closest ? e.target.closest('.cm-comment-input') : null;
+    if (!inp || !inp.dataset.cmCommentId) return;
+    e.preventDefault();
+    sendCommComment(inp.dataset.cmCommentId);
+  });
+}
+
+/* shared gate events */
+if (viewGate) {
+  gateBtn.addEventListener('click', viewGateSubmit);
+  gateBack.addEventListener('click', gateClose);
+  [gateCode, gatePin].forEach(function(inp){
+    inp.addEventListener('input', function(){ inp.value = inp.value.replace(/\D/g, '').slice(0, 4); if (gateErr.textContent) gateErr.textContent = ''; });
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); viewGateSubmit(); } });
+  });
+}
+document.addEventListener('keydown', function(e){
+  if (e.key !== 'Escape') return;
+  if (!viewGate.hidden) { gateClose(); return; }
+  if (!modal.hidden || !regSheet.hidden || !hostPanel.hidden) return;
+  if (TR.open) closeTree();
+  if (CM.open) closeCommunity();
+});
 
 /* =====================================================================
    10. events
@@ -5123,7 +6654,7 @@ document.addEventListener('keydown', function(e){
   }
 });
 
-window.addEventListener('resize', function(){ onResize(false); });
+window.addEventListener('resize', function(){ onResize(false); syncTopbarHeight(); });
 window.addEventListener('orientationchange', function(){ setTimeout(function(){ onResize(false); }, 250); });
 
 // optional physical shake (Android; iOS needs permission so tap/button is primary)
@@ -5145,6 +6676,7 @@ window.addEventListener('orientationchange', function(){ setTimeout(function(){ 
    ===================================================================== */
 function boot(){
   SFX.syncBtn();
+  syncTopbarHeight();
   const bs = el('btnSound');
   if (bs) bs.onclick = function(){ SFX.toggle(); };
   const bp = el('btnPrev'); if (bp) bp.onclick = introPrev;
@@ -5189,7 +6721,9 @@ function boot(){
       paused: false,
       setComic: function(t){ S.comicT = t; S.comicBeat = -1; },
       setAnim: function(t){ S.animT = t; },
-      tree: { open: openTree, close: closeTree, state: TR, submitGate: treeGateSubmit, load: loadTreePosts, submitPost: submitTreePost, toggleReaction: toggleTreeReaction, sendComment: sendTreeComment, nicknameAt: treeNicknameAt, themeAt: treeThemeAt, focusPost: focusTreePost }
+      tree: { open: openTree, close: closeTree, state: TR, submitGate: viewGateSubmit, gateOpen: gateOpen, load: loadTreePosts, submitPost: submitTreePost, toggleReaction: toggleTreeReaction, editPost: startTreeEdit, deletePost: deleteTreePost, nicknameAt: treeNicknameAt, themeAt: treeThemeAt, focusPost: focusTreePost },
+      community: { open: openCommunity, close: closeCommunity, state: CM, load: loadCommPosts, submitPost: submitCommPost, toggleReaction: toggleCommReaction, sendComment: sendCommComment, editComment: editCommComment, deleteComment: deleteCommComment, editPost: startCommEdit, deletePost: deleteCommPost, search: setCommSearch, keywords: computeCommKeywords, nicknameAt: treeNicknameAt, themeAt: treeThemeAt, focusPost: commFocusPost },
+      gate: { open: gateOpen, close: gateClose, submit: viewGateSubmit, state: gateState }
     };
   }
 }
