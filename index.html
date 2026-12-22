@@ -210,11 +210,27 @@ img{max-width:100%;}
 .result-name{font-family:var(--font-display);font-weight:400;font-size:46px;line-height:1.12;color:var(--crimson);margin:4px 0 6px;word-break:keep-all;
   text-shadow:0 3px 0 rgba(246,196,83,.55);}
 .secret-note{font-size:13.5px;font-weight:700;color:#7a5a1e;background:#fff1cf;border-radius:12px;padding:7px 10px;line-height:1.45;word-break:keep-all;}
-.missions{margin:12px 0 12px;display:flex;flex-direction:column;gap:7px;text-align:left;}
+.missions{margin:12px 0 10px;display:flex;flex-direction:column;gap:7px;text-align:left;}
 .mission{display:flex;gap:10px;align-items:center;background:var(--cream-3);border:1.5px solid #ecd6a8;border-radius:14px;padding:9px 11px;
-  font-size:14.5px;line-height:1.42;color:#33281a;word-break:keep-all;font-weight:600;}
+  font-size:14.5px;line-height:1.42;color:#33281a;word-break:keep-all;font-weight:600;width:100%;text-align:left;font-family:inherit;}
 .mission b{color:#8a1a2c;}
 .m-ico{font-size:21px;flex:0 0 auto;}
+.mission.checkable{cursor:pointer;transition:background .15s,border-color .15s,transform .1s;-webkit-user-select:none;user-select:none;}
+.mission.checkable:active{transform:scale(.98);}
+.m-chk{width:22px;height:22px;border-radius:7px;border:2px solid #d4b06a;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex:0 0 auto;color:#fff;}
+.mission.done{background:#e6f9ed;border-color:#44b86a;color:#145c32;}
+.mission.done .m-chk{background:#22a055;border-color:#1b8244;}
+.mission.done .m-txt{text-decoration:line-through;opacity:.8;}
+.mission-allclear{margin:2px 0 6px;padding:9px 12px;border-radius:14px;background:linear-gradient(135deg,#fff3c4,#ffe184);border:2px solid #e6a825;color:#7a3e00;font-weight:800;font-size:14px;text-align:center;box-shadow:0 4px 12px rgba(230,168,37,.2);}
+.team-missions{margin:6px 0 12px;padding:10px 11px;border-radius:15px;background:var(--cream-3);border:1.5px solid #ecd6a8;text-align:left;}
+.tm-head{font-size:13px;font-weight:800;color:#4a3c22;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;}
+.tm-sub{font-size:11.5px;font-weight:600;color:#8a7753;}
+.tm-grid{display:flex;flex-wrap:wrap;gap:6px;}
+.tm-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#fff;border:1.5px solid #e6d1a3;color:#4a3c22;}
+.tm-chip.me{border-color:#b3182f;color:#b3182f;}
+.tm-chip.all{background:#e6f9ed;border-color:#44b86a;color:#145c32;}
+.lr-badge.badge-mis{background:#e6f9ed;color:#145c32;border:1px solid #8bd9a4;}
+.mc-badge.mis{background:#e6f9ed;color:#145c32;}
 #resFoot{margin-top:9px;}
 
 /* ---------- guess result / certificate ---------- */
@@ -688,6 +704,7 @@ input.text-input[readonly]{background:#f6ecd8;color:#6c5c3c;}
       <div class="result-name" id="resName"></div>
       <p class="secret-note" id="secretNote">🤫 비밀이에요! 공개 전까지 아무에게도 알려주지 않기!</p>
       <div class="missions" id="missions"></div>
+      <div class="team-missions" id="teamMissions" hidden></div>
       <button id="btnToGuess" class="btn primary wide" type="button" data-act="guess">🕵️ 나를 챙겨준 마니또 추리하러 가기 ▶</button>
       <p class="tiny" id="resFoot">결과는 이 방에 저장돼요 · 다시 열면 바로 볼 수 있어요</p>
       <div class="row">
@@ -1193,8 +1210,9 @@ const api = {
   addPeople: rows => sb('manitto_participants', { method: 'POST', body: rows }),
   updatePerson: (id, patch) => sb('manitto_participants?id=eq.' + enc(id), { method: 'PATCH', body: patch }).then(r => r[0]),
   deletePerson: id => sb('manitto_participants?id=eq.' + enc(id), { method: 'DELETE' }).then(r => r),
-  resetPeople: code => sb('manitto_participants?room_code=eq.' + enc(code), { method: 'PATCH', body: { target_name: null, drawn: false, guess_name: null, guess_correct: null } }),
-  guessOnce: (id, name, correct) => sb('manitto_participants?id=eq.' + enc(id) + '&guess_name=is.null', { method: 'PATCH', body: { guess_name: name, guess_correct: correct } })
+  resetPeople: code => sb('manitto_participants?room_code=eq.' + enc(code), { method: 'PATCH', body: { target_name: null, drawn: false, guess_name: null, guess_correct: null, mission_done: [] } }),
+  guessOnce: (id, name, correct) => sb('manitto_participants?id=eq.' + enc(id) + '&guess_name=is.null', { method: 'PATCH', body: { guess_name: name, guess_correct: correct } }),
+  saveMissions: (id, arr) => sb('manitto_participants?id=eq.' + enc(id), { method: 'PATCH', body: { mission_done: arr } }).then(r => r[0])
 };
 
 function randInt(n){
@@ -1266,7 +1284,7 @@ const introTap = el('introTap'), introDots = el('introDots'), introBubble = el('
 const entryNames = el('entryNames'), pinPanel = el('pinPanel'), pinWho = el('pinWho'), pinHeadRest = el('pinHeadRest'), pinInput = el('pinInput'), pinErr = el('pinErr'), btnPinBack = el('btnPinBack'), btnEnter = el('btnEnter'), entrySheet = el('entrySheet'), entryRoomChip = el('entryRoomChip'), entryRevealBackRow = el('entryRevealBackRow'), btnEntryRevealBack = el('btnEntryRevealBack');
 /* draw / result / guess */
 const urnTap = el('urnTap'), urnHint = el('urnHint'), btnShake = el('btnShake'), drawSub = el('drawSub');
-const resSheet = el('resSheet'), resMe = el('resMe'), resName = el('resName'), secretNote = el('secretNote'), missionsEl = el('missions'), btnToGuess = el('btnToGuess'), resFoot = el('resFoot'), btnResultSwitch = el('btnResultSwitch');
+const resSheet = el('resSheet'), resMe = el('resMe'), resName = el('resName'), secretNote = el('secretNote'), missionsEl = el('missions'), teamMissionsEl = el('teamMissions'), btnToGuess = el('btnToGuess'), resFoot = el('resFoot'), btnResultSwitch = el('btnResultSwitch');
 const guessNames = el('guessNames'), btnGuess = el('btnGuess'), guessDeadline = el('guessDeadline'), guessSheet = el('guessSheet');
 const certSheet = el('certSheet'), grTag = el('grTag'), grTitle = el('grTitle'), grSay = el('grSay'), certImg = el('certImg'), certSave = el('certSave'), btnGrNext = el('btnGrNext'), wrongCard = el('wrongCard'), certArea = el('certArea');
 /* reveal */
@@ -2197,15 +2215,84 @@ function finishDraw(){
 }
 
 /* ---------- result ---------- */
+function getMissionItems(){
+  return String((S.room && S.room.mission_text) || '').split(/\s*(?:\+|·|\n)\s*/).map(s => s.trim()).filter(Boolean).slice(0, 5);
+}
+function getDoneArr(p, len){
+  const raw = Array.isArray(p && p.mission_done) ? p.mission_done : null;
+  let lsArr = null;
+  if (!raw && S.room && p && p.id) {
+    try { const s = LS.get('mis_' + S.room.code + '_' + p.id); if (s) lsArr = JSON.parse(s); } catch (e) {}
+  }
+  const src = raw || (Array.isArray(lsArr) ? lsArr : []);
+  const out = [];
+  for (let i = 0; i < len; i++) out.push(!!src[i]);
+  return out;
+}
 function renderMissions(){
-  const parts = String((S.room && S.room.mission_text) || '').split(/\s*(?:\+|·|\n)\s*/).map(s => s.trim()).filter(Boolean);
-  const icons = ['🎁', '💌', '🌟', '✨'];
+  const parts = getMissionItems();
+  const icons = ['🎁', '💌', '📸', '🌟', '✨'];
+  const done = S.me ? getDoneArr(S.me, parts.length) : parts.map(() => false);
   let html = '';
-  parts.slice(0, 3).forEach(function(t, i){
-    html += '<div class="mission"><span class="m-ico">' + (icons[i] || '✨') + '</span><div>' + esc(t) + '</div></div>';
-  });
+  if (parts.length) {
+    html += '<div style="font-size:12.5px;font-weight:800;color:#7a5a1e;margin:0 2px 2px">✅ 미션 체크리스트 (눌러서 완료 체크!)</div>';
+    parts.forEach(function(t, i){
+      const isDone = !!done[i];
+      html += '<button type="button" class="mission checkable' + (isDone ? ' done' : '') + '" data-midx="' + i + '">' +
+        '<span class="m-chk">' + (isDone ? '✓' : '') + '</span>' +
+        '<span class="m-ico">' + (icons[i] || '✨') + '</span>' +
+        '<span class="m-txt">' + esc(t) + '</span>' +
+      '</button>';
+    });
+    const doneCnt = done.filter(Boolean).length;
+    if (doneCnt === parts.length) {
+      html += '<div class="mission-allclear">🎅 미션 올클리어! 산타가 박수쳐요! ✨</div>';
+    }
+  }
   html += '<div class="mission"><span class="m-ico">📣</span><div><b>' + esc(fmtKstShort(S.room.reveal_at)) + '</b> 정체 공개!</div></div>';
   missionsEl.innerHTML = html;
+  missionsEl.querySelectorAll('.mission.checkable').forEach(function(btn){
+    btn.addEventListener('click', function(){ toggleMission(Number(btn.dataset.midx)); });
+  });
+  renderTeamMissions();
+}
+function renderTeamMissions(){
+  const parts = getMissionItems();
+  if (!parts.length || !S.people.length) { teamMissionsEl.hidden = true; return; }
+  teamMissionsEl.hidden = false;
+  const total = parts.length;
+  let allClearCnt = 0;
+  let chips = '';
+  S.people.forEach(function(p){
+    const arr = getDoneArr(p, total);
+    const cnt = arr.filter(Boolean).length;
+    const isAll = cnt >= total;
+    if (isAll) allClearCnt++;
+    const isMe = S.me && p.id === S.me.id;
+    chips += '<span class="tm-chip' + (isAll ? ' all' : '') + (isMe ? ' me' : '') + '">' +
+      (isAll ? '🏅' : '🎯') + ' ' + esc(p.name) + ' <b>' + cnt + '/' + total + '</b>' +
+    '</span>';
+  });
+  teamMissionsEl.innerHTML =
+    '<div class="tm-head"><span>🎯 우리 방 미션 현황</span><span class="tm-sub">올클리어 ' + allClearCnt + '/' + S.people.length + '명</span></div>' +
+    '<div class="tm-grid">' + chips + '</div>';
+}
+async function toggleMission(idx){
+  if (!S.me || !S.room) return;
+  const parts = getMissionItems();
+  if (idx < 0 || idx >= parts.length) return;
+  const arr = getDoneArr(S.me, parts.length);
+  const wasAll = arr.every(Boolean);
+  arr[idx] = !arr[idx];
+  const isAll = arr.every(Boolean);
+  S.me.mission_done = arr;
+  LS.set('mis_' + S.room.code + '_' + S.me.id, JSON.stringify(arr));
+  if (isAll && !wasAll) SFX.playTada(); else SFX.playClick();
+  renderMissions();
+  S.mutSeq++;
+  try {
+    await api.saveMissions(S.me.id, arr);
+  } catch (e) { /* 일시 오류 시 다음 체크/새로고침에서 재동기화 */ }
 }
 function goResult(){
   if (!S.room) { goHome(); return; }
@@ -2391,9 +2478,13 @@ function buildReveal(){
     b.type = 'button'; b.className = 'mcard' + (S.flipped[p.id] ? ' flipped' : ''); b.dataset.id = p.id;
     b.setAttribute('aria-label', p.name + ' 님의 마니또 카드 뒤집기');
     const aw = awards[p.name] || {};
+    const mTotal = getMissionItems().length;
+    const mDone = mTotal ? getDoneArr(p, mTotal).filter(Boolean).length : 0;
     let badges = '';
     if (aw.detective) badges += '<span class="mc-badge det">🕵️‍♀️ 명탐정</span>';
     if (aw.actor) badges += '<span class="mc-badge act">🎭 연기대상</span>';
+    if (mTotal && mDone >= mTotal) badges += '<span class="mc-badge mis">🏅 미션 올클리어</span>';
+    else if (mTotal && mDone > 0) badges += '<span class="mc-badge mis">🎯 ' + mDone + '/' + mTotal + '</span>';
     b.innerHTML =
       '<span class="mcard-inner">' +
         '<span class="mcard-face mcard-front">' +
@@ -2440,8 +2531,12 @@ function buildReveal(){
       if (santaOfMe && p.id === santaOfMe.id) badges += '<span class="lr-badge b2">나를 챙겨준 마니또</span>';
     }
     const aw = awards[p.name] || {};
+    const mTotal = getMissionItems().length;
+    const mDone = mTotal ? getDoneArr(p, mTotal).filter(Boolean).length : 0;
     if (aw.detective) badges += '<span class="lr-badge badge-det">🕵️‍♀️ 명탐정</span>';
     if (aw.actor) badges += '<span class="lr-badge badge-act">🎭 연기대상</span>';
+    if (mTotal && mDone >= mTotal) badges += '<span class="lr-badge badge-mis">🏅 미션 올클리어</span>';
+    else if (mTotal && mDone > 0) badges += '<span class="lr-badge badge-mis">🎯 ' + mDone + '/' + mTotal + '</span>';
     row.innerHTML = '<span class="lr-from">' + esc(p.name) + '</span><span class="lr-arrow">→</span><span class="lr-to">' + esc(p.target_name || '?') + '</span>' + badges;
     linkList.appendChild(row);
   });
@@ -2570,6 +2665,7 @@ async function poll(){
     } else if (scr === 'reveal') {
       if (!room.is_matched) { buildReveal(); setRevealTab(S.revealTab); }
     } else if (scr === 'result') {
+      renderMissions();
       updateResultButtons();
       if (isRevealed()) goReveal();
     } else if (scr === 'guess') {
