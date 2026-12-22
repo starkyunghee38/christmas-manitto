@@ -222,10 +222,10 @@ img{max-width:100%;}
 .mission.done .m-chk{background:#22a055;border-color:#1b8244;}
 .mission.done .m-txt{text-decoration:line-through;opacity:.8;}
 .mission-allclear{margin:2px 0 6px;padding:9px 12px;border-radius:14px;background:linear-gradient(135deg,#fff3c4,#ffe184);border:2px solid #e6a825;color:#7a3e00;font-weight:800;font-size:14px;text-align:center;box-shadow:0 4px 12px rgba(230,168,37,.2);}
-.team-missions{margin:6px 0 12px;padding:10px 11px;border-radius:15px;background:var(--cream-3);border:1.5px solid #ecd6a8;text-align:left;}
-.tm-head{font-size:13px;font-weight:800;color:#4a3c22;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;}
+.team-missions{margin:6px 0 12px;padding:10px 11px;border-radius:15px;background:var(--cream-3);border:1.5px solid #ecd6a8;text-align:center;}
+.tm-head{font-size:13px;font-weight:800;color:#4a3c22;margin-bottom:7px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;align-items:center;}
 .tm-sub{font-size:11.5px;font-weight:600;color:#8a7753;}
-.tm-grid{display:flex;flex-wrap:wrap;gap:6px;}
+.tm-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
 .tm-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#fff;border:1.5px solid #e6d1a3;color:#4a3c22;}
 .tm-chip.me{border-color:#b3182f;color:#b3182f;}
 .tm-chip.all{background:#e6f9ed;border-color:#44b86a;color:#145c32;}
@@ -278,36 +278,36 @@ a.btn{text-decoration:none;}
 .mcard.flipped .mcard-inner{transform:rotateY(180deg);}
 .mcard:active .mcard-inner{transform:scale(.97);}
 .mcard.flipped:active .mcard-inner{transform:rotateY(180deg) scale(.98);}
-.mcard-face{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  padding:6px 4px;text-align:center;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;}
+.mcard-face{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:8px 6px;text-align:center;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;}
 .mcard-front{background:linear-gradient(160deg,#1d4484 0%, #10264e 62%, #0a1834 100%);border:2px solid rgba(246,196,83,.6);color:#ffe9b0;
   box-shadow:inset 0 0 0 3px rgba(255,255,255,.05), 0 8px 18px rgba(0,0,0,.4);}
 .mcard-front::before{content:'';position:absolute;inset:0;border-radius:14px;pointer-events:none;
   background:repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 6px, rgba(255,255,255,0) 6px 14px);}
 .mc-ico{font-size:20px;line-height:1.1;}
-.mc-name{font-family:var(--font-display);font-weight:400;font-size:17px;line-height:1.12;color:#fff4d6;position:relative;}
-.mc-q{font-size:11px;font-weight:700;color:#ffdf9a;position:relative;line-height:1.25;}
+.mc-name{font-family:var(--font-display);font-weight:400;font-size:17px;line-height:1.12;color:#fff4d6;position:relative;text-align:center;}
+.mc-q{font-size:11px;font-weight:700;color:#ffdf9a;position:relative;line-height:1.25;text-align:center;}
 .mcard-back{transform:rotateY(180deg);-webkit-transform:rotateY(180deg);background:linear-gradient(165deg,#fff9ea 0%, #ffe7b5 100%);
-  border:2.5px solid #e0a72c;color:#7a1226;box-shadow:0 8px 18px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.6);}
-.mc-owner{font-size:10.5px;font-weight:800;color:#8b6a2e;line-height:1.15;}
-.mc-tname{font-family:var(--font-display);font-weight:400;font-size:22px;line-height:1.1;color:var(--crimson);word-break:keep-all;}
-.mc-to{font-size:10.5px;font-weight:800;color:#8b6a2e;line-height:1.2;}
+  border:2.5px solid #e0a72c;color:#0e6b3e;box-shadow:0 8px 18px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.6);}
+.mc-owner{font-size:11px;font-weight:800;color:#8b6a2e;line-height:1.2;text-align:center;}
+.mc-tname{font-family:var(--font-body);font-weight:900;font-size:22px;line-height:1.15;color:#0e6b3e;word-break:keep-all;text-align:center;}
+.mc-badges{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin-top:2px;}
 .chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 6px;background:rgba(8,20,46,.66);
   border:1.5px solid rgba(246,196,83,.36);border-radius:18px;padding:11px 10px;margin-bottom:10px;}
 .chain-chip{background:linear-gradient(180deg,#ffe08a,#f2b73c);color:#2c1800;font-family:var(--font-display);font-size:15px;padding:5px 9px;border-radius:10px;white-space:nowrap;line-height:1.25;}
 .chain-arrow{color:#ffd77a;font-weight:900;font-size:14px;line-height:1;}
 .link-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px;}
-.link-row{display:flex;align-items:center;gap:7px;background:var(--cream);color:#241c33;border-radius:14px;padding:9px 11px;font-weight:700;
+.link-row{display:flex;align-items:center;justify-content:center;text-align:center;gap:7px;background:var(--cream);color:#241c33;border-radius:14px;padding:9px 11px;font-weight:700;
   box-shadow:0 4px 14px rgba(0,0,0,.25);min-height:48px;flex-wrap:wrap;}
-.lr-from{font-family:var(--font-display);font-weight:400;font-size:17px;min-width:72px;text-align:left;line-height:1.2;}
-.lr-arrow{color:var(--crimson);font-weight:900;flex:0 0 auto;}
-.lr-to{font-family:var(--font-display);font-weight:400;font-size:18px;color:#b3182f;line-height:1.2;}
-.lr-badge{margin-left:auto;font-size:11px;font-weight:800;background:#ffe1d6;color:#8a1a2c;padding:3px 8px;border-radius:999px;white-space:nowrap;line-height:1.3;}
+.lr-from{font-family:var(--font-display);font-weight:400;font-size:17px;min-width:72px;text-align:center;line-height:1.2;}
+.lr-arrow{color:#8b6a2e;font-weight:900;flex:0 0 auto;}
+.lr-to{font-family:var(--font-body);font-weight:900;font-size:18px;color:#0e6b3e;line-height:1.2;text-align:center;}
+.lr-badge{font-size:11px;font-weight:800;background:#ffe1d6;color:#8a1a2c;padding:3px 8px;border-radius:999px;white-space:nowrap;line-height:1.3;}
 .lr-badge.b2{background:#dff1e6;color:#14563a;}
 .personal{background:rgba(8,20,46,.76);border:1.5px solid rgba(246,196,83,.42);color:#fff3d6;border-radius:18px;padding:11px 13px;margin:0 0 10px;
-  font-size:14px;line-height:1.5;text-align:left;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
-.personal .p-title{font-family:var(--font-display);font-size:17px;color:#ffe08a;margin-bottom:4px;}
-.p-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:3px 0;}
+  font-size:14px;line-height:1.5;text-align:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+.personal .p-title{font-family:var(--font-display);font-size:17px;color:#ffe08a;margin-bottom:4px;text-align:center;}
+.p-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:3px 0;}
 .p-label{color:#e9dcbb;font-weight:700;font-size:13px;}
 .p-val{font-family:var(--font-display);font-size:17px;color:#fff4d6;}
 .p-val.ok{color:#8ff0b4;}
@@ -1475,7 +1475,8 @@ function buildCertificate(meName, guessName, room){
   g.fillStyle = '#fff8e8'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(titleTxt, W / 2, by + bh / 2 + 4);
   // subtitle (방 이름 반영)
-  const subtitle = '2026 크리스마스 마니또 · ' + roomTitle;
+  const certRoomTitle = roomTitle.replace(/AI\s*바이브코딩\s*HRD\s*실무\s*전문가\s*부트캠프\s*마니또/g, 'AI 바이브코딩 HRD 실무 전문가 부트캠프');
+  const subtitle = '2026 크리스마스 마니또 · ' + certRoomTitle;
   g.font = '700 21px ' + F_BODY; g.fillStyle = '#7a6848';
   g.fillText(subtitle, W / 2, 190, 1040);
   // recipient
@@ -2514,7 +2515,7 @@ function buildReveal(){
         '<span class="mcard-face mcard-back">' +
           '<span class="mc-owner">' + esc(p.name) + ' 님의 마니또</span>' +
           '<span class="mc-tname">' + esc(p.target_name || '?') + '</span>' +
-          '<span class="mc-to">← 이 사람을 챙겨줘요!</span>' + badges +
+          (badges ? '<span class="mc-badges">' + badges + '</span>' : '') +
         '</span>' +
       '</span>';
     cardGrid.appendChild(b);
@@ -4010,7 +4011,7 @@ function boot(){
   const bp = el('btnPrev'); if (bp) bp.onclick = introPrev;
   const bf = el('btnFast'); if (bf) bf.onclick = toggleFast;
   // 새 방 만들기 기본값
-  cTitle.value = 'AI바이브코딩 HRD 실무 전문가 부트캠프 마니또';
+  cTitle.value = 'AI 바이브코딩 HRD 실무 전문가 부트캠프';
   cReveal.value = '2026-12-24T17:00';
   cMission.value = '다이소 5,000원 이내 선물 몰래 주기 + 공개 전까지 몰래 칭찬 1개 이상 하기 + 공개 전까지 몰래 마니또랑 같이 사진 찍기';
 
