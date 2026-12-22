@@ -1007,50 +1007,112 @@ const SFX = (function(){
     const c = ensureCtx();
     if (!c || muted) return;
     const t0 = c.currentTime;
-    // 우당탕 노이즈 + 쿵 2연타
-    const buf = c.createBuffer(1, Math.floor(c.sampleRate * 0.48), c.sampleRate);
+    // 엄청 시끄러운 우당탕탕 노이즈 + 3연타 쿵쾅!
+    const buf = c.createBuffer(1, Math.floor(c.sampleRate * 0.85), c.sampleRate);
     const data = buf.getChannelData(0);
-    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.14));
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.25));
     const src = c.createBufferSource(); src.buffer = buf;
-    const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(900, t0); flt.frequency.exponentialRampToValueAtTime(220, t0 + 0.45);
-    const ng = c.createGain(); ng.gain.setValueAtTime(0.32, t0); ng.gain.exponentialRampToValueAtTime(0.001, t0 + 0.46);
+    const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(1100, t0); flt.frequency.exponentialRampToValueAtTime(180, t0 + 0.8);
+    const ng = c.createGain(); ng.gain.setValueAtTime(0.55, t0); ng.gain.exponentialRampToValueAtTime(0.001, t0 + 0.82);
     src.connect(flt); flt.connect(ng); ng.connect(c.destination);
     src.start(t0);
-    tone(140, 38, 0.24, 'triangle', 0.34, 0);
-    tone(110, 32, 0.26, 'sawtooth', 0.22, 0.14);
-    // 엉뚱한 띠용~ 스프링 소리
+    tone(160, 36, 0.28, 'triangle', 0.45, 0);
+    tone(130, 30, 0.30, 'sawtooth', 0.32, 0.12);
+    tone(145, 34, 0.28, 'sawtooth', 0.30, 0.26);
+    // 와르르 쏟아져 튕기는 캡슐들
+    [820, 1140, 690, 1320, 950, 740, 1210, 880].forEach(function(f, idx){
+      tone(f, f * 0.65, 0.08, 'triangle', 0.16, 0.18 + idx * 0.065);
+    });
+    // 엉뚱한 스프링 띠용~
     const bo = c.createOscillator(); const bg = c.createGain();
     bo.type = 'sine';
-    bo.frequency.setValueAtTime(230, t0 + 0.34);
-    bo.frequency.exponentialRampToValueAtTime(680, t0 + 0.46);
-    bo.frequency.exponentialRampToValueAtTime(280, t0 + 0.62);
-    bo.frequency.exponentialRampToValueAtTime(510, t0 + 0.76);
-    bg.gain.setValueAtTime(0.0001, t0 + 0.34);
-    bg.gain.linearRampToValueAtTime(0.20, t0 + 0.37);
-    bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.85);
+    bo.frequency.setValueAtTime(220, t0 + 0.48);
+    bo.frequency.exponentialRampToValueAtTime(740, t0 + 0.60);
+    bo.frequency.exponentialRampToValueAtTime(260, t0 + 0.76);
+    bo.frequency.exponentialRampToValueAtTime(560, t0 + 0.92);
+    bg.gain.setValueAtTime(0.0001, t0 + 0.48);
+    bg.gain.linearRampToValueAtTime(0.28, t0 + 0.51);
+    bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.02);
     bo.connect(bg); bg.connect(c.destination);
-    bo.start(t0 + 0.34); bo.stop(t0 + 0.88);
+    bo.start(t0 + 0.48); bo.stop(t0 + 1.05);
   }
   function playDraw(){
-    if (muted) return;
-    // 두구두구두구 드럼롤 (0~2.1s)
-    for (let i = 0; i < 14; i++) {
-      const d = i * (0.17 - i * 0.005);
-      tone(110 + i * 7, 82, 0.08, 'triangle', 0.14 + i * 0.01, d);
+    const c = ensureCtx();
+    if (!c || muted) return;
+    const t0 = c.currentTime;
+    // 통 흔들리는 동안 북으로 두구두구두구두구 시끄럽게 (24연타 크레센도!)
+    for (let i = 0; i < 24; i++) {
+      const d = i * 0.092;
+      const v = 0.16 + (i / 24) * 0.26;
+      tone(135 + (i % 3) * 14, 72, 0.075, 'triangle', v, d);
+      const nb = c.createBuffer(1, Math.floor(c.sampleRate * 0.045), c.sampleRate);
+      const nd = nb.getChannelData(0);
+      for (let k = 0; k < nd.length; k++) nd[k] = (Math.random() * 2 - 1) * Math.exp(-k / (c.sampleRate * 0.014));
+      const ns = c.createBufferSource(); ns.buffer = nb;
+      const nf = c.createBiquadFilter(); nf.type = 'highpass'; nf.frequency.value = 600;
+      const ngg = c.createGain(); ngg.gain.setValueAtTime(v * 0.55, t0 + d); ngg.gain.exponentialRampToValueAtTime(0.001, t0 + d + 0.045);
+      ns.connect(nf); nf.connect(ngg); ngg.connect(c.destination);
+      ns.start(t0 + d);
     }
-    // 웅장한 팡파레 + 반짝임 (2.2s~)
-    [523.25, 659.25, 783.99, 1046.5].forEach(function(f, idx){
-      tone(f, f * 1.005, 0.65, 'triangle', 0.17, 2.15 + idx * 0.06);
+    // 짜잔! 엄청 웅장한 오케스트라 브라스 + 심벌 크래시 (2.25s~)
+    const sb = c.createBuffer(1, Math.floor(c.sampleRate * 1.1), c.sampleRate);
+    const sd = sb.getChannelData(0);
+    for (let k = 0; k < sd.length; k++) sd[k] = (Math.random() * 2 - 1) * Math.exp(-k / (c.sampleRate * 0.35));
+    const ss = c.createBufferSource(); ss.buffer = sb;
+    const sf = c.createBiquadFilter(); sf.type = 'highpass'; sf.frequency.value = 2600;
+    const sg = c.createGain(); sg.gain.setValueAtTime(0.24, t0 + 2.25); sg.gain.exponentialRampToValueAtTime(0.001, t0 + 3.35);
+    ss.connect(sf); sf.connect(sg); sg.connect(c.destination); ss.start(t0 + 2.25);
+    tone(130.81, 130.81, 1.1, 'sawtooth', 0.22, 2.25);
+    [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.5].forEach(function(f, idx){
+      tone(f, f * 1.004, 0.95, 'sawtooth', 0.14, 2.25 + idx * 0.03);
     });
-    [1318.5, 1567.98, 2093].forEach(function(f, idx){
-      tone(f, f, 0.45, 'sine', 0.12, 2.45 + idx * 0.09);
+    [1318.5, 1567.98, 2093.0, 2637.0].forEach(function(f, idx){
+      tone(f, f, 0.65, 'sine', 0.14, 2.55 + idx * 0.08);
     });
   }
-  function playWin(){
+  function playTada(){
     if (muted) return;
-    const notes = [[523.25, 0], [659.25, 0.09], [783.99, 0.18], [1046.5, 0.28], [783.99, 0.42], [1046.5, 0.52]];
-    notes.forEach(function(n){ tone(n[0], n[0] * 1.01, 0.32, 'triangle', 0.19, n[1]); });
-    tone(1567.98, 1567.98, 0.55, 'sine', 0.14, 0.54);
+    // 마니또 카드 등장 시 경쾌하고 선명한 따-단!!
+    tone(392.00, 392.00, 0.12, 'triangle', 0.22, 0);
+    [523.25, 659.25, 783.99, 1046.5].forEach(function(f){
+      tone(f, f * 1.003, 0.58, 'triangle', 0.18, 0.13);
+    });
+    tone(1567.98, 1567.98, 0.45, 'sine', 0.12, 0.20);
+  }
+  function playWin(){
+    const c = ensureCtx();
+    if (!c || muted) return;
+    const t0 = c.currentTime;
+    // 엄청엄청 화려한 똬-똬-똬-똬~~~! 브라스 팡파레 + 차임벨
+    const fanfare = [
+      [523.25, 0, 0.14], [523.25, 0.16, 0.14], [523.25, 0.32, 0.14],
+      [659.25, 0.48, 0.36], [587.33, 0.86, 0.16], [659.25, 1.04, 0.16],
+      [783.99, 1.22, 1.15], [1046.5, 1.24, 1.15], [523.25, 1.22, 1.15], [392.00, 1.22, 1.15]
+    ];
+    fanfare.forEach(function(n){
+      tone(n[0], n[0] * 1.004, n[2], 'sawtooth', 0.16, n[1]);
+      tone(n[0] * 2, n[0] * 2, n[2] * 0.9, 'triangle', 0.09, n[1]);
+    });
+    // 스파클 차임벨 연주
+    [1046.5, 1318.5, 1567.98, 2093, 1567.98, 2093, 2637, 3136].forEach(function(f, idx){
+      tone(f, f, 0.48, 'sine', 0.13, 1.25 + idx * 0.085);
+    });
+    // 와글와글 화려한 박수갈채 (38개의 다층 손뼉 박수 펄스!)
+    for (let i = 0; i < 38; i++) {
+      const d = 0.25 + i * 0.068 + (Math.random() * 0.035);
+      const cb = c.createBuffer(1, Math.floor(c.sampleRate * 0.055), c.sampleRate);
+      const cd = cb.getChannelData(0);
+      for (let k = 0; k < cd.length; k++) cd[k] = (Math.random() * 2 - 1) * Math.exp(-k / (c.sampleRate * 0.015));
+      const cs = c.createBufferSource(); cs.buffer = cb;
+      const cf = c.createBiquadFilter(); cf.type = 'bandpass';
+      cf.frequency.value = 1100 + Math.random() * 1400; cf.Q.value = 1.4;
+      const cg = c.createGain();
+      const env = i < 8 ? 0.12 + i * 0.02 : (i > 28 ? 0.26 - (i - 28) * 0.022 : 0.26);
+      cg.gain.setValueAtTime(Math.max(0.03, env), t0 + d);
+      cg.gain.exponentialRampToValueAtTime(0.001, t0 + d + 0.052);
+      cs.connect(cf); cf.connect(cg); cg.connect(c.destination);
+      cs.start(t0 + d);
+    }
   }
   function playLose(){
     if (muted) return;
@@ -1064,7 +1126,7 @@ const SFX = (function(){
     unlock: unlock, toggle: function(){ setMuted(!muted); }, setFast: setFast,
     isMuted: function(){ return muted; }, isFast: function(){ return fast; },
     playVoice: playVoice, stopVoice: stopVoice, syncBtn: syncBtn,
-    playClick: playClick, playCrash: playCrash, playDraw: playDraw, playWin: playWin, playLose: playLose
+    playClick: playClick, playCrash: playCrash, playDraw: playDraw, playTada: playTada, playWin: playWin, playLose: playLose
   };
 })();
 document.addEventListener('pointerdown', function(e){
@@ -2126,6 +2188,7 @@ async function triggerDraw(){
 }
 function finishDraw(){
   S.drawState = 'idle';
+  SFX.playTada();
   if (THREE_OK) {
     hero.visible = false; heroLight.intensity = 0; goldVisible = true;
     resetLid(); lidG.visible = true; urnGroup.rotation.set(0, 0, 0);
