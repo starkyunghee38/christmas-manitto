@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#081530">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="2026 크리스마스 이브, 우리 반 비밀 마니또! 3D 산타 오프닝과 황금 캡슐 제비뽑기, 익명 인증 트리 커뮤니티와 전체 공개 보드까지 한 번에.">
+<meta name="description" content="크리스마스 마니또 3D 웹앱 — 포트폴리오 체험 모드. 인증 없이 가상 데이터로 3D 산타 오프닝·황금 캡슐 제비뽑기·익명 블라인드 커뮤니티·360° 3D 트리·운영 성과 대시보드까지 바로 체험해 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="🎅 크리스마스 마니또">
-<meta property="og:title" content="🎅 크리스마스 마니또 — 우리 반 비밀 마니또">
-<meta property="og:description" content="3D 산타 오프닝 · 황금 캡슐 제비뽑기 · 익명 인증 트리 커뮤니티 · 전체 공개 보드. 우리 반의 크리스마스 마니또가 시작돼요!">
+<meta property="og:title" content="🎁 크리스마스 마니또 — 포트폴리오 체험 모드">
+<meta property="og:description" content="인증 없이 바로 체험! 3D 산타 오프닝 · 황금 캡슐 제비뽑기 · 익명 블라인드 커뮤니티 · 360° 3D 트리 · 운영 성과 대시보드.">
 <meta property="og:image" content="https://christmas-manitto.vercel.app/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://christmas-manitto.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="🎅 크리스마스 마니또 — 우리 반 비밀 마니또">
-<meta name="twitter:description" content="3D 산타 오프닝 · 황금 캡슐 제비뽑기 · 익명 인증 트리 커뮤니티 · 전체 공개 보드.">
+<meta name="twitter:title" content="🎁 크리스마스 마니또 — 포트폴리오 체험 모드">
+<meta name="twitter:description" content="인증 없이 바로 체험! 3D 산타 오프닝 · 제비뽑기 · 익명 블라인드 · 360° 3D 트리 · 성과 대시보드.">
 <meta name="twitter:image" content="https://christmas-manitto.vercel.app/og-preview.png">
-<title>🎅 크리스마스 마니또</title>
+<title>🎁 크리스마스 마니또 — 포트폴리오 체험 모드</title>
 <style>
 /* =====================================================================
    🎅 크리스마스 마니또 — 2026.12.24 (AI바이브코딩 HRD 실무 전문가 부트캠프)
@@ -1293,6 +1293,44 @@ body.float-off #floatChars{ display: none !important; }
   .dev-row-val{ min-width: 86px; font-size: 11.5px; }
   .dev-ctl select{ max-width: 170px; }
 }
+
+/* =====================================================================
+   🎭 포트폴리오 체험 모드 (demo) — 홈 진입 버튼 · 플로팅 컨트롤 바
+   ===================================================================== */
+.demo-hero-btn{display:block;width:100%;margin:12px 0 0;padding:13px 14px 12px;border:0;border-radius:16px;cursor:pointer;text-align:center;
+  font-family:var(--font-body);font-weight:900;font-size:16px;line-height:1.3;letter-spacing:-.01em;color:#3a1f00;
+  background:linear-gradient(135deg,#ffe89a 0%,#f8c552 48%,#ffab6e 100%);
+  box-shadow:0 4px 0 #a06c0e, 0 12px 24px rgba(224,161,37,.32);}
+.demo-hero-btn span{display:block;margin-top:3px;font-size:11.5px;font-weight:800;color:#5a3a05;opacity:.9;}
+.demo-hero-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a06c0e;}
+.demo-hero-note{margin:6px 2px 0;font-size:11px;line-height:1.45;font-weight:600;color:#7a6a4c;text-align:center;word-break:keep-all;}
+#demoBar{position:fixed;left:0;right:0;bottom:calc(var(--safe-b) + 10px);margin:0 auto;width:max-content;z-index:300;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;max-width:calc(100vw - 12px);padding:6px 8px;border-radius:18px;
+  background:rgba(7,20,46,.93);border:1.5px solid rgba(246,196,83,.6);box-shadow:0 12px 34px rgba(0,0,0,.55);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+#demoBar[hidden]{display:none !important;}
+.db-tag{font-size:11px;font-weight:900;color:#ffe08a;letter-spacing:.01em;padding:0 3px;white-space:nowrap;}
+.db-btn{appearance:none;-webkit-appearance:none;cursor:pointer;height:30px;padding:0 10px;border-radius:999px;border:1.5px solid rgba(246,196,83,.45);background:rgba(255,255,255,.08);color:#ffe8ad;
+  font-family:var(--font-body);font-weight:800;font-size:11.5px;line-height:1;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;}
+.db-btn:active{transform:scale(.96);}
+.db-btn.on{background:linear-gradient(180deg,#ffe08a,#f0b23a);border-color:transparent;color:#2c1800;}
+.db-mini{display:none;}
+body.demo-on .screen{padding-bottom:calc(var(--safe-b) + 96px);}
+body.demo-on #treePanel .tree-sheet{padding-bottom:calc(var(--safe-b) + 104px);}
+body.demo-on .comm-page{padding-bottom:calc(var(--safe-b) + 104px);}
+body.demo-on .dev-inner{padding-bottom:120px;}
+body.demo-on .toast{bottom:calc(var(--safe-b) + 86px);}
+.dev-panel.demo-mode .dev-ctl{display:none;}
+.dev-demo-note{margin-top:8px;padding:10px 12px;border-radius:12px;background:#111f3f;border:1px solid #2a3760;font-size:12px;line-height:1.6;font-weight:600;color:#a9b8dd;word-break:keep-all;}
+.dev-demo-insight{margin-top:10px;display:flex;flex-direction:column;gap:8px;}
+.dev-demo-insight .di-row{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:#dbe4fb;font-weight:600;word-break:keep-all;}
+.dev-demo-insight .di-n{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#f0ad2e;color:#2c1800;font-weight:900;font-size:11.5px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px;}
+.dev-demo-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#f0ad2e;color:#2c1800;font-size:10.5px;font-weight:900;vertical-align:middle;}
+@media (max-width:560px){
+  .db-tag{flex:1 0 100%;text-align:center;}
+  .db-btn{height:29px;padding:0 8px;font-size:11px;}
+  .db-full{display:none;}
+  .db-mini{display:inline;}
+}
 </style>
 </head>
 <body>
@@ -1338,6 +1376,8 @@ body.float-off #floatChars{ display: none !important; }
         <img class="home-title-sticker hst-right" src="./jerry-heart.jpg" alt="" aria-hidden="true" draggable="false"/>
       </div>
       <p class="sub">실시간 방으로 함께하는<br>마니또 뽑기</p>
+      <button id="btnDemoEnter" class="demo-hero-btn" type="button">🎁 포트폴리오 체험하기<span>인증 없이 바로 체험 · 실제 수업 데이터 없는 가상 데모</span></button>
+      <p class="demo-hero-note">채용담당자용 체험 모드예요. 방 번호·PIN·비밀번호 없이<br>뽑기 · 추리 · 3D 트리 · 블라인드 · 성과 대시보드를 모두 눌러볼 수 있어요.</p>
       <div class="home-sec">
         <label class="field-label" for="joinCode" style="text-align:center">🎫 방장에게 전달받은 방 번호 4자리로 참여하기</label>
         <div class="row" style="margin-top:6px">
@@ -1746,6 +1786,15 @@ body.float-off #floatChars{ display: none !important; }
 </div>
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+<!-- ── 🎭 포트폴리오 체험 모드 컨트롤 바 (demo) ── -->
+<div id="demoBar" hidden role="region" aria-label="포트폴리오 체험 모드 컨트롤">
+  <span class="db-tag">🎭 포트폴리오 체험 모드</span>
+  <button id="dbDraw" class="db-btn" type="button"><span class="db-full">🎁 내 마니또 뽑기</span><span class="db-mini">🎁 뽑기</span></button>
+  <button id="dbReveal" class="db-btn" type="button" aria-pressed="false">⏳ 공개 전</button>
+  <button id="dbDash" class="db-btn" type="button"><span class="db-full">📊 성과 대시보드</span><span class="db-mini">📊 대시보드</span></button>
+  <button id="dbReset" class="db-btn" type="button"><span class="db-full">🔄 데모 초기화</span><span class="db-mini">🔄 초기화</span></button>
+</div>
 
 
 <!-- ── 🎄 익명 인증 트리 커뮤니티 ── -->
@@ -2362,7 +2411,134 @@ const SB_HEAD = {
   'Authorization': 'Bearer ' + SB_KEY,
   'Content-Type': 'application/json'
 };
+/* =====================================================================
+   🎭 포트폴리오 체험 모드 (demo) — 100% 메모리 가상 데이터 · Supabase 완전 차단
+   - ?demo=1 또는 홈의 "🎁 포트폴리오 체험하기" 버튼으로 진입
+   - DEMO.on === true 이면 sb() 는 DEMO.db(메모리)만 읽고 쓰며,
+     실제 Supabase(gtlnbthgmeuddixrqure) 로 가는 fetch 는 전부 차단한다.
+   - 실제 수업 교육생의 실명·PIN·기록은 한 건도 쓰지 않는다.
+   ===================================================================== */
+const DEMO = {
+  on: false,
+  roomCode: '2301',
+  meId: 'd1',
+  revealed: false,
+  seq: 500,
+  postSeq: 900,
+  futureMs: 45 * 60 * 1000,      // "공개 전" 체험용 가상 공개 시각(지금 + 45분 → 초성 힌트 오픈 상태)
+  db: { manitto_rooms: [], manitto_participants: [], manitto_posts: [], manitto_events: [] },
+  booted: false
+};
+const DEMO_TINY_IMG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+
+/* 안전망 — 데모 모드에서는 Supabase 로 나가는 어떤 fetch 도 실제 네트워크를 타지 않는다 */
+(function installDemoFetchGuard(){
+  try {
+    const orig = window.fetch.bind(window);
+    window.fetch = function(input, init){
+      let url = '';
+      try { url = typeof input === 'string' ? input : (input && input.url) || ''; } catch (e) {}
+      if (DEMO.on && url.indexOf('gtlnbthgmeuddixrqure') >= 0) {
+        try { console.warn('[demo] blocked Supabase request:', url); } catch (e) {}
+        return Promise.resolve(new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      }
+      return orig(input, init);
+    };
+  } catch (e) {}
+})();
+
+function demoClone(v){ return v === undefined ? v : JSON.parse(JSON.stringify(v)); }
+function demoApplyOrder(list, order){
+  if (!order) return list;
+  const parts = String(order).split(',').map(function(s){
+    const sg = s.trim().split('.');
+    return { col: sg[0], dir: sg[1] === 'desc' ? -1 : 1 };
+  });
+  return list.slice().sort(function(a, b){
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i], av = a[p.col], bv = b[p.col];
+      if (av === bv) continue;
+      if (av === null || av === undefined) return -1 * p.dir;
+      if (bv === null || bv === undefined) return 1 * p.dir;
+      if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * p.dir;
+      return (String(av) < String(bv) ? -1 : 1) * p.dir;
+    }
+    return 0;
+  });
+}
+/* PostgREST 최소 부분집합(eq·is.null·neq·order·limit·offset·POST·PATCH·DELETE)을 메모리 DB로 처리 */
+function demoDbRequest(path, opts){
+  opts = opts || {};
+  const method = String(opts.method || 'GET').toUpperCase();
+  const qi = path.indexOf('?');
+  const table = qi >= 0 ? path.slice(0, qi) : path;
+  const qs = qi >= 0 ? path.slice(qi + 1) : '';
+  const params = new URLSearchParams(qs);
+  const rows = DEMO.db[table];
+  if (!rows) return Promise.resolve([]);
+  const filters = [];
+  let order = null, limit = -1, offset = 0;
+  params.forEach(function(v, k){
+    if (k === 'select') return;
+    if (k === 'order') { order = v; return; }
+    if (k === 'limit') { limit = parseInt(v, 10); return; }
+    if (k === 'offset') { offset = parseInt(v, 10) || 0; return; }
+    let op = 'eq', val = v;
+    const dot = v.indexOf('.');
+    if (dot > 0) {
+      const head = v.slice(0, dot);
+      if (head === 'eq' || head === 'is' || head === 'neq') { op = head; val = v.slice(dot + 1); }
+    }
+    filters.push({ col: k, op: op, val: val });
+  });
+  function match(r){
+    for (let i = 0; i < filters.length; i++) {
+      const f = filters[i], rv = r[f.col];
+      if (f.op === 'eq') { if (String(rv === null || rv === undefined ? '' : rv) !== String(f.val)) return false; }
+      else if (f.op === 'is') {
+        if (f.val === 'null') { if (rv !== null && rv !== undefined) return false; }
+        else if (String(rv) !== String(f.val)) return false;
+      } else if (f.op === 'neq') { if (String(rv) === String(f.val)) return false; }
+    }
+    return true;
+  }
+  if (method === 'POST') {
+    const body = opts.body;
+    const items = Array.isArray(body) ? body : [body || {}];
+    const created = [];
+    items.forEach(function(it){
+      const row = demoClone(it) || {};
+      if (row.id === undefined) {
+        if (table === 'manitto_posts') row.id = ++DEMO.postSeq;
+        else if (table === 'manitto_participants') row.id = 'p' + (++DEMO.seq);
+        else if (table === 'manitto_events') row.id = ++DEMO.seq;
+      }
+      if (table !== 'manitto_rooms' && !row.created_at) row.created_at = new Date().toISOString();
+      rows.push(row);
+      created.push(demoClone(row));
+    });
+    return Promise.resolve(created);
+  }
+  const matched = rows.filter(match);
+  if (method === 'PATCH') {
+    const body = demoClone(opts.body) || {};
+    matched.forEach(function(r){ Object.assign(r, demoClone(body)); });
+    return Promise.resolve(matched.map(demoClone));
+  }
+  if (method === 'DELETE') {
+    const removed = matched.map(demoClone);
+    const kill = new Set(matched);
+    DEMO.db[table] = rows.filter(function(r){ return !kill.has(r); });
+    return Promise.resolve(removed);
+  }
+  let out = demoApplyOrder(matched, order);
+  if (offset > 0) out = out.slice(offset);
+  if (limit >= 0) out = out.slice(0, limit);
+  return Promise.resolve(out.map(demoClone));
+}
+
 async function sb(path, opts){
+  if (DEMO.on) return demoDbRequest(path, opts);
   opts = opts || {};
   const headers = Object.assign({}, SB_HEAD);
   headers['Prefer'] = opts.prefer || 'return=representation';
@@ -3382,6 +3558,7 @@ function goDraw(){
   S.drawState = 'idle'; S.animT = 0;
   showScreen('draw'); enterScene('draw');
   urnTap.disabled = false; btnShake.disabled = false;
+  btnShake.textContent = DEMO.on ? '🎁 내 마니또 뽑기!' : '🫨 흔들어서 뽑기!';
   urnHint.hidden = false;
   if (THREE_OK) { resetCapsules(); resetLid(); goldVisible = true; hero.visible = false; heroLight.intensity = 0; }
   drawSub.innerHTML = '황금 캡슐이 나올 때까지<br>신나게 흔들어 주세요';
@@ -3812,11 +3989,22 @@ function updatePersonalSummary(){
       lettersHtml +
       '<div class="p-btns">' +
         (me.guess_correct ? '<button class="btn small primary" id="btnCertAgain" type="button">🕵️ 내 명탐정 상장 다시 보기</button>' : '') +
+        ((DEMO.on && !me.guess_name) ? '<button class="btn small primary" id="btnDemoCert" type="button">🕵️ 명탐정 상장 발급 체험</button>' : '') +
         '<button class="btn small soft" id="btnRevealSwitch" type="button">↩ 다른 사람으로 인증</button>' +
       '</div>' +
     '</div>';
   const again = el('btnCertAgain');
   if (again) again.onclick = function(){ S.certFromReveal = true; goGuessResult(); };
+  const dc = el('btnDemoCert');
+  if (dc) dc.onclick = function(){
+    if (!S.me) return;
+    const santa = S.people.find(function(x){ return x.target_name === S.me.name; });
+    S.me.guess_name = (santa && santa.name) || '이산타';
+    S.me.guess_correct = true;
+    try { api.updatePerson(S.me.id, { guess_name: S.me.guess_name, guess_correct: true }); } catch (e) {}
+    S.certFromReveal = true;
+    goGuessResult();
+  };
   const sw = el('btnRevealSwitch');
   if (sw) sw.onclick = function(){ LS.del('me_' + S.room.code); S.me = null; S.returnToReveal = true; goEntry(); };
 }
@@ -3908,9 +4096,11 @@ function hintOpenLabel(room, now){
   return (sameDay ? '' : (p.mo + '/' + p.d + ' ')) + fmt2(p.h) + ':' + fmt2(p.mi);
 }
 const HINT_GUIDE_HTML = '발표 2시간 전부터 딱 한 번!<br>(12/24일 15:00부터 힌트 받기 가능!)<br>나를 챙겨준 마니또 이름 초성 한 글자를 미리 볼 수 있어요<br>(예: 마니또가 \'지피티\'라면 \'ㅈ\' / \'ㅍ\' / \'ㅌ\' 중 하나 랜덤 공개!)';
+const HINT_GUIDE_DEMO = '발표 2시간 전부터 딱 한 번!<br>체험 모드에서는 나를 챙겨준 마니또 이름의 초성 전체를 미리 볼 수 있어요<br>(예: 마니또가 \'이산타\'라면 \'ㅇㅅㅌ\'!)';
 function renderHintZone(){
   if (!hintZone) return;
   if (!S.room || !S.me || S.screen !== 'result') { hintZone.hidden = true; return; }
+  const guide = DEMO.on ? HINT_GUIDE_DEMO : HINT_GUIDE_HTML;
   const now = Date.now();
   const saved = hintSavedFor();
   const open = hintIsOpen(S.room, now);
@@ -3919,9 +4109,9 @@ function renderHintZone(){
   S.hintSig = sig;
   hintZone.hidden = false;
   if (saved) {
-    hintZone.innerHTML = '<div class="hint-guide">' + HINT_GUIDE_HTML + '</div>' +
+    hintZone.innerHTML = '<div class="hint-guide">' + guide + '</div>' +
       '<div class="hint-result" id="hintResult">🔮 초성 힌트: <b>「' + esc(saved.ch) + '」</b>' +
-      '<span class="hr-sub">나를 챙겨준 마니또 이름의 ' + (Number(saved.idx) + 1) + '번째 글자 초성! (1회 한정)</span></div>';
+      '<span class="hr-sub">' + (saved.all ? ('나를 챙겨준 마니또 이름 ' + (Number(saved.len) || 3) + '글자 초성! (1회 한정)') : ('나를 챙겨준 마니또 이름의 ' + (Number(saved.idx) + 1) + '번째 글자 초성! (1회 한정)')) + '</span></div>';
     return;
   }
   if (isRevealed()) {
@@ -3929,11 +4119,11 @@ function renderHintZone(){
     return;
   }
   if (!open) {
-    hintZone.innerHTML = '<div class="hint-guide" id="hintGuide">' + HINT_GUIDE_HTML + '</div>' +
+    hintZone.innerHTML = '<div class="hint-guide" id="hintGuide">' + guide + '</div>' +
       '<button id="btnHint" class="btn soft wide hint-btn locked" type="button" disabled>🔒 공개 2시간 전(' + esc(hintOpenLabel(S.room, now)) + ')부터 열려요!</button>';
     return;
   }
-  hintZone.innerHTML = '<div class="hint-guide" id="hintGuide">' + HINT_GUIDE_HTML + '</div>' +
+  hintZone.innerHTML = '<div class="hint-guide" id="hintGuide">' + guide + '</div>' +
     '<button id="btnHint" class="btn primary wide hint-btn" type="button">🔮 나를 챙겨준 마니또 초성 힌트 (1회)</button>';
 }
 function drawHint(){
@@ -3946,8 +4136,10 @@ function drawHint(){
   const cands = [];
   chars.forEach(function(ch, idx){ const cho = choseongAtChar(ch); if (cho) cands.push({ idx: idx, ch: cho }); });
   if (!cands.length) cands.push({ idx: 0, ch: chars[0] || '?' });
-  const pick = cands[randInt(cands.length)];
-  try { LS.set(hintKeyFor(), JSON.stringify({ ch: pick.ch, idx: pick.idx, len: chars.length, at: Date.now() })); } catch (e) {}
+  const pick = DEMO.on
+    ? { idx: 0, ch: chars.map(function(ch){ return choseongAtChar(ch) || ch; }).join(''), len: chars.length, all: true }
+    : cands[randInt(cands.length)];
+  try { LS.set(hintKeyFor(), JSON.stringify({ ch: pick.ch, idx: pick.idx, len: chars.length, all: !!pick.all, at: Date.now() })); } catch (e) {}
   SFX.playSparkle();
   trackEvent('hint_use', { ch: pick.ch, idx: pick.idx, len: chars.length });
   S.hintSig = '';
@@ -7549,7 +7741,7 @@ function currentRoomCodeForEvent(){
   return '';
 }
 function postAnalyticsEvent(type, roomCode, data){
-  if (devMode) return null;
+  if (devMode || DEMO.on) return null;
   try {
     const payload = { room_code: roomCode ? String(roomCode) : null, visitor_id: getVisitorId(), event_type: String(type), data: data || {} };
     const p = fetch(SB_URL + '/rest/v1/manitto_events', {
@@ -8011,6 +8203,8 @@ function openDevDashboard(){
   p.hidden = false;
   syncFloatChars();
   devState.roomFilter = '__all__';
+  if (DEMO.on) { renderDemoDevDashboard(); return; }
+  p.classList.remove('demo-mode');
   devLoadAndRender();
 }
 function closeDevDashboard(){
@@ -8262,6 +8456,321 @@ window.addEventListener('orientationchange', function(){ setTimeout(function(){ 
 })();
 
 /* =====================================================================
+   10.5 🎭 포트폴리오 체험 모드 (demo)
+   - 가상 데이터 시드(참가자 6명 · 트리 6개 · 블라인드 5개 · 편지 4개)
+   - ?demo=1 자동 진입 · 홈 체험 버튼 · 플로팅 컨트롤 바 · 데모 성과 대시보드
+   ===================================================================== */
+const DEMO_MISSION_TEXT = '다이소 5,000원 이내 선물 몰래 주기 + 몰래 칭찬 1개 이상 하기 + 몰래 마니또랑 같이 사진 찍기 + 마니또에게 고마운 한 줄 남기기';
+
+function demoMakeImage(title, sub, c1, c2){
+  try {
+    const c = document.createElement('canvas'); c.width = 720; c.height = 520;
+    const g = c.getContext('2d');
+    if (!g) return DEMO_TINY_IMG;
+    const grd = g.createLinearGradient(0, 0, 720, 520);
+    grd.addColorStop(0, c1); grd.addColorStop(1, c2);
+    g.fillStyle = grd; g.fillRect(0, 0, 720, 520);
+    g.fillStyle = 'rgba(255,255,255,.5)';
+    for (let i = 0; i < 70; i++) { const x = (i * 97 + 31) % 720, y = (i * 53 + 17) % 520, r = 1 + (i % 4); g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); }
+    g.fillStyle = 'rgba(255,255,255,.94)'; g.textAlign = 'center';
+    g.font = '900 58px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    g.fillText(title, 360, 252);
+    g.font = '800 30px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    g.fillStyle = 'rgba(255,255,255,.85)';
+    g.fillText(sub, 360, 314);
+    const url = c.toDataURL('image/jpeg', 0.82);
+    return /^data:image\/jpeg/.test(url) ? url : DEMO_TINY_IMG;
+  } catch (e) { return DEMO_TINY_IMG; }
+}
+
+function demoSeed(){
+  const now = Date.now();
+  const iso = function(ms){ return new Date(ms).toISOString(); };
+  const HR = 3600 * 1000;
+  DEMO.revealed = false;
+  DEMO.seq = 500;
+  DEMO.postSeq = 900;
+  DEMO.db = { manitto_rooms: [], manitto_participants: [], manitto_posts: [], manitto_events: [] };
+
+  /* 방 2301 (가상) — 공개 전 체험을 위해 공개 시각은 "지금 + 45분" (초성 힌트 오픈 구간) */
+  DEMO.db.manitto_rooms.push({
+    code: DEMO.roomCode,
+    title: 'AI 바이브코딩 HRD 실무 전문가 부트캠프',
+    host_name: '김경희', host_pin: '1225',
+    reveal_at: iso(now + DEMO.futureMs),
+    mission_text: DEMO_MISSION_TEXT,
+    is_matched: true,
+    created_at: iso(now - 30 * HR)
+  });
+
+  /* 참가자 6명 (전부 가상 인물) — 김체험(나)은 아직 뽑기 전 */
+  const P = function(id, name, pin, target, drawn, gname, gok, md, ago){
+    return { id: id, room_code: DEMO.roomCode, name: name, pin: pin, target_name: target, drawn: drawn, guess_name: gname, guess_correct: gok, mission_done: md, created_at: iso(now - ago) };
+  };
+  DEMO.db.manitto_participants.push(
+    P('d1', '김체험(나)', '1001', '이산타', false, null, null, [false, false, false, false], 29 * HR),
+    P('d2', '이산타', '1002', '김체험(나)', true, null, null, [true, true, true, true], 28.9 * HR),
+    P('d3', '박루돌프', '1003', '최눈송이', true, '한선물', true, [true, true, true, false], 28.8 * HR),
+    P('d4', '최눈송이', '1004', '정트리', true, null, null, [true, true, false, false], 28.7 * HR),
+    P('d5', '정트리', '1005', '한선물', true, '박루돌프', false, [true, false, false, false], 28.6 * HR),
+    P('d6', '한선물', '1006', '박루돌프', true, null, null, [true, true, false, false], 28.5 * HR)
+  );
+
+  /* 🎄 3D 트리 장식글 6개 (오너먼트 6개) */
+  const TP = function(id, tag, nick, text, image, rx, hoursAgo){
+    return { id: id, room_code: DEMO.roomCode, nickname: nick, created_at: iso(now - hoursAgo * HR),
+      data: { kind: 'tree', tag: tag, text: text, image: image || null, reactions: rx, comments: [], author_token: '' } };
+  };
+  const photoImg = demoMakeImage('🎁 선물 인증', '몰래 사진 성공!', '#5b8def', '#9b6bff');
+  DEMO.db.manitto_posts.push(
+    TP(101, 'gift', '토큰 다 쓴 클로드', '산타가 몰래 책상 위에 선물을 두고 갔어요 🎁 오늘 하루 종일 웃음이 나요!', null, { '❤️': 12, '😂': 2, '👏': 6, '🎄': 4 }, 6.0),
+    TP(102, 'praise', '조원 챙기는 기획자', '발표 준비하느라 바쁜데, 조원분이 커피까지 챙겨줘서 마음이 따뜻해졌어요 ☕', null, { '❤️': 9, '😂': 1, '👏': 7, '🎄': 2 }, 5.0),
+    TP(103, 'photo', '새벽코딩하는 디버거', '몰래 사진 성공 📸 공개 전이라 아직은 강아지가 대신 기도 중 🐶', photoImg, { '❤️': 15, '😂': 8, '👏': 3, '🎄': 5 }, 4.0),
+    TP(104, 'chat', '점심 기다리는 부트캠퍼', '점심 뭐 먹지? 오늘은 마니또가 맛있는 걸 챙겨줬으면 좋겠다 🍜', null, { '❤️': 5, '😂': 6, '👏': 0, '🎄': 1 }, 3.0),
+    TP(105, 'gift', '무한루프 도는 지피티', '다이소에서 5,000원 안의 귀여운 양말 발견! 몰래 전달 완료 🧦', null, { '❤️': 8, '😂': 3, '👏': 5, '🎄': 3 }, 2.0),
+    TP(106, 'praise', '커피 수혈 중인 에이전트', '오늘 발표 정말 멋졌어요! 긴장한 줄도 몰랐겠어요 👏', null, { '❤️': 11, '😂': 0, '👏': 9, '🎄': 4 }, 1.0)
+  );
+
+  /* 💬 익명 블라인드 커뮤니티 글 5개 (베스트 👑 1위 · 🔥 HOT 포함) */
+  const CMNT = function(id, nick, text, minsAgo){
+    return { id: id, nickname: nick, text: text, is_author: false, created_at: iso(now - minsAgo * 60000), comment_token: '' };
+  };
+  const CP = function(id, cat, nick, text, image, rx, comments, hoursAgo){
+    return { id: id, room_code: DEMO.roomCode, nickname: nick, created_at: iso(now - hoursAgo * HR),
+      data: { kind: 'community', cat: cat, text: text, image: image || null, reactions: rx, comments: comments, author_token: '' } };
+  };
+  DEMO.db.manitto_posts.push(
+    CP(201, 'chat', '점심 기다리는 부트캠퍼', '오늘 점심 뭐 먹을지 정한 사람? 나는 아직도 고민 중 🍱\n다 같이 마니또 사진도 찍어야 하는데 타이밍이 고민돼요', null,
+      { '❤️': 14, '😂': 5, '👏': 1, '🎉': 2 }, [
+        CMNT('c201a', '커피 수혈 중인 에이전트', '저는 김치찌개 찍었어요! 점심 먹고 마니또 사진 찍자고 해요 ㅋㅋ', 260),
+        CMNT('c201b', '에러에 우는 디버거', '마니또 사진 타이밍 진짜 어렵죠 ㅋㅋ 점심 시간이 기회예요', 250),
+        CMNT('c201c', '회고 쓰는 피클러', '저도 아직 고민 중 ㅋㅋ 같이 가요!', 240)
+      ], 5.0),
+    CP(202, 'praise', '배포 기도 중인 클로드', '어제 발표 조원분 진짜 멋졌어요 👏\n준비한 자료도 깔끔하고 목소리도 차분해서 듣기 좋았어요', null,
+      { '❤️': 11, '😂': 1, '👏': 8, '🎉': 1 }, [
+        CMNT('c202a', '발표 준비하는 발표왕', '인정! 자료 정리 진짜 깔끔했어요', 200),
+        CMNT('c202b', '조원 챙기는 기획자', '저도 같은 생각! 다음 발표도 기대돼요', 190)
+      ], 4.0),
+    CP(203, 'question', '에러에 우는 디버거', '다들 마니또 선물 언제 몰래 주기로 했어요? 🎁\n나는 마지막 날 쉬는 시간에 몰래 두려고요', null,
+      { '❤️': 7, '😂': 2, '👏': 0, '🎉': 0 }, [
+        CMNT('c203a', '새벽코딩하는 디버거', '저도 쉬는 시간에 몰래 사진이랑 같이 하려고요!', 100),
+        CMNT('c203b', '무한루프 도는 지피티', '선물은 미리 사뒀어요 ㅋㅋ 타이밍만 남았네요', 95)
+      ], 2.0),
+    CP(204, 'bootcamp', '발표 준비하는 발표왕', '오늘 워크북 정리 빡세지만 다들 화이팅! 💪\n수료증까지 조금 남았어요', null,
+      { '❤️': 6, '😂': 4, '👏': 5, '🎉': 3 }, [
+        CMNT('c204a', '토큰 다 쓴 클로드', '오늘 워크북 진짜 빡세네요 ㅋㅋ 다들 화이팅!', 50)
+      ], 1.0),
+    CP(205, 'chat', '회고 쓰는 피클러', '크리스마스 이브에 다 같이 마니또 사진 찍는 거 진짜 좋은 추억 될 것 같아요 📸\n다들 몰래 사진 성공하셨나요?', null,
+      { '❤️': 9, '😂': 2, '👏': 2, '🎉': 4 }, [
+        CMNT('c205a', '점심 기다리는 부트캠퍼', '아직인데 점심에 찍어볼게요 ㅋㅋ 마니또 사진 기대돼요', 15)
+      ], 0.3)
+  );
+
+  /* 💌 공개 후 한 줄 편지 4건 (공개 전에는 보이지 않음) */
+  const LP = function(id, fromName, fromId, toName, role, text, minsAgo){
+    return { id: id, room_code: DEMO.roomCode, nickname: fromName, created_at: iso(now - minsAgo * 60000),
+      data: { kind: 'letter', from_name: fromName, to_name: toName, role: role, text: text, from_id: fromId } };
+  };
+  DEMO.db.manitto_posts.push(
+    LP(301, '이산타', 'd2', '김체험(나)', 'to_target', '산타가 몰래 응원했어요! 오늘 하루도 멋졌어요 🎅', 12),
+    LP(302, '박루돌프', 'd3', '최눈송이', 'to_target', '조용히 챙겨줘서 고마워요! 선물 너무 잘 받았어요 🦌', 11),
+    LP(303, '정트리', 'd5', '한선물', 'to_target', '몰래 커피 챙겨줘서 힘이 났어요 ☕', 10),
+    LP(304, '최눈송이', 'd4', '박루돌프', 'to_santa', '내 마니또가 루돌프였구나! 깜짝 선물 고마워요 ❄️', 9)
+  );
+}
+
+function demoClearStorage(){
+  try {
+    const rm = [];
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const k = window.localStorage.key(i);
+      if (!k) continue;
+      if (k.indexOf('manitto_live_') === 0 || k.indexOf('my_manitto_') === 0 || k === 'manitto_visitor_id') rm.push(k);
+    }
+    rm.forEach(function(k){ try { window.localStorage.removeItem(k); } catch (e) {} });
+  } catch (e) {}
+}
+
+function demoUpdateBar(){
+  const bar = el('demoBar'); if (!bar) return;
+  bar.hidden = !DEMO.on;
+  const rb = el('dbReveal');
+  if (rb) {
+    rb.textContent = DEMO.revealed ? '🎉 공개 후' : '⏳ 공개 전';
+    rb.classList.toggle('on', DEMO.revealed);
+    rb.setAttribute('aria-pressed', DEMO.revealed ? 'true' : 'false');
+  }
+  document.body.classList.toggle('demo-on', DEMO.on);
+}
+
+async function demoOpenAsMe(){
+  LS.set('me_' + DEMO.roomCode, DEMO.meId);
+  return await openRoom(DEMO.roomCode);
+}
+
+async function demoEnter(){
+  DEMO.on = true;
+  DEMO.booted = true;
+  demoClearStorage();
+  demoSeed();
+  demoUpdateBar();
+  try { if (TR.open) closeTree(); } catch (e) {}
+  try { if (CM.open) closeCommunity(); } catch (e) {}
+  try { closeDevDashboard(); } catch (e) {}
+  return await demoOpenAsMe();
+}
+
+async function demoReset(){
+  if (!DEMO.on) return;
+  try { closeModal(); } catch (e) {}
+  try { if (TR.open) closeTree(); } catch (e) {}
+  try { if (CM.open) closeCommunity(); } catch (e) {}
+  try { closeDevDashboard(); } catch (e) {}
+  try { if (hostPanel && !hostPanel.hidden) hostPanel.hidden = true; } catch (e) {}
+  try { if (rulesPanel && !rulesPanel.hidden) rulesPanel.hidden = true; } catch (e) {}
+  try { if (qnaPanel && !qnaPanel.hidden) qnaPanel.hidden = true; } catch (e) {}
+  try { if (regSheet && !regSheet.hidden) closeRegSheet(); } catch (e) {}
+  try { if (viewGate && !viewGate.hidden) gateClose(); } catch (e) {}
+  try { S.certFromReveal = false; S.returnToReveal = false; S.mutSeq++; } catch (e) {}
+  await demoEnter();
+  toast('🔄 데모를 처음 상태로 되돌렸어요!');
+}
+
+async function demoSetRevealed(want){
+  if (!DEMO.on) return;
+  if (!S.room) await demoOpenAsMe();
+  DEMO.revealed = !!want;
+  const now = Date.now();
+  const iso = new Date(now + (want ? -60 * 1000 : DEMO.futureMs)).toISOString();
+  const room = DEMO.db.manitto_rooms.find(function(r){ return r.code === DEMO.roomCode; });
+  if (room) room.reveal_at = iso;
+  if (S.room && S.room.code === DEMO.roomCode) S.room.reveal_at = iso;
+  S._autoRevealPending = false;
+  S.revealBuilt = false;
+  demoUpdateBar();
+  toast(want ? '🎉 공개 후 상태로 전환했어요!' : '⏳ 공개 전 상태로 전환했어요!');
+  /* 전체 화면(트리 · 커뮤니티)을 보고 있으면 그 자리에서 잠금 해제/재잠금만 반영 */
+  if (TR.open) {
+    if (TR.room) TR.room.reveal_at = iso;
+    TR.loadedSig = '';
+    renderTreeMeta(); renderTreeFeed();
+    return;
+  }
+  if (CM.open) {
+    if (CM.room) CM.room.reveal_at = iso;
+    CM.loadedSig = '';
+    renderCommAll();
+    return;
+  }
+  if (want) { await goReveal(); }
+  else { if (S.room) routeRoom(); }
+}
+
+function initDemoBar(){
+  const enter = el('btnDemoEnter');
+  if (enter) enter.addEventListener('click', function(){
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('demo', '1');
+      u.searchParams.delete('room');
+      u.searchParams.delete('dev');
+      location.href = u.pathname + (u.search || '') + (u.hash || '');
+    } catch (e) { location.search = '?demo=1'; }
+  });
+  const dr = el('dbDraw');
+  if (dr) dr.addEventListener('click', async function(){
+    if (!DEMO.on) return;
+    if (!S.room) await demoOpenAsMe();
+    if (!S.room || !S.me) { await demoOpenAsMe(); }
+    if (!S.room || !S.me) return;
+    try { if (TR.open) closeTree(); } catch (e) {}
+    try { if (CM.open) closeCommunity(); } catch (e) {}
+    try { closeDevDashboard(); } catch (e) {}
+    /* 이미 뽑았다면 다시 뽑기 테스트가 가능하도록 '미뽑기'로 되돌린다 */
+    if (S.me.drawn) { S.me.drawn = false; try { api.updatePerson(S.me.id, { drawn: false }); } catch (e) {} }
+    S.drawState = 'idle';
+    goDraw();
+    toast('🎁 내 마니또 뽑기 — 통을 흔들어 보세요!');
+  });
+  const rv = el('dbReveal');
+  if (rv) rv.addEventListener('click', function(){ demoSetRevealed(!DEMO.revealed); });
+  const db = el('dbDash');
+  if (db) db.addEventListener('click', function(){ openDevDashboard(); });
+  const rs = el('dbReset');
+  if (rs) rs.addEventListener('click', function(){ demoReset(); });
+}
+
+/* ---------- 📊 성과 대시보드 — 데모(포트폴리오) 모드: 방 2301 실제 운영 성과 요약 ---------- */
+function renderDemoDevDashboard(){
+  const p = el('devPanel'); if (!p) return;
+  p.classList.add('demo-mode');
+  const kicker = p.querySelector('.dev-kicker');
+  if (kicker) kicker.textContent = '🎭 포트폴리오 체험 모드 · 실사용 방 2301 운영 성과';
+  const upd = el('devUpdated');
+  if (upd) upd.textContent = '✅ 실제 운영 데이터 요약 (2026-12-24 방 2301 · 15명 참여) · 교육생 실명 없음 · 위 체험 화면의 인물과 대화는 가상 데이터예요';
+  const body = el('devBody'); if (!body) return;
+  let h = '';
+
+  /* KPI 카드 */
+  h += '<div class="dev-grid">';
+  h += devCard('총 조회수 (PV)', '255<small>회</small>', '방 2301 포함 · 체험관 메인 배너 외부 유입 누적');
+  h += devCard('순 방문자 (UV)', '76<small>명</small>', '기기·브라우저 고유 방문자');
+  h += devCard('방 2301 참여 인원', '15<small>명</small>', '수업 수강생 전원 입장 · 100%', 100, 'gold');
+  h += devCard('뽑기·선물 완주율', '100<small>%</small>', '15명 전원 뽑기 완료 + 오프라인 선물 전달', 100, 'gold');
+  h += devCard('2회 이상 재방문율', '57.1<small>%</small>', '재방문자 ÷ 방문자', 57.1, 'blue');
+  h += devCard('평균 체류 시간', '9분 17초', '1인 평균 557초 · 30초 세션핑 기준', 62, 'blue');
+  h += devCard('오프닝 완독률', '86.7<small>%</small>', '3D 산타 오프닝 완독 (2배속 스킵 13.3%)', 86.7);
+  h += devCard('1인당 평균 인터랙션', '5.2<small>회</small>', '뽑기·미션·추리·커뮤니티·트리 합산');
+  h += '</div>';
+
+  /* 1. 핵심 퍼널 */
+  h += '<div class="dev-card wide"><div class="dev-sec-title"><span class="n">1</span>방 2301 핵심 퍼널 <small>참여 → 뽑기 → 미션 → 재방문</small></div>';
+  h += devBarRow('① 방 참여', 100, '15/15명 <small>100%</small>', 'blue');
+  h += devBarRow('② 뽑기 완료', 100, '15/15명 <small>100%</small>', 'gold');
+  h += devBarRow('③ 오프라인 선물 전달', 100, '15/15명 <small>100% 완주</small>', 'gold');
+  h += devBarRow('④ 앱 내 자발적 미션 체크', 86.7, '13/15명 <small>86.7% (1개 이상 체크)</small>', 'gold');
+  h += devBarRow('⑤ 미션 3종 모두 완수', 60, '9/15명 <small>60%</small>');
+  h += devBarRow('⑥ 2회 이상 재방문', 57.1, '재방문자 <small>57.1%</small>', 'blue');
+  h += devBarRow('⑦ 오프닝 완독', 86.7, '완독 <small>86.7%</small>');
+  h += '<div class="dev-card-sub" style="margin-top:8px">미션 체크율은 앱 화면에서 참여자가 직접 체크박스를 누른 비율이에요. 오프라인 선물 전달까지는 15명 전원이 완주했어요.</div>';
+  h += '</div>';
+
+  /* 2. 콘텐츠 · 참여 활동 */
+  h += '<div class="dev-card wide"><div class="dev-sec-title"><span class="n">2</span>콘텐츠 · 참여 활동 <small>공개 전 커뮤니티 · 트리 · 공개 후 편지</small></div>';
+  h += '<div class="dev-demo-insight">' +
+    '<div class="di-row"><span class="di-n">✍️</span><span><b>커뮤니티 · 트리 상호작용 52건</b> — 글 14 · 댓글 2 · 리액션 36</span></div>' +
+    '<div class="di-row"><span class="di-n">💌</span><span><b>공개 후 한 줄 편지 11건</b> — 공개 보드 위 말풍선으로 서로에게 고마움 전달</span></div>' +
+    '<div class="di-row"><span class="di-n">🔮</span><span><b>초성 힌트 10회 · 추리 퀴즈 참여 11명</b> — 공개 전 기다림을 참여로 바꾼 장치</span></div>' +
+    '<div class="di-row"><span class="di-n">🎁</span><span><b>뽑기·선물 100% 완주</b> — 3D 제비뽑기 통 → 오프라인 선물 전달까지 15명 전원 참여</span></div>' +
+  '</div></div>';
+
+  /* 3. 운영 인사이트 */
+  h += '<div class="dev-card wide"><div class="dev-sec-title"><span class="n">3</span>운영 인사이트 3가지 <small>수치가 말해주는 설계 포인트</small></div>';
+  h += '<div class="dev-demo-insight">' +
+    '<div class="di-row"><span class="di-n">1</span><span><b>첫 10초 몰입이 스킵을 막았다 — 오프닝 완독률 86.7%</b><br>3D 산타 오프닝·산타 목소리·캐롤 사운드로 첫 진입 몰입감을 잡아, 대부분이 스킵 없이 끝까지 보고 뽑기와 커뮤니티로 자연스럽게 넘어갔어요.</span></div>' +
+    '<div class="di-row"><span class="di-n">2</span><span><b>소수 모임 커뮤니티는 ‘매번 랜덤 닉네임 + 공개 전 잠금’이 답이었다</b><br>15명 내외 소수 모임에서 고정 닉네임은 말투로 정체가 드러나 글을 못 쓰게 돼요. 글·댓글마다 새 랜덤 닉네임과 기도하는 강아지 사진 잠금을 두니 재방문율 57.1%, 평균 체류 9분 17초까지 올라갔어요.</span></div>' +
+    '<div class="di-row"><span class="di-n">3</span><span><b>단발성 수업 이벤트를 지속형 서비스로 확장</b><br>현장 호평을 바탕으로 동국대 청년취업사관학교 프로젝트 체험관 메인 배너에 등재됐고, 시즌 한계를 넘어 6종 테마 범용 〈비밀 마니또〉 배포 버전으로 확장했어요.</span></div>' +
+  '</div></div>';
+
+  h += '<div class="dev-card wide"><div class="dev-sec-title"><span class="n">i</span>안내 <small>데이터 구분</small></div>' +
+    '<div class="dev-demo-note">위 수치는 실제로 운영한 방 <b>2301</b>의 집계 요약이에요. 이 체험 화면의 참가자(김체험·이산타·박루돌프·최눈송이·정트리·한선물), 글, 댓글, 편지는 전부 <b>가상 데이터</b>이며 실제 수업 참여자의 실명·개인정보는 한 건도 포함하지 않아요. 체험 모드에서는 실제 Supabase 서버로 어떤 요청도 보내지 않아요.</div>' +
+  '<div class="dev-summary-actions"><button type="button" class="dev-btn" id="dbDashToDemo">🎁 체험 화면으로 돌아가기</button></div></div>';
+
+  body.innerHTML = h;
+  const back = el('dbDashToDemo');
+  if (back) back.addEventListener('click', function(){ closeDevDashboard(); });
+}
+
+function initDemo(){
+  initDemoBar();
+  let dp = null;
+  try { dp = new URLSearchParams(location.search).get('demo'); } catch (e) {}
+  if (dp !== '1' && dp !== 'true') { demoUpdateBar(); return false; }
+  demoEnter();
+  return true;
+}
+
+/* =====================================================================
    11. boot
    ===================================================================== */
 function boot(){
@@ -8295,18 +8804,21 @@ function boot(){
   try { devParam = new URLSearchParams(location.search).get('dev'); } catch (e) {}
   if (devParam === DEV_SECRET) { devMode = true; openDevDashboard(); }
 
-  // 실시간 이벤트 트래킹 (조용히·비동기·실패해도 앱 UX에 영향 없음)
-  if (!devMode) {
+  // 🎭 ?demo=1 → 포트폴리오 체험 모드 (가상 데이터 · 김체험(나) 자동 로그인 · 인증 없이 바로 체험)
+  const demoBooted = initDemo();
+
+  // 실시간 이벤트 트래킹 (조용히·비동기·실패해도 앱 UX에 영향 없음 · 데모 모드에서는 전면 차단)
+  if (!devMode && !DEMO.on) {
     let pvRoom = null;
     try { pvRoom = new URLSearchParams(location.search).get('room'); } catch (e) {}
     trackPageView(pvRoom);
     startSessionPing();
   }
 
-  // ?room=1234 → 해당 방으로 자동 입장
+  // ?room=1234 → 해당 방으로 자동 입장 (데모 모드에서는 가상 방 2301 로 자동 진입하므로 건너뜀)
   let roomParam = null;
   try { roomParam = new URLSearchParams(location.search).get('room'); } catch (e) {}
-  if (roomParam && /^\d{4}$/.test(roomParam)) openRoom(roomParam);
+  if (!demoBooted && roomParam && /^\d{4}$/.test(roomParam)) openRoom(roomParam);
 
   // debug / test hooks (only with ?debug=1)
   if (/[?&]debug=1/.test(location.search)) {
@@ -8333,7 +8845,8 @@ function boot(){
       gate: { open: gateOpen, close: gateClose, submit: viewGateSubmit, state: gateState },
       SFX: SFX,
       analytics: { track: trackEvent, post: postAnalyticsEvent, visitorId: getVisitorId, flushPing: flushSessionPing, flushSearch: flushSearchTrack, compute: computeDevMetrics, state: devState },
-      dev: { open: openDevDashboard, close: closeDevDashboard, gateOpen: openDevGate, gateSubmit: submitDevGate, load: devLoadAndRender, summary: buildDevSummary, isDevMode: function(){ return devMode; } }
+      dev: { open: openDevDashboard, close: closeDevDashboard, gateOpen: openDevGate, gateSubmit: submitDevGate, load: devLoadAndRender, summary: buildDevSummary, isDevMode: function(){ return devMode; } },
+      demo: { state: DEMO, isOn: function(){ return DEMO.on; }, enter: demoEnter, reset: demoReset, setRevealed: demoSetRevealed, renderDash: renderDemoDevDashboard }
     };
   }
 }
